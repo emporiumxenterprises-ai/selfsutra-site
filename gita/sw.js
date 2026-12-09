@@ -1,5 +1,5 @@
 // Offline cache for the Gita web app. Bump the version when files change.
-const V = 'gita-v2';
+const V = 'gita-v3';
 const FILES = ['./', 'index.html', 'data.js', 'kt.js', 'astro.js', 'sky.js', 'app.js', 'screens-main.js', 'screens-explore.js', 'screens-practice.js', 'screens-ai.js', 'screens-akash.js',
   'gita.json', 'ui_strings.json', 'guidance.json', 'bhaktas.json', 'narada.json', 'manifest.webmanifest',
   '/fonts.css', '/fonts/unbounded_light.woff2', '/fonts/unbounded_regular.woff2', '/fonts/yatra_one.woff2', '/fonts/tinos_regular.woff2', '/fonts/righteous.woff2',

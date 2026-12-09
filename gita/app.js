@@ -303,5 +303,9 @@ async function boot() {
     else if (/^#?\/?(today)?$/.test(location.hash.replace('#/', '')) && window.drawSunLine) window.drawSunLine();
   }, 20000);
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (U.theme === 0) { applyLook(); render(); } });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !boot.reloaded) { boot.reloaded = true; location.reload(); } });
+  }
 }
