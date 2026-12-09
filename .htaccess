@@ -1,0 +1,11 @@
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+# Correct types for the web app
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+# Always check for a fresh service worker
+<Files "sw.js">
+  Header set Cache-Control "no-cache"
+</Files>
