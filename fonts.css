@@ -1,5 +1,7 @@
-@font-face{font-family:'Unbounded';src:url('/fonts/unbounded_regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Unbounded';font-weight:300;src:url('/fonts/unbounded_light.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Unbounded';font-weight:400 700;src:url('/fonts/unbounded_regular.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'EB Garamond';src:url('/fonts/eb_garamond_regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url('/fonts/eb_garamond_medium.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'EB Garamond';font-style:italic;src:url('/fonts/eb_garamond_italic.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Yatra One';src:url('/fonts/yatra_one.woff2') format('woff2');font-display:swap}
 @font-face{font-family:'Tinos';src:url('/fonts/tinos_regular.woff2') format('woff2');font-display:swap}

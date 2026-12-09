@@ -65,9 +65,9 @@ const Astro = (() => {
   const KRSN = ["Varuthini","Apara","Yogini","Kamika","Annada","Indira","Rama","Utpanna","Saphala","Shat Tila","Vijaya","Papamochani"];
   const same = (a, b) => a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
   // Vaishnava rule: Ekadashi at sunrise and Dashami gone by arunodaya (96 min before sunrise); Mahadvadashi rules move the fast.
-  function ekadashis(from, count = 4) {
+  function ekadashis(from, count = 4, maxDays = 80) {
     const out = []; let d = from;
-    for (let i = 0; i < 80 && out.length < count; i++, d = addDays(d, 1)) {
+    for (let i = 0; i < maxDays && out.length < count; i++, d = addDays(d, 1)) {
       const tt = tAt(d);
       let fast = null, t = tt, md = null;
       if ((tt === 10 || tt === 25) && tAt(addDays(d, -1)) !== tt) {
