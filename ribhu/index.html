@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ribhu Gita · Selfsutras</title>
+<meta name="description" content="Read the Ribhu Gita free online: all 50 chapters and 2,494 verses in Sanskrit with Hindi and English translation, bhavartha and purport. Shiva calendar with Pradosh and Shivaratri, japa, meditation and guidance. Works offline.">
+<meta name="theme-color" content="#E9ECF0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="/ribhu/icon-32.png">
+<link rel="apple-touch-icon" href="/ribhu/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ribhu">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+:root{--pg:#E9ECF0;--cd:#FFFFFF;--in:#F1F2F4;--ink:#1A1A1A;--ink2:#242424;--soft:#6B7079;--line:#D9DCE1;--m:#2F5DA8;--take:#E8EFFA;--tulsi:#6A4BA0;--sa:#2A4F8F;--fs:1;--ls:1.45;--onink:#FFFFFF;--found:#C9DAF5;--faint:#8A8F98;--bsoft:#3A3F47}
+.dark{--pg:#242424;--cd:#4D4D4D;--in:#404040;--ink:#ECECEC;--ink2:#ECECEC;--soft:#BBBBBB;--line:#5A5A5A;--m:#8FB4FF;--take:#404040;--tulsi:#C3A8FF;--sa:#8FB4FF;--onink:#242424;--found:#2A3D63;--faint:#7D7D7D;--bsoft:#DDDDDD}
+*{box-sizing:border-box;font-synthesis:none}
+html,body{margin:0;background:var(--pg);color:var(--ink);-webkit-tap-highlight-color:transparent}
+body{font-family:'Unbounded',system-ui,sans-serif;font-weight:300;font-size:14px;line-height:1.45;-webkit-text-size-adjust:100%}
+body.deva,body.deva *{font-family:'Yatra One','Unbounded',sans-serif !important;font-weight:400 !important}
+b,strong,.b{font-weight:400}
+button{font-family:inherit;font-weight:inherit;color:inherit;font-size:inherit}
+a{color:inherit;text-decoration:none}
+#app{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom))}
+#app.full{padding-left:0;padding-right:0}
+.ic{display:inline-flex;width:20px;height:20px;flex:none}.ic svg{width:100%;height:100%;fill:currentColor}
+/* top bar on inner screens */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;margin:-10px -16px 6px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:var(--pg)}
+#app.full .bar{margin:-10px 0 6px}
+.bar .bt{flex:1;font-size:17px;font-weight:400;letter-spacing:-.3px;line-height:1.2;overflow:hidden}
+.bar .bt small{display:block;font-size:10px;color:var(--soft);font-weight:300}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.iconbtn svg{width:22px;height:22px;fill:currentColor}
+/* cards */
+.card{background:var(--cd);border-radius:22px;padding:16px;margin-top:12px;position:relative}
+.card.tap{cursor:pointer;display:block}
+.hero{background:var(--cd);border-radius:24px;padding:16px 18px;margin-top:12px}
+.dk{background:var(--cd);border-radius:22px;padding:18px;margin-top:12px;position:relative}
+.title{font-size:22px;font-weight:300;margin:6px 0 2px}
+.h2{font-size:18.5px;font-weight:400;letter-spacing:-.5px;margin:18px 2px 2px}
+.sec{display:flex;align-items:flex-end;margin:16px 2px 8px}.sec .t{flex:1;font-size:17px}.sec .n{font-size:11px;color:var(--soft)}
+.soft{color:var(--soft)}.m{color:var(--m)}.tl{color:var(--tulsi)}.faint{color:var(--faint)}
+.xs{font-size:9.5px}.s{font-size:10.5px}.sm{font-size:12px}.md{font-size:13.5px}
+.center{text-align:center}.row{display:flex;align-items:center;gap:10px}.col{display:flex;flex-direction:column}.f1{flex:1;min-width:0}
+.wrap{flex-wrap:wrap}.gap6{gap:6px}.gap8{gap:8px}.gap12{gap:12px}.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.num{font-family:'Tinos','Times New Roman',serif;font-weight:400;line-height:1}
+.sa{font-family:'Yatra One',serif;font-weight:400}
+.uv{font-family:'Yatra One',serif;color:var(--soft);font-size:13px;opacity:.85;margin-bottom:4px}
+.translit{font-weight:300;font-style:normal;color:var(--soft)}
+.take{background:var(--take);border-radius:14px;padding:8px 12px;margin-top:14px}
+.take .l{font-size:10px;color:var(--m);font-weight:400}
+.take .t{font-family:'Righteous','Unbounded',sans-serif;font-size:16px;line-height:1.45}
+.sticker{position:absolute;top:-9px;right:18px;background:var(--cd);border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:1px 10px;font-size:9.5px;font-weight:400;transform:rotate(5deg);white-space:nowrap}
+.dark .sticker{background:#404040;border-color:#7D7D7D}
+/* buttons and pills */
+.gz{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:99px;background:var(--in);border:1px solid var(--line);cursor:pointer;font-size:11px;font-weight:400;color:var(--ink)}
+.dark .gz{border-color:transparent}
+.gz .ic{width:16px;height:16px}
+.gz.tall{height:46px;justify-content:center;width:100%}
+.wide{display:block;width:100%;padding:14px;border-radius:18px;background:var(--in);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:13.5px;font-weight:400;cursor:pointer;margin-top:12px;color:var(--ink)}
+.wide.solid{background:var(--ink);color:var(--onink)}
+.pill{display:inline-block;font-size:12px;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--in);color:var(--ink);cursor:pointer;font-weight:400;white-space:nowrap}
+.dark .pill{border-color:#4D4D4D}
+.pill.on{background:var(--ink);color:var(--onink);border-color:var(--ink)}
+.chip{display:inline-block;padding:7px 14px;border-radius:99px;border:1.5px solid var(--ink);font-size:11px;font-weight:400;cursor:pointer;background:transparent;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--onink)}
+.go{display:inline-block;padding:7px 14px;border-radius:99px;background:var(--ink);color:var(--onink);font-size:11px;font-weight:400}
+.prog{height:9px;border:1.5px solid var(--ink);border-radius:99px;overflow:hidden}.prog>div{height:100%;background:var(--ink)}
+.prog.thin{height:6px;border:0;background:var(--in)}.prog.thin>div{background:var(--m);border-radius:99px}
+.hscroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}.hscroll::-webkit-scrollbar{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=text],input[type=search],input[type=number],textarea{width:100%;font-family:inherit;font-size:16px;font-weight:300;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--cd);color:var(--ink);outline:none}
+textarea{min-height:150px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.switch{position:relative;width:46px;height:28px;flex:none}.switch input{display:none}.switch span{position:absolute;inset:0;background:var(--line);border-radius:99px;transition:.2s;cursor:pointer}
+.switch span:before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}.switch input:checked+span{background:var(--ink)}.switch input:checked+span:before{transform:translateX(18px);background:var(--pg)}
+/* list rows */
+.vrow{display:block;padding:12px 16px;border-bottom:.5px solid var(--line);cursor:pointer}
+.rowcard{display:flex;align-items:center;gap:12px;background:var(--cd);border-radius:22px;padding:10px;margin-top:10px;cursor:pointer}
+.tile{width:76px;height:76px;border-radius:14px;background:var(--in);display:grid;place-items:center;flex:none;text-align:center}
+.dark .tile{background:#404040}
+/* bottom tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--pg);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.dark nav.tabs{border-top-color:#333}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--soft);padding:4px 2px;min-width:48px}
+nav.tabs a .ic{width:42px;height:28px;padding:4px 11px;border-radius:99px}
+nav.tabs a.on{color:var(--ink)}nav.tabs a.on .ic{background:var(--in)}
+.dark nav.tabs a.on .ic{background:#404040}
+/* dialogs */
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:20px}
+.dlg>div{background:var(--cd);border-radius:24px;padding:20px;width:100%;max-width:420px;max-height:85vh;overflow:auto}
+.dlg h3{margin:0 0 12px;font-weight:400;font-size:18px}
+.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.tbtn{background:none;border:0;color:var(--ink);font-size:13px;padding:8px 12px;cursor:pointer;border-radius:99px}
+.tbtn:disabled{opacity:.4}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--onink);padding:9px 16px;border-radius:99px;font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:30}
+#toast.on{opacity:1;transform:translateX(-50%)}
+canvas{display:block;max-width:100%}
+.note{font-size:10.5px;color:var(--soft);line-height:1.55;margin-top:12px}
+.bubble-me{align-self:flex-end;max-width:80%;background:var(--ink);color:var(--onink);border-radius:20px 6px 20px 20px;padding:10px 14px;font-size:13px}
+.bubble-ai{align-self:flex-start;max-width:92%;background:var(--cd);border-radius:6px 20px 20px 20px;padding:16px}
+.sky-card{background:var(--cd);border-radius:20px;padding:14px;margin-top:10px}
+.skyrow{display:flex;justify-content:space-between;gap:10px;padding-top:4px;font-size:12px}.skyrow span:first-child{color:var(--soft);font-size:11px}
+.hl{background:rgba(36,36,36,.12)}.dark .hl{background:rgba(236,236,236,.12)}
+</style>
+</head>
+<body>
+<main id="app"><p class="soft sm center" style="margin-top:40vh;font-family:'Yatra One'">॥ ॐ नमः शिवाय ॥</p></main>
+<nav class="tabs" id="tabs"></nav>
+<div id="toast"></div>
+<script src="data.js"></script>
+<script src="kt.js"></script>
+<script src="astro.js"></script>
+<script src="app.js"></script>
+<script src="screens-main.js"></script>
+<script src="screens-explore.js"></script>
+<script src="screens-practice.js"></script>
+<script src="screens-ai.js"></script>
+<script>boot();</script>
+</body>
+</html>
