@@ -48,17 +48,28 @@ ul{margin:14px 0 0;padding-left:18px;font-size:12px;line-height:2;color:var(--so
 h3{font-family:'EB Garamond',serif;font-weight:400;font-size:28px;margin:44px 0 0;text-align:center}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 0 34px;margin-top:44px;font-size:11px;color:var(--soft);border-top:1px solid var(--line)}
 footer a{margin-left:14px}
-@media(max-width:720px){.grid,.steps{grid-template-columns:1fr}nav .l a{margin-left:10px;font-size:11px}}
+.latest{display:flex;align-items:center;gap:20px;margin-top:30px}.latest img{width:76px;height:76px;border-radius:20px}.latest div{flex:1}.latest h2{margin:2px 0 4px}.latest .b{white-space:nowrap}.latest+.grid{margin-top:16px}
+.ea{display:inline-block;position:relative;margin-left:16px}.ea summary{cursor:pointer;list-style:none;color:var(--ink)}.ea summary::-webkit-details-marker{display:none}
+.ea summary::after{content:"";display:inline-block;width:5px;height:5px;border:solid var(--m);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 8px}.ea[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+.ea .m{position:absolute;right:0;top:calc(100% + 12px);z-index:5;width:300px;background:var(--cd);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.14)}
+nav .l .m a{display:flex;align-items:center;gap:12px;margin:0;padding:10px;border-radius:16px;font-size:13px;color:var(--ink)}nav .l .m a:hover,nav .l .m a:focus-visible{background:var(--pill)}
+.ea .m img{width:40px;height:40px;border-radius:12px}.ea .m small{display:block;font-size:10px;line-height:1.6;color:var(--soft);margin-top:2px}
+@media(max-width:720px){nav{position:relative}nav .l{white-space:nowrap}nav .l>.sec{display:none}.ea{position:static;margin-left:0;font-size:11px}.ea .m{left:0;right:0;width:auto;top:calc(100% - 4px);white-space:normal}.latest{flex-wrap:wrap}.latest>div{flex:1 1 100%}.latest .b{flex:1;text-align:center}.grid,.steps{grid-template-columns:1fr}nav .l a{margin-left:10px;font-size:11px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><b><img src="/icon-192.png" alt="">selfsutras</b><span class="l"><a href="#gita">gita app</a><a href="#ribhu">ribhu gita</a><a href="/books/">books</a><a href="/privacy/">privacy</a><button id="tg" aria-label="Light or dark">◐</button></span></nav>
+<nav><b><img src="/icon-192.png" alt="">selfsutras</b><span class="l"><details class="ea" id="ea"><summary>early access</summary><div class="m"><a href="/gita/"><img src="/icon-192.png" alt=""><span>Bhagavad Gita<small>Web app · English, हिंदी, मराठी</small></span></a><a href="/ribhu/"><img src="/ribhu/icon-192.png" alt=""><span>Ribhu Gita<small>Web app · English, हिंदी</small></span></a></div></details><a class="sec" href="#gita">gita app</a><a class="sec" href="#ribhu">ribhu gita</a><a href="/books/">books</a><a class="sec" href="/privacy/">privacy</a><button id="tg" aria-label="Light or dark">◐</button></span></nav>
 <section class="hero">
   <div class="om">॥ जय श्री कृष्ण ॥</div>
   <h1>Ancient wisdom,<br>made for today.</h1>
   <p>Selfsutras makes calm, offline apps from India's timeless texts.<br>No account, nothing tracked, nothing leaves your phone.</p>
   <div class="btns"><a class="b on" href="/gita/">Open the Gita web app →</a><a class="b" href="/ribhu/">Open the Ribhu Gita →</a><a class="b" href="#iphone">Install on iPhone</a><span class="b off">Google Play · coming soon</span></div>
+</section>
+<section class="card latest" id="latest">
+  <img src="/ribhu/icon-192.png" alt="">
+  <div><div class="tag">LATEST · 13 DEC 2026</div><h2>Ribhu Gita</h2><p>Our newest app: all 50 chapters of Ribhu's teaching on the Self, in Sanskrit, Hindi and English.</p></div>
+  <a class="b on" href="/ribhu/">Open the app →</a>
 </section>
 <section class="grid" id="gita">
   <div class="card">
@@ -127,6 +138,9 @@ footer a{margin-left:14px}
 const k='ss.dark';let d=false;try{d=JSON.parse(localStorage.getItem(k))===true}catch{}
 const ap=()=>document.documentElement.classList.toggle('dark',d);ap();
 document.getElementById('tg').onclick=()=>{d=!d;try{localStorage.setItem(k,JSON.stringify(d))}catch{}ap()};
+const ea=document.getElementById('ea');
+document.addEventListener('click',e=>{if(!ea.contains(e.target)||e.target.closest('.m a'))ea.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ea.open){ea.open=false;ea.querySelector('summary').focus()}});
 </script>
 </body>
 </html>
