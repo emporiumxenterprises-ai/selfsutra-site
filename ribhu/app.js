@@ -45,7 +45,7 @@ function trl(s, li) {
   c.set(s, out); return out;
 }
 // a few web-only words the app's string table doesn't have
-const EXTRA = { 'read': ['पढ़ें', 'वाचा'], 'new': ['नया', 'नवीन'], 'bookmarks': ['बुकमार्क', 'बुकमार्क'], 'verses by topic': ['विषय के अनुसार श्लोक', 'विषयानुसार श्लोक'],
+const EXTRA = { 'kaal': ['काल', 'काल'], 'read': ['पढ़ें', 'वाचा'], 'new': ['नया', 'नवीन'], 'bookmarks': ['बुकमार्क', 'बुकमार्क'], 'verses by topic': ['विषय के अनुसार श्लोक', 'विषयानुसार श्लोक'],
   'install': ['इंस्टॉल करें', 'इन्स्टॉल करा'], 'about': ['परिचय', 'माहिती'], 'the basics': ['मूल बातें', 'मूलभूत गोष्टी'], 'copied': ['कॉपी हो गया', 'कॉपी झाले'] };
 const tr = s => trl(s, LI());
 const cap = s => s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s;
@@ -252,6 +252,7 @@ const I = { // simple line icons (Material-like)
   explore: '<svg viewBox="0 0 24 24"><path d="M12 10.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm2.2 12.2L6 18l3.8-8.2L18 6z"/></svg>',
   ai: '<svg viewBox="0 0 24 24"><path d="m19 9 1.3-2.7L23 5l-2.7-1.3L19 1l-1.3 2.7L15 5l2.7 1.3zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.3 2.7L15 19l2.7 1.3L19 23l1.3-2.7L23 19l-2.7-1.3z"/></svg>',
   scope: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21l6-5 6 5"/><path d="M12 13v8"/><path d="M3.3 9.1l13.3-5.4 1.9 4.5-13.4 5.4z"/><path d="M14.5 6 16 9.6"/><path d="m5.4 10.6.9 2.2"/></svg>',
+  kaal: '<svg viewBox="0 0 24 24"><path d="M6 2v6l4 4-4 4v6h12v-6l-4-4 4-4V2zm10 14.5V20H8v-3.5l4-4zm-4-5-4-4V4h8v3.5z"/></svg>',
   me: '<svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0z"/></svg>',
   send: '<svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>',
@@ -274,7 +275,7 @@ async function shareText(v) {
 
 // ------------------------------------------------------------------ router
 const Screens = {};   // filled by screens-*.js: name -> (args) => ({ html, mount?, tab, title?, back? , full? })
-const TABS = [['today', 'today', 'sun'], ['gita', 'ribhu', 'gitaTab'], ['explore', 'explore', 'explore'], ['ai', 'ai', 'ai'], ['me', 'me', 'me']];
+const TABS = [['today', 'today', 'sun'], ['gita', 'ribhu', 'gitaTab'], ['kaal', 'kaal', 'kaal'], ['explore', 'explore', 'explore'], ['ai', 'ai', 'ai'], ['me', 'me', 'me']];
 let cleanup = [];
 const onLeave = f => cleanup.push(f);
 let lastHash = '';

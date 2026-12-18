@@ -3,12 +3,6 @@
 
 // ================================================================== TODAY
 let vibe = -1;
-function greeting(m, sd) {
-  if (m >= sd.rise - 90 && m < sd.noon) return 'Good morning';
-  if (m >= sd.noon && m < sd.set - 60) return 'Good afternoon';
-  if (m >= sd.set - 60 && m < sd.set + 180) return 'Good evening';
-  return 'Good night';
-}
 const sandhyaNow = () => { const h = nowIST().getUTCHours(); return h >= 3 && h <= 10 ? 0 : h >= 11 && h <= 15 ? 1 : 2; };
 
 Screens.today = () => {
@@ -34,7 +28,7 @@ Screens.today = () => {
     </span>
   </div>
   <canvas id="sunline" style="width:100%;height:34px"></canvas>
-  <div class="center" style="font-size:22px;line-height:1.3;margin-top:2px">${T(greeting(m, sd))}<span class="m" style="font-size:11px">  ·  ${esc(paksha)}</span></div>
+  <div class="center m" style="font-size:12.5px;line-height:1.5;margin-top:6px">${esc(paksha)}</div>
   <div class="center soft" style="font-size:11.5px">${esc(tr(fmtDate(a, { weekday: 'long', day: 'numeric', month: 'long' })))} · ${esc(season)}</div>
 
   <div class="card" style="padding:10px 0;border-radius:20px"><div class="row" style="gap:0">
