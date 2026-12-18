@@ -22,152 +22,87 @@
 </script>
 <link rel="icon" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="stylesheet" href="/fonts.css">
+<script>document.documentElement.classList.add('js');try{if(JSON.parse(localStorage.getItem('ss.dark'))===true)document.documentElement.classList.add('dark')}catch{}</script>
 <style>
-:root{--pg:#E9ECF0;--cd:#fff;--ink:#1A1A1A;--soft:#6B7079;--m:#C98A00;--pill:#F1F2F4;--line:#D9DCE1;--take:#FFF7E0}
-.dark{--pg:#242424;--cd:#4D4D4D;--ink:#ECECEC;--soft:#BBBBBB;--m:#FFD166;--pill:#404040;--line:#5A5A5A;--take:#404040}
-*{box-sizing:border-box}body{margin:0;background:var(--pg);color:var(--ink);font-family:'Unbounded',system-ui,sans-serif}
-a{color:inherit;text-decoration:none}.wrap{max-width:980px;margin:0 auto;padding:0 20px}
-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;font-size:13px}
-nav b{font-weight:600;letter-spacing:.5px;display:flex;align-items:center;gap:10px}nav b img{width:30px;height:30px;border-radius:9px}
-nav .l a{color:var(--soft);margin-left:16px}nav button{margin-left:14px;background:none;border:0;color:var(--ink);font-size:16px;cursor:pointer}
-.hero{text-align:center;padding:40px 0 20px}.om{font-family:'Yatra One',serif;color:var(--m);font-size:20px}
-h1{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(40px,7vw,68px);line-height:1.02;margin:10px 0 14px}
-p{font-size:13px;line-height:1.8;color:var(--soft);margin:0}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 6px}
-.b{font-size:12px;padding:11px 18px;border-radius:99px;border:1px solid var(--line);background:var(--pill);color:var(--ink)}
-.b.on{background:var(--ink);color:var(--pg);border-color:var(--ink)}.b.off{opacity:.6;cursor:default}
-.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin-top:30px}
-.card{background:var(--cd);border-radius:26px;padding:24px}
-h2{font-family:'EB Garamond',serif;font-weight:400;font-size:34px;margin:4px 0 10px}
-.tag{font-size:10px;color:var(--m);font-weight:600;letter-spacing:.8px}
-ul{margin:14px 0 0;padding-left:18px;font-size:12px;line-height:2;color:var(--soft)}
-.phone{background:var(--pg);border-radius:34px;border:8px solid var(--ink);padding:14px 12px 16px;max-width:260px;margin:0 auto}
-.vc{background:var(--cd);border-radius:18px;padding:12px;margin-top:10px}
-.sa{font-family:'Yatra One',serif;color:var(--m);font-size:15px;text-align:center;line-height:1.6}
-.tk{background:var(--take);border-radius:12px;padding:8px 10px;margin-top:8px;font-size:11px}
-.tk .t{font-family:'Righteous',sans-serif;font-size:14px}
-.rb{--m:#2F5DA8;--take:#E8EFFA}.rb .sa{color:#2A4F8F}.dark .rb{--m:#8FB4FF;--take:#404040}.dark .rb .sa{color:#8FB4FF}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.st{background:var(--cd);border-radius:22px;padding:18px;font-size:12px;line-height:1.7;color:var(--soft)}.st b{display:block;color:var(--ink);font-size:13px;margin-bottom:4px}
-h3{font-family:'EB Garamond',serif;font-weight:400;font-size:28px;margin:44px 0 0;text-align:center}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 0 34px;margin-top:44px;font-size:11px;color:var(--soft);border-top:1px solid var(--line)}
-footer a{margin-left:14px}
-.latest{display:flex;align-items:center;gap:20px;margin-top:30px}.latest img{width:76px;height:76px;border-radius:20px}.latest div{flex:1}.latest h2{margin:2px 0 4px}.latest .b{white-space:nowrap}.latest+.grid{margin-top:16px}
-.ea{display:inline-block;position:relative;margin-left:16px}.ea summary{cursor:pointer;list-style:none;color:var(--ink)}.ea summary::-webkit-details-marker{display:none}
-.ea summary::after{content:"";display:inline-block;width:5px;height:5px;border:solid var(--m);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 8px}.ea[open] summary::after{transform:rotate(225deg);margin-bottom:0}
-.ea .m{position:absolute;right:0;top:calc(100% + 12px);z-index:5;width:300px;background:var(--cd);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.14)}
-nav .l .m a{display:flex;align-items:center;gap:12px;margin:0;padding:10px;border-radius:16px;font-size:13px;color:var(--ink)}nav .l .m a:hover,nav .l .m a:focus-visible{background:var(--pill)}
-.ea .m img{width:40px;height:40px;border-radius:12px}.ea .m small{display:block;font-size:10px;line-height:1.6;color:var(--soft);margin-top:2px}
-@media(max-width:720px){nav{position:relative}nav .l{white-space:nowrap}nav .l>.sec{display:none}.ea{position:static;margin-left:0;font-size:11px}.ea .m{left:0;right:0;width:auto;top:calc(100% - 4px);white-space:normal}.latest{flex-wrap:wrap}.latest>div{flex:1 1 100%}.latest .b{flex:1;text-align:center}.grid,.steps{grid-template-columns:1fr}nav .l a{margin-left:10px;font-size:11px}}
-.faq{margin-top:16px;padding:8px 24px}.faq details+details{border-top:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:13px;line-height:1.5}.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--m);font-size:18px;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{padding:0 34px 20px 0;max-width:720px}
+:root{--pg:#E9ECF0;--cd:#fff;--ink:#1A1A1A;--soft:#5D626B;--gold:#9A6A00;--blue:#2A4F8F;--pill:#F4F5F7;--line:#D2D6DC;--gt:#FFF7E0;--m:var(--gold)}
+.dark{--pg:#242424;--cd:#333;--ink:#ECECEC;--soft:#B9B9B9;--gold:#FFD166;--blue:#8FB4FF;--pill:#3B3B3B;--line:#4A4A4A;--gt:#3D3A30}
+.r{--m:var(--blue)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--pg);color:var(--ink);font-family:'EB Garamond',Georgia,serif;font-size:19px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--m);outline-offset:4px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}section{padding:120px 0}
+h1,h2{font-weight:400;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,6vw,78px);line-height:.98}h2{font-size:clamp(38px,4.8vw,62px);line-height:1.05}
+p{margin:0;color:var(--soft);text-wrap:pretty}.u,nav,.b,.pl,.ql{font-family:'Unbounded',system-ui,sans-serif}
+.u{font-size:12px;color:var(--soft);line-height:1.6}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px}nav b{display:flex;gap:10px;align-items:center;font-weight:600}nav img{width:32px;height:32px;border-radius:9px}
+nav span{display:flex;align-items:center;gap:26px;color:var(--soft)}nav span a:hover{color:var(--ink)}nav button{background:none;border:0;font-size:17px;cursor:pointer;padding:8px}
+.b{display:inline-block;background:var(--ink);color:var(--pg);border-radius:99px;padding:16px 26px;font-size:13px;transition:transform .2s}.b:hover{transform:translateY(-2px)}
+.ql{font-size:13px;border-bottom:1px solid var(--m);padding-bottom:3px;white-space:nowrap}.act{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:34px}
+.ea{position:relative}.ea summary{cursor:pointer;list-style:none;color:var(--ink);padding:8px 0}.ea summary::-webkit-details-marker{display:none}.ea summary::after{content:"";display:inline-block;width:5px;height:5px;border:solid var(--gold);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
+.ea .mn{position:absolute;right:0;top:calc(100% + 10px);z-index:9;width:300px;background:var(--cd);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:0 24px 50px -16px rgba(20,25,40,.35)}.ea .mn a{display:flex;gap:13px;align-items:center;padding:11px;border-radius:17px;color:var(--ink);font-size:13px}.ea .mn a:hover{background:var(--pill)}.ea img{width:42px;height:42px;border-radius:12px}.ea small{display:block;font-size:10.5px;color:var(--soft);margin-top:3px}
+.hero{padding:56px 0 110px}.hero .w{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.om{font-family:'Yatra One';color:var(--gold);font-size:19px;margin-bottom:18px}.hero p{font-size:22px;max-width:25em;margin-top:26px}
+.new{display:inline-flex;gap:10px;align-items:center;margin-top:44px;font-size:12px;font-family:'Unbounded';color:var(--soft)}.new img{width:30px;height:30px;border-radius:8px}.new u{text-decoration-color:var(--blue);text-underline-offset:4px;color:var(--ink)}
+.ph{border:9px solid #1A1A1A;border-radius:46px;overflow:hidden;background:var(--pg);box-shadow:0 40px 80px -30px rgba(20,25,40,.45);aspect-ratio:390/860;padding:9px 5px 7px}.dark .ph{border-color:#0E0E0E;box-shadow:0 0 0 1px #555,0 40px 80px -30px #000}
+.ph img{width:100%;height:100%;object-fit:contain;display:block}.ph .dk,.dark .ph .lt{display:none}.dark .ph .dk{display:block}
+.duo{position:relative;height:640px}.duo .ph{position:absolute;width:284px}.duo .ph:nth-child(1){right:0;top:60px;width:250px}.duo .ph:nth-child(2){left:0;top:0}
+.vod{background:var(--cd);text-align:center}.vod .w{max-width:960px}.vod .sa{font-family:'Yatra One';color:var(--m);font-size:clamp(17px,4.7vw,40px);line-height:1.55;margin:26px 0 30px;white-space:pre-line}
+.vod blockquote{margin:0 auto;font-size:clamp(25px,3vw,36px);line-height:1.32;max-width:22em;text-wrap:balance}.vod .tk{margin-top:24px;font-size:20px;color:var(--soft);font-style:italic}.vod .act{justify-content:center}
+.mind .w{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.pls{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.pl{border:1px solid var(--line);background:none;border-radius:99px;padding:12px 18px;font-size:13px;cursor:pointer;transition:background .2s,color .2s}.pl:hover{background:var(--cd)}.pl[aria-pressed=true]{background:var(--ink);color:var(--pg);border-color:var(--ink)}
+.mind p{font-size:21px;margin-top:18px}.ans{background:var(--cd);border-radius:32px;padding:44px;min-height:460px;display:flex;flex-direction:column}
+.ans .n{font-family:'Tinos',serif;font-size:56px;line-height:1}.ans .sa{font-family:'Yatra One';color:var(--m);font-size:19px;line-height:1.65;margin:18px 0;white-space:pre-line}.ans .en{font-size:24px;line-height:1.38;color:var(--ink)}.ans .en,.ans .tk{margin-top:0}
+.ans .tk{background:var(--gt);border-radius:18px;padding:16px 20px;font-family:'Righteous';font-size:18px;line-height:1.4;color:var(--ink);margin:24px 0 26px}.ans .ql{margin-top:auto;align-self:flex-start}
+.in{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.app .w{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.app .ph{width:310px;margin:0 auto}.app h2{color:var(--ink)}.app p{font-size:21px;margin-top:20px}
+.app ul{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}.app li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:9.5em 1fr;gap:18px;line-height:1.4}.app li b{font-weight:500;color:var(--m)}.app li span{color:var(--soft)}
+.ribhu{background:var(--cd)}.num{font-family:'Yatra One';color:var(--m);font-size:22px;margin-bottom:12px}
+.ak{background:#0B0E17;color:#F1EDE2;position:relative;height:min(920px,100vh);min-height:720px;padding:0;overflow:hidden;--m:#FFD166}.ak canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}.ak canvas:active{cursor:grabbing}
+.ak .w{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:72px;pointer-events:none}.ak a{pointer-events:auto}.ak p{color:#B9BDCA;max-width:27em;margin-top:18px;font-size:21px}.ak h2{max-width:9em}.ak .b{background:#F1EDE2;color:#0B0E17}.ak .u{color:#8E94A6}
+.days .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px}.days p{font-size:21px;margin-top:18px}.days ol{list-style:none;margin:0;padding:0}.days li{display:grid;grid-template-columns:104px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}.days li:first-child{padding-top:6px}
+.days .d{font-family:'Tinos';font-size:30px;line-height:1}.days .d small{font-family:'Unbounded';font-size:11px;color:var(--soft);margin-left:7px}.days .t{font-size:24px;line-height:1.2}.days .t i{display:block;font-style:normal;font-size:17px;color:var(--soft)}.days li.s .d{color:var(--blue)}.days li.e .d{color:var(--gold)}
+.bk{background:var(--cd)}.bks{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px}.bks>div{border-top:1px solid var(--ink);padding-top:24px}.bks h3{font-weight:400;font-size:34px;line-height:1.1;margin:10px 0 12px}.bks .ql{display:inline-block;margin-top:24px}
+.prom{text-align:center}.prom h2{font-size:clamp(42px,6.6vw,84px);line-height:1.06}.prom p{font-size:22px;max-width:28em;margin:30px auto 0}
+.faq{padding-top:40px}.faq .w{max-width:820px}.faq h2{margin-bottom:34px}.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:22px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--m);font-size:26px;line-height:1.2}.faq details[open] summary::after{content:"–"}.faq details p{padding:0 40px 26px 0}
+footer{border-top:1px solid var(--line);padding:30px 0 40px}footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}footer .u a{margin-left:20px}
+.js .fx{opacity:0;transform:translateY(22px);transition:opacity .9s,transform .9s}.js .fx.v{opacity:1;transform:none}
+@media(max-width:860px){body{font-size:18px}section{padding:84px 0}.w{padding:0 22px}nav span{gap:16px}nav .x{display:none}.hero{padding:26px 0 70px}.hero .w,.mind .w,.app .w,.days .w,.bks{grid-template-columns:1fr;gap:48px}.hero p{font-size:20px}.new{margin-top:34px}
+.duo{height:480px;width:100%;max-width:360px;margin:0 auto}.duo .ph{width:208px!important;border-width:7px;border-radius:36px}.ans{padding:30px 26px;min-height:0}.ans .ql{margin-top:0}.app .ph{width:270px}.ribhu .ph{order:2}.app li{grid-template-columns:1fr;gap:2px}.ak{height:780px;min-height:0}.ak .w{padding-bottom:48px}.ak p{font-size:19px}.days li{grid-template-columns:88px 1fr}.days li .u{grid-column:2}.bks{gap:44px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .fx{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><b><img src="/icon-192.png" alt="">selfsutras</b><span class="l"><details class="ea" id="ea"><summary>early access</summary><div class="m"><a href="/gita/"><img src="/icon-192.png" alt=""><span>Bhagavad Gita<small>Web app · English, हिंदी, मराठी</small></span></a><a href="/ribhu/"><img src="/ribhu/icon-192.png?v=2" alt=""><span>Ribhu Gita<small>Web app · English, हिंदी</small></span></a></div></details><a class="sec" href="#gita">gita app</a><a class="sec" href="#ribhu">ribhu gita</a><a href="/books/">books</a><a class="sec" href="/privacy/">privacy</a><button id="tg" aria-label="Light or dark">◐</button></span></nav>
-<section class="hero">
-  <div class="om">॥ जय श्री कृष्ण ॥</div>
-  <h1>Ancient wisdom,<br>made for today.</h1>
-  <p>Selfsutras makes calm, offline apps from India's timeless texts.<br>No account, nothing tracked, nothing leaves your phone.</p>
-  <div class="btns"><a class="b on" href="/gita/">Open the Gita web app →</a><a class="b" href="/ribhu/">Open the Ribhu Gita →</a><a class="b" href="#iphone">Install on iPhone</a><span class="b off">Google Play · coming soon</span></div>
-</section>
-<section class="card latest" id="latest">
-  <img src="/ribhu/icon-192.png?v=2" alt="">
-  <div><div class="tag">LATEST · 13 DEC 2026</div><h2>Ribhu Gita</h2><p>Our newest app: all 50 chapters of Ribhu's teaching on the Self, in Sanskrit, Hindi and English.</p></div>
-  <a class="b on" href="/ribhu/">Open the app →</a>
-</section>
-<section class="grid" id="gita">
-  <div class="card">
-    <div class="tag">APP · FREE · WORKS OFFLINE</div>
-    <h2>Bhagavad Gita</h2>
-    <p>All 701 shlokas with our own English, Hindi and Marathi translations and a one-line takeaway for each. Built for daily practice: trikal sandhya, naam jaap, pranayam, yoga asanas, guided dhyana, Ekadashi, and an offline guide for hard days.</p>
-    <ul>
-      <li>Verse of the day with today's panchang: paksha, tithi, nakshatra, Rahu kaal, Abhijit</li>
-      <li>Ekadashi dates, tithi times and parana, worked out on your phone</li>
-      <li>Akash: the 28 nakshatras in 3D, and Vyasa's sky 5,000 years ago</li>
-      <li>Narada Bhakti Sutra, bhakta stories and teachings from the Bhagavatam</li>
-      <li>Every screen in English, हिंदी and मराठी</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="phone">
-      <div style="font-family:'Yatra One';font-size:11px;text-align:center">॥ जय श्री कृष्ण ॥</div>
-      <div style="font-size:8px;color:var(--soft);display:flex;justify-content:space-between;margin-top:8px;border-top:1px dashed var(--line);padding-top:4px"><span>6:39</span><span style="color:var(--m)">abhijit</span><span>5:31</span></div>
-      <div style="font-family:'EB Garamond';font-size:18px;text-align:center;margin-top:6px">Good morning <span style="font-size:9px;color:var(--m)">· Shukla paksha</span></div>
-      <div class="vc"><div style="font-family:'Tinos',serif;font-style:italic;font-size:30px">2.47</div>
-        <div class="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन</div>
-        <div style="font-family:'Tinos',serif;font-size:12px;text-align:center;margin-top:6px">“You have a right only to your action, never to its results.”</div>
-        <div class="tk"><span style="color:var(--m);font-weight:600;font-size:9px">takeaway</span><div class="t">Own your effort, not the outcome.</div></div></div>
-    </div>
-  </div>
-</section>
-<section class="grid" id="ribhu">
-  <div class="card">
-    <div class="tag">WEB APP · FREE · WORKS OFFLINE</div>
-    <h2>Ribhu Gita</h2>
-    <p>Ribhu's teaching to Nidagha on the Self, from the Shiva Rahasya: all 50 chapters and 2,494 verses in Sanskrit with our own Hindi and English translation, bhavartha and purport.</p>
-    <ul>
-      <li>Verse of the day, reading plans and "The Ribhu Gita in 50 days"</li>
-      <li>Shiva calendar: Pradosh, Masik Shivaratri and Maha Shivaratri, worked out on your device</li>
-      <li>Japa with Om Namah Shivaya and the Mahamrityunjaya mantra, dhyana and pranayam</li>
-      <li>An offline guide that answers hard days from Ribhu's words</li>
-      <li>Every screen in English and हिंदी</li>
-    </ul>
-    <div class="btns"><a class="b on" href="/ribhu/">Open the Ribhu Gita →</a></div>
-  </div>
-  <div class="card">
-    <div class="phone rb">
-      <div style="font-family:'Yatra One';font-size:11px;text-align:center">॥ ॐ नमः शिवाय ॥</div>
-      <div style="font-size:8px;color:var(--soft);display:flex;justify-content:space-between;margin-top:8px;border-top:1px dashed var(--line);padding-top:4px"><span>6:45</span><span style="color:var(--m)">rahu kaal</span><span>5:36</span></div>
-      <div style="font-size:14px;font-weight:300;text-align:center;margin-top:6px">Good morning <span style="font-size:8px;color:var(--m)">· Shukla paksha</span></div>
-      <div class="vc"><div style="font-family:'Tinos',serif;font-size:30px">9.51</div>
-        <div class="sa">अहं ब्रह्मास्म्यहं मन्त्रश्चिन्तारोगं विनाशयेत्</div>
-        <div style="font-family:'Tinos',serif;font-size:12px;text-align:center;margin-top:6px">“The mantra ‘I am Brahman’ destroys the disease of worry.”</div>
-        <div class="tk"><span style="color:var(--m);font-weight:600;font-size:9px">purport</span><div style="font-weight:300;line-height:1.45">The remedy for worry and intellectual confusion is located in remembering one’s true nature.</div></div></div>
-    </div>
-  </div>
-</section>
-<h3 id="iphone">On iPhone, in three taps</h3>
-<section class="steps">
-  <div class="st"><b>1 · Open</b>Go to selfsutra.com/gita in Safari.</div>
-  <div class="st"><b>2 · Share</b>Tap the Share button, then “Add to Home Screen”.</div>
-  <div class="st"><b>3 · Done</b>It opens full-screen like an app and keeps working offline.</div>
-</section>
-<h3 id="books">Books</h3>
-<section class="card" style="margin-top:16px;text-align:center">
-  <div class="tag">KINDLE SERIES · 5 BOOKS</div>
-  <h2>The Way of the Koan</h2>
-  <p>Zen stories and koans for mindfulness, by Shubham Patil. Short tales to read slowly and carry into your day.</p>
-  <div class="btns"><a class="b on" href="/books/">See the books →</a></div>
-</section>
-<section class="card" id="kids" style="margin-top:16px;text-align:center">
-  <div class="tag">GOOGLE PLAY BOOKS · AGES 8 TO 12</div>
-  <h2>The Golden Lid</h2>
-  <p>Stories from the Isha Upanishad for Curious Kids, by Shubham Patil. Ten illustrated stories that join into one adventure.</p>
-  <div class="btns"><a class="b on" href="https://play.google.com/store/books/details?id=5x1BEgAAQBAJ" target="_blank" rel="noopener">Read on Google Play →</a></div>
-</section>
-<h3 id="faq">Questions, answered</h3>
-<section class="card faq">
-  <details><summary>Are the apps free?</summary><p>Yes. You can open the Bhagavad Gita and Ribhu Gita web apps and read every chapter for free, with no account.</p></details>
-  <details><summary>What does early access mean?</summary><p>The web apps are ready to use now, and we keep improving them. New features reach you by themselves when you open the app online.</p></details>
-  <details><summary>Do they work without internet?</summary><p>Yes. Open the app once while you are online and let it finish loading. After that the verses, translations and practices work offline. Sandhya music is saved the first time you play it.</p></details>
-  <details><summary>Which languages can I read in?</summary><p>The Bhagavad Gita is in English, Hindi and Marathi, and the Ribhu Gita is in English and Hindi. Both show the original Sanskrit.</p></details>
-  <details><summary>How do I install it on my phone?</summary><p>On iPhone, open the app in Safari, tap Share, then “Add to Home Screen”. On Android, open it in Chrome, tap the menu, then “Add to Home screen”. The Bhagavad Gita app is also coming to Google Play.</p></details>
-  <details><summary>Are my notes and bookmarks private?</summary><p>Yes. Notes, bookmarks and streaks stay on your own device and are never sent to us. If you clear your browser's data for this site, they are deleted too.</p></details>
-  <details><summary>What is the Ribhu Gita?</summary><p>It is the teaching of the sage Ribhu to his student Nidagha on the nature of the Self, from the Shiva Rahasya. Our app has all 50 chapters.</p></details>
-  <details><summary>Where can I get the books?</summary><p>The Way of the Koan series is on Amazon Kindle. The Golden Lid, for children aged 8 to 12, is on Google Play Books.</p></details>
-</section>
-<footer><span>© Selfsutras · <a href="mailto:selfsutras@gmail.com" style="margin:0">selfsutras@gmail.com</a></span><span><a href="/privacy/">Privacy policy</a><a href="/licenses.txt">Licences</a></span></footer>
-</div>
-<script>
-const k='ss.dark';let d=false;try{d=JSON.parse(localStorage.getItem(k))===true}catch{}
-const ap=()=>document.documentElement.classList.toggle('dark',d);ap();
-document.getElementById('tg').onclick=()=>{d=!d;try{localStorage.setItem(k,JSON.stringify(d))}catch{}ap()};
-const ea=document.getElementById('ea');
-document.addEventListener('click',e=>{if(!ea.contains(e.target)||e.target.closest('.m a'))ea.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ea.open){ea.open=false;ea.querySelector('summary').focus()}});
-</script>
+<header class="w"><nav><b><img src="/icon-192.png" alt="">selfsutras</b><span><details class="ea" id="ea"><summary>early access</summary><div class="mn"><a href="/gita/"><img src="/icon-192.png" alt=""><span style="display:block">Bhagavad Gita<small>English, हिंदी, मराठी</small></span></a><a href="/ribhu/"><img src="/ribhu/icon-192.png?v=2" alt=""><span style="display:block">Ribhu Gita<small>English, हिंदी</small></span></a></div></details><a class="x" href="#akash">akash</a><a class="x" href="#days">sacred days</a><a class="x" href="#books">books</a><button id="tg" aria-label="Switch light or dark">◐</button></span></nav></header>
+<main>
+<section class="hero"><div class="w"><div>
+<div class="om">॥ जय श्री कृष्ण ॥</div><h1>Ancient wisdom,<br>made for today.</h1>
+<p>Calm, offline apps from India's timeless texts. No account, nothing tracked, nothing leaves your phone.</p>
+<div class="act"><a class="b" href="/gita/">Open the Bhagavad Gita</a><a class="ql r" href="/ribhu/">or the Ribhu Gita</a></div>
+<a class="new r" href="#ribhu"><img src="/ribhu/icon-192.png?v=2" alt=""><span>New: <u>all 50 chapters of the Ribhu Gita</u></span></a></div>
+<div class="duo"><div class="ph"><img class="lt" src="/home/ribhu-today-light.webp" width="624" height="1350" alt="Ribhu Gita app, today screen"><img class="dk" src="/home/ribhu-today-dark.webp" width="624" height="1350" alt="Ribhu Gita app, today screen" loading="lazy"></div><div class="ph"><img class="lt" src="/home/gita-today-light.webp" width="624" height="1350" alt="Bhagavad Gita app, today screen"><img class="dk" src="/home/gita-today-dark.webp" width="624" height="1350" alt="Bhagavad Gita app, today screen" loading="lazy"></div></div></div></section>
+
+<section class="vod" id="today"><div class="w fx"><div class="u" id="vh"></div><div class="sa" lang="sa" id="vs"></div><blockquote id="ve"></blockquote><p class="tk" id="vt"></p><div class="act"><a class="ql" id="vl">Read it in the app</a></div></div></section>
+
+<section class="mind" id="mind"><div class="w"><div class="fx"><h2>How's your mind today?</h2><p>Choose what you feel. The Gita has a verse for it.</p><div class="pls" id="pls"></div></div><div class="ans fx" aria-live="polite"><div id="an"></div></div></div></section>
+
+<section class="app" id="gita" style="padding-top:40px"><div class="w"><div class="ph fx"><img class="lt" src="/home/gita-jaap-light.webp" width="624" height="1350" alt="Naam jaap counter with 108 beads" loading="lazy"><img class="dk" src="/home/gita-jaap-dark.webp" width="624" height="1350" alt="Naam jaap counter with 108 beads" loading="lazy"></div><div class="fx"><div class="num" lang="hi">भगवद् गीता</div><h2>A Gita you practise, not only read</h2><p>All 701 shlokas in our own English, Hindi and Marathi, with a one-line takeaway for each.</p>
+<ul><li><b>Each morning</b><span>Verse of the day with tithi, nakshatra and Rahu kaal</span></li><li><b>Through the day</b><span>Trikal sandhya, naam jaap, pranayam and yoga asanas</span></li><li><b>On hard days</b><span>An offline guide that answers from the Gita</span></li><li><b>For the curious</b><span>Narada Bhakti Sutra, bhakta stories and quizzes</span></li></ul><div class="act"><a class="b" href="/gita/">Open the Bhagavad Gita</a><span class="u">Google Play coming soon</span></div></div></div></section>
+
+<section class="ak" id="akash"><canvas id="sky" aria-label="Turning sphere of the 28 nakshatras"></canvas><div class="w"><h2>The sky Vyasa watched</h2><p>28 nakshatras, each star at its true place. Drag to turn the sky, then travel back 5,000 years in the app.</p><div class="act"><a class="b" href="/gita/#/akash">Open Akash</a></div></div></section>
+
+<section class="app ribhu r" id="ribhu"><div class="w"><div class="fx"><div class="num" lang="hi">ऋभु गीता</div><h2>Ribhu's teaching on the Self</h2><p>All 50 chapters from the Shiva Rahasya, in Sanskrit with our own Hindi and English translation, bhavartha and purport.</p>
+<ul><li><b>50 days</b><span>A reading plan, one chapter a day</span></li><li><b>Shiva calendar</b><span>Pradosh, Masik Shivaratri and Maha Shivaratri</span></li><li><b>Japa</b><span>Om Namah Shivaya and the Mahamrityunjaya mantra</span></li></ul><div class="act"><a class="b" href="/ribhu/">Open the Ribhu Gita</a></div></div><div class="ph fx"><img class="lt" src="/home/ribhu-today-light.webp" width="624" height="1350" alt="Ribhu Gita app, today screen" loading="lazy"><img class="dk" src="/home/ribhu-today-dark.webp" width="624" height="1350" alt="Ribhu Gita app, today screen" loading="lazy"></div></div></section>
+
+<section class="days" id="days"><div class="w"><div class="fx"><h2>Upcoming sacred days</h2><p>Worked out from the Sun and Moon for central India. Open the app for fasting and parana times.</p></div><ol class="fx" id="dl"></ol></div></section>
+
+<section class="bk" id="books"><div class="w fx"><h2>Books by Shubham Patil</h2><div class="bks"><div><div class="u">Five books on Kindle</div><h3>The Way of the Koan</h3><p>Zen stories and koans for mindfulness. Short tales to read slowly and carry into your day.</p><a class="ql" href="/books/">See the books</a></div><div><div class="u">Google Play Books, ages 8 to 12</div><h3>The Golden Lid</h3><p>Stories from the Isha Upanishad for curious kids. Ten illustrated stories that join into one adventure.</p><a class="ql" href="https://play.google.com/store/books/details?id=5x1BEgAAQBAJ">Read on Google Play</a></div></div></div></section>
+
+<section class="prom"><div class="w fx"><h2>No account.<br>Nothing tracked.<br>Nothing leaves your phone.</h2><p>Your notes, bookmarks and streaks stay on your own device. The apps are free, and they work without internet.</p></div></section>
+
+<section class="faq" id="faq"><div class="w"><h2>Questions, answered</h2><details><summary>Are the apps free?</summary><p>Yes. You can open the Bhagavad Gita and Ribhu Gita web apps and read every chapter for free, with no account.</p></details><details><summary>What does early access mean?</summary><p>The web apps are ready to use now, and we keep improving them. New features reach you by themselves when you open the app online.</p></details><details><summary>Do they work without internet?</summary><p>Yes. Open the app once while you are online and let it finish loading. After that the verses, translations and practices work offline. Sandhya music is saved the first time you play it.</p></details><details><summary>Which languages can I read in?</summary><p>The Bhagavad Gita is in English, Hindi and Marathi, and the Ribhu Gita is in English and Hindi. Both show the original Sanskrit.</p></details><details id="iphone"><summary>How do I install it on my phone?</summary><p>On iPhone, open the app in Safari, tap Share, then “Add to Home Screen”. On Android, open it in Chrome, tap the menu, then “Add to Home screen”. The Bhagavad Gita app is also coming to Google Play.</p></details><details><summary>Are my notes and bookmarks private?</summary><p>Yes. Notes, bookmarks and streaks stay on your own device and are never sent to us. If you clear your browser's data for this site, they are deleted too.</p></details><details><summary>What is the Ribhu Gita?</summary><p>It is the teaching of the sage Ribhu to his student Nidagha on the nature of the Self, from the Shiva Rahasya. Our app has all 50 chapters.</p></details><details><summary>Where can I get the books?</summary><p>The Way of the Koan series is on Amazon Kindle. The Golden Lid, for children aged 8 to 12, is on Google Play Books.</p></details></div></section>
+</main><footer><div class="w u"><span>© Selfsutras · <a href="mailto:selfsutras@gmail.com" style="margin:0">selfsutras@gmail.com</a></span><span><a href="/privacy/">Privacy policy</a><a href="/licenses.txt">Licences</a></span></div></footer>
+<script defer src="/ribhu/astro.js"></script>
+<script defer src="/home/home.js?v=1"></script>
 </body>
 </html>
