@@ -7,12 +7,13 @@ function save(b,n){const a=document.createElement('a');a.href=URL.createObjectUR
 const LG=['en','hi','mr'];let lg='en',TR=null,moodI=0;try{const l=localStorage.getItem('home.lang');if(LG.includes(l))lg=l}catch{}
 const tr=v=>{const t=lg!=='en'&&TR&&TR[v[0]];return t?[t[lg==='hi'?0:2],t[lg==='hi'?1:3],lg]:[v[2],v[3],'en']};
 const loadTR=()=>TR?Promise.resolve():fetch('/home/lang.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{TR=j});
-const put=(el,t,l)=>{el.textContent=t;el.lang=l};
+// Yatra One breaks conjuncts when lang is mr, so Marathi text is marked hi for shaping
+const put=(el,t,l)=>{el.textContent=t;el.lang=l==='mr'?'hi':l};
 const F=DATA.fav.filter(v=>!DATA.skip.includes(v[0]));let cur,today0;{const A=DATA.fav,n=A.length;let i=(ep*7+3)%n;while(DATA.skip.includes(A[i][0]))i=(i+1)%n;cur=today0=A[i]}
 const verse=()=>{const v=cur,[m,k,l]=tr(v);$('#vh').textContent=(v===today0?'Verse of the day, ':'')+'Bhagavad Gita '+v[0];$('#vs').textContent=v[1];put($('#ve'),'“'+m+'”',l);put($('#vt'),k,l);$('#vl').href=url(v[0]);$('#vb').hidden=v===today0;document.querySelectorAll('#lg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lg))};
 const fade=()=>{const c=$('#vc');c.classList.remove('in');void c.offsetWidth;c.classList.add('in')};
 $('#vn').onclick=()=>{cur=F[(F.indexOf(cur)+1+Math.floor(Math.random()*(F.length-1)))%F.length];verse();fade()};$('#vb').onclick=()=>{cur=today0;verse();fade();$('#vn').focus()};
-const setLang=async l=>{try{if(l!=='en')await loadTR()}catch{$('#vm').textContent='That language could not load. Check your connection and try again.';return}$('#vm').textContent='';lg=l;try{localStorage.setItem('home.lang',l)}catch{}verse();fade();show(moodI)};
+const setLang=async l=>{try{if(l!=='en')await loadTR()}catch{$('#vm').textContent='That language could not load. Check your connection and try again.';return}$('#vm').textContent='';lg=l;try{localStorage.setItem('home.lang',l)}catch{}verse();fade();show(moodI);document.dispatchEvent(new Event('lang'))};
 document.querySelectorAll('#lg button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 // 25 moods, 6 shlokas each. Starts on a new one each day, moves on at every tap and every 20 seconds while in view
 const VM=Object.fromEntries([...DATA.fav,...DATA.mv].map(v=>[v[0],v])),pos=DATA.mind.map((m,i)=>(ep+i)%m[1].length);let auto=!matchMedia('(prefers-reduced-motion:reduce)').matches,seen=false,left=20;
