@@ -106,5 +106,5 @@ const Astro = (() => {
     }
     return out;
   }
-  return { panchang, sunDay, rahu, abhijit, ekadashis, shivaDays, ymd, addDays, msAt, IST };
+  return { panchang, sunDay, rahu, abhijit, ekadashis, shivaDays, ymd, addDays, msAt, IST, sun, moon, elong, aya, cross, crossBefore, NAKS };
 })();
