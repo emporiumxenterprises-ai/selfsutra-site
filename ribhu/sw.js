@@ -1,5 +1,5 @@
 // Offline cache for the Ribhu Gita web app. Bump the version when files change.
-const V = 'ribhu-v3';
+const V = 'ribhu-v4';
 const FILES = ['./', 'index.html', 'data.js', 'kt.js', 'astro.js', 'app.js', 'screens-main.js', 'screens-explore.js', 'screens-practice.js', 'screens-ai.js', 'kaal.js',
   'ribhu.json', 'ui_strings.json', 'guidance.json', 'manifest.webmanifest',
   '/fonts.css', '/fonts/unbounded_light.woff2', '/fonts/unbounded_regular.woff2', '/fonts/yatra_one.woff2', '/fonts/tinos_regular.woff2', '/fonts/righteous.woff2',
