@@ -24,6 +24,11 @@ FEEDS = [
     ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", True),
     ("Nature", "https://www.nature.com/subjects/archaeology.rss", True),
     ("Phys.org", "https://phys.org/rss-feed/science-news/archaeology-fossils/", True),
+    ("The Hindu", "https://www.thehindu.com/society/history-and-culture/feeder/default.rss", False),
+    ("The Hindu", "https://www.thehindu.com/sci-tech/science/feeder/default.rss", True),
+    ("ScienceDaily", "https://www.sciencedaily.com/rss/fossils_ruins/ancient_civilizations.xml", True),
+    ("HeritageDaily", "https://www.heritagedaily.com/category/archaeology/feed", True),
+    ("Arkeonews", "https://arkeonews.net/feed/", True),
 ]
 
 TOPIC = re.compile(r"archaeolog|excavat|inscription|epigraph|copper plate|manuscript|sanskrit|vedic|rigveda|veda\b|"
@@ -64,8 +69,23 @@ def date_of(s):
         return None
 
 
+def loose(xml):
+    """For feeds that aren't well-formed XML: pull items out with patterns."""
+    s = xml.decode("utf-8", "replace")
+    for block in re.findall(r"<item[\s>].*?</item>", s, re.S | re.I):
+        def tag(n):
+            m = re.search(r"<%s[^>]*>(.*?)</%s>" % (n, n), block, re.S | re.I)
+            v = (m.group(1) if m else "").strip()
+            return re.sub(r"^<!\[CDATA\[(.*)\]\]>$", r"\1", v, flags=re.S).strip()
+        yield tag("title"), tag("link"), tag("pubDate")
+
+
 def items(xml):
-    root = ET.fromstring(xml)
+    try:
+        root = ET.fromstring(xml)
+    except ET.ParseError:
+        yield from loose(xml)
+        return
     atom = "{http://www.w3.org/2005/Atom}"
     for it in root.iter("item"):
         yield text(it, "title"), text(it, "link"), text(it, "pubDate", "{http://purl.org/dc/elements/1.1/}date")
