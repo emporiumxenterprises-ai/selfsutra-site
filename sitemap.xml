@@ -783,8 +783,10 @@
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-4/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-5/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-6/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-12/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-15/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-1/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-1/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-1/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
@@ -1065,6 +1067,40 @@
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-6/verse-45/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-6/verse-46/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-6/verse-47/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-4/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-5/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-6/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-7/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-8/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-9/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-10/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-11/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-12/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-13/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-14/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-15/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-16/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-17/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-21/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-22/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-23/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-24/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-25/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-26/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-27/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-28/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-29/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-30/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-31/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-32/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-33/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-9/verse-34/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-12/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-12/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-12/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
@@ -1105,14 +1141,94 @@
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-15/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-15/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-15/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-4/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-5/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-6/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-7/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-8/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-9/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-10/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-11/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-12/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-13/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-14/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-15/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-16/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-17/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-21/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-22/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-23/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-24/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-25/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-26/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-27/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-28/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-29/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-30/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-31/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-32/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-33/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-34/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-35/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-36/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-37/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-38/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-39/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-40/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-41/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-42/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-43/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-44/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-45/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-46/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-47/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-48/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-49/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-50/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-51/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-52/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-53/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-54/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-55/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-56/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-57/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-58/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-59/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-60/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-61/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-62/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-63/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-64/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-65/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-66/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-67/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-68/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-69/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-70/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-71/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-72/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-73/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-74/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-75/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-76/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-77/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/hi/bhagavad-gita/chapter-18/verse-78/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-1/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-2/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-3/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-4/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-5/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-6/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-12/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-15/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-1/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-1/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-1/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
@@ -1393,6 +1509,40 @@
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-6/verse-45/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-6/verse-46/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-6/verse-47/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-4/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-5/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-6/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-7/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-8/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-9/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-10/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-11/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-12/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-13/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-14/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-15/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-16/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-17/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-21/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-22/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-23/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-24/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-25/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-26/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-27/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-28/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-29/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-30/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-31/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-32/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-33/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-9/verse-34/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-12/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-12/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-12/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
@@ -1433,4 +1583,82 @@
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-15/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-15/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-15/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-1/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-2/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-3/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-4/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-5/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-6/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-7/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-8/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-9/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-10/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-11/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-12/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-13/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-14/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-15/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-16/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-17/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-18/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-19/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-20/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-21/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-22/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-23/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-24/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-25/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-26/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-27/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-28/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-29/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-30/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-31/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-32/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-33/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-34/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-35/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-36/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-37/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-38/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-39/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-40/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-41/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-42/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-43/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-44/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-45/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-46/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-47/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-48/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-49/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-50/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-51/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-52/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-53/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-54/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-55/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-56/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-57/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-58/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-59/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-60/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-61/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-62/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-63/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-64/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-65/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-66/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-67/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-68/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-69/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-70/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-71/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-72/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-73/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-74/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-75/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-76/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-77/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
+  <url><loc>https://selfsutra.com/mr/bhagavad-gita/chapter-18/verse-78/</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
 </urlset>
