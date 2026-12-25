@@ -338,8 +338,8 @@
 {
 "c": 1,
 "v": 26,
-"sa": "तत्रापश्यत्स्थितान्पार्थः पितृ़नथ पितामहान्।\nआचार्यान्मातुलान्भ्रातृ़न्पुत्रान्पौत्रान्सखींस्तथा॥",
-"tr": "tatrāpaśyatsthitānpārthaḥ pitṛ़natha pitāmahān\nācāryānmātulānbhrātṛ़nputrānpautrānsakhīṃstathā",
+"sa": "तत्रापश्यत्स्थितान्पार्थः पितॄनथ पितामहान्।\nआचार्यान्मातुलान्भ्रातॄन्पुत्रान्पौत्रान्सखींस्तथा॥",
+"tr": "tatrāpaśyatsthitānpārthaḥ pitṝnatha pitāmahān\nācāryānmātulānbhrātṝnputrānpautrānsakhīṃstathā",
 "mean": "There Partha saw standing fathers and grandfathers, teachers, uncles, brothers, sons, grandsons and friends,",
 "take": "Conflicts are hardest within families.",
 "purport": "Arjuna sees fathers, grandfathers, teachers, uncles, brothers, sons, grandsons and friends. The enemy has become family. This is the turning point: the field of dharma has become, in his eyes, a field of relationships."
@@ -410,8 +410,8 @@
 {
 "c": 1,
 "v": 34,
-"sa": "आचार्याः पितरः पुत्रास्तथैव च पितामहाः।\nमातुलाः श्चशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा॥",
-"tr": "ācāryāḥ pitaraḥ putrāstathaiva ca pitāmahāḥ\nmātulāḥ ścaśurāḥ pautrāḥ śyālāḥ sambandhinastathā",
+"sa": "आचार्याः पितरः पुत्रास्तथैव च पितामहाः।\nमातुलाः श्वशुराः पौत्राः श्यालाः सम्बन्धिनस्तथा॥",
+"tr": "ācāryāḥ pitaraḥ putrāstathaiva ca pitāmahāḥ\nmātulāḥ śvaśurāḥ pautrāḥ śyālāḥ sambandhinastathā",
 "mean": "I see teachers here, and men who are fathers and sons to us; grandfathers and grandsons; uncles, in-laws and the rest of our family.",
 "take": "Relationships give life its meaning.",
 "purport": "Teachers, fathers, sons, grandfathers, uncles, fathers-in-law, grandsons, brothers-in-law and kinsmen: the list repeats as grief repeats. A sorrowing mind circles back to the same faces again and again."
@@ -788,8 +788,8 @@
 {
 "c": 2,
 "v": 29,
-"sa": "आश्चर्यवत्पश्यति कश्चिदेन\nमाश्चर्यवद्वदति तथैव चान्यः।\nआश्चर्यवच्चैनमन्यः श्रृणोति\nश्रुत्वाप्येनं वेद न चैव कश्चित्॥",
-"tr": "āścaryavatpaśyati kaścidena\nmāścaryavadvadati tathaiva cānyaḥ\nāścaryavaccainamanyaḥ śrṛṇoti\nśrutvāpyenaṃ veda na caiva kaścit",
+"sa": "आश्चर्यवत्पश्यति कश्चिदेन\nमाश्चर्यवद्वदति तथैव चान्यः।\nआश्चर्यवच्चैनमन्यः शृणोति\nश्रुत्वाप्येनं वेद न चैव कश्चित्॥",
+"tr": "āścaryavatpaśyati kaścidena\nmāścaryavadvadati tathaiva cānyaḥ\nāścaryavaccainamanyaḥ śṛṇoti\nśrutvāpyenaṃ veda na caiva kaścit",
 "mean": "Some see this self as a wonder, some speak of it as a wonder, and some hear of it as a wonder; yet even after hearing, no one truly knows it.",
 "take": "Stay curious; the self is a wonder to discover.",
 "purport": "Some see the soul as a wonder, some speak of it as a wonder, some hear of it as a wonder, and even after hearing, none truly knows it. The Katha Upanishad says many do not even hear of it, and those who hear do not understand (Katha 1.2.7). Knowledge of the self is rare not because it is hidden, but because the mind is turned outward."
@@ -824,8 +824,8 @@
 {
 "c": 2,
 "v": 33,
-"sa": "अथ चैत्त्वमिमं धर्म्यं संग्रामं न करिष्यसि।\nततः स्वधर्मं कीर्तिं च हित्वा पापमवाप्स्यसि॥",
-"tr": "atha caittvamimaṃ dharmyaṃ saṃgrāmaṃ na kariṣyasi\ntataḥ svadharmaṃ kīrtiṃ ca hitvā pāpamavāpsyasi",
+"sa": "अथ चेत्त्वमिमं धर्म्यं संग्रामं न करिष्यसि।\nततः स्वधर्मं कीर्तिं च हित्वा पापमवाप्स्यसि॥",
+"tr": "atha cettvamimaṃ dharmyaṃ saṃgrāmaṃ na kariṣyasi\ntataḥ svadharmaṃ kīrtiṃ ca hitvā pāpamavāpsyasi",
 "mean": "But if you do not fight this righteous battle, you will give up your duty and your honour, and you will incur sin.",
 "take": "Running from duty has its own cost.",
 "purport": "If you do not fight this righteous war, you will lose your duty and your honour and incur sin. Giving up duty is not neutral. The Gita teaches that failing to do what one ought is itself a fault."
@@ -878,8 +878,8 @@
 {
 "c": 2,
 "v": 39,
-"sa": "एषा तेऽभिहिता सांख्ये बुद्धिर्योगे त्विमां श्रृणु।\nबुद्ध्यायुक्तो यया पार्थ कर्मबन्धं प्रहास्यसि॥",
-"tr": "eṣā te'bhihitā sāṃkhye buddhiryoge tvimāṃ śrṛṇu\nbuddhyāyukto yayā pārtha karmabandhaṃ prahāsyasi",
+"sa": "एषा तेऽभिहिता सांख्ये बुद्धिर्योगे त्विमां शृणु।\nबुद्ध्यायुक्तो यया पार्थ कर्मबन्धं प्रहास्यसि॥",
+"tr": "eṣā te'bhihitā sāṃkhye buddhiryoge tvimāṃ śṛṇu\nbuddhyāyukto yayā pārtha karmabandhaṃ prahāsyasi",
 "mean": "This is the understanding of Sankhya, which I have explained to you. Now hear about Yoga, the wisdom of action, joined with which, Partha, you will break the bondage of karma.",
 "take": "Knowing is half; skilful action completes it.",
 "purport": "So far I have explained this to you through sankhya, analytical knowledge. Now hear it through yoga, by which, joined to this understanding, you will break the bondage of karma. Sankhya shows what the self is; yoga shows how to act as the self. Knowledge and practice are two wings of the same bird."
@@ -1823,8 +1823,8 @@
 {
 "c": 4,
 "v": 29,
-"sa": "अपाने जुह्वति प्राण प्राणेऽपानं तथाऽपरे।\nप्राणापानगती रुद्ध्वा प्राणायामपरायणाः॥",
-"tr": "apāne juhvati prāṇa prāṇe'pānaṃ tathā'pare\nprāṇāpānagatī ruddhvā prāṇāyāmaparāyaṇāḥ",
+"sa": "अपाने जुह्वति प्राणं प्राणेऽपानं तथाऽपरे।\nप्राणापानगती रुद्ध्वा प्राणायामपरायणाः॥",
+"tr": "apāne juhvati prāṇaṃ prāṇe'pānaṃ tathā'pare\nprāṇāpānagatī ruddhvā prāṇāyāmaparāyaṇāḥ",
 "mean": "Some make breathing their yajna. They pour the breath that rises into the breath that falls, and the falling into the rising, until both grow still.",
 "take": "Even the breath can become practice.",
 "purport": "Others offer the outgoing breath into the incoming, and the incoming into the outgoing, restraining both, intent on pranayama. The breath itself becomes an offering, steadying the mind for meditation."
@@ -1841,8 +1841,8 @@
 {
 "c": 4,
 "v": 31,
-"sa": "यज्ञशिष्टामृतभुजो यान्ति ब्रह्म सनातनम्।\nनायं लोकोऽस्त्ययज्ञस्य कुतो़ऽन्यः कुरुसत्तम॥",
-"tr": "yajñaśiṣṭāmṛtabhujo yānti brahma sanātanam\nnāyaṃ loko'styayajñasya kuto़'nyaḥ kurusattama",
+"sa": "यज्ञशिष्टामृतभुजो यान्ति ब्रह्म सनातनम्।\nनायं लोकोऽस्त्ययज्ञस्य कुतोऽन्यः कुरुसत्तम॥",
+"tr": "yajñaśiṣṭāmṛtabhujo yānti brahma sanātanam\nnāyaṃ loko'styayajñasya kuto'nyaḥ kurusattama",
 "mean": "Those who enjoy the nectar left after sacrifice reach the eternal Brahman. This world is not for one who does not sacrifice, let alone the next, best of the Kurus.",
 "take": "A life without giving is poor in every world.",
 "purport": "Those who eat the nectar left from sacrifice reach the eternal Brahman. This world is not for one who does not sacrifice, let alone the next. Life without giving is poor even here."
@@ -2012,8 +2012,8 @@
 {
 "c": 5,
 "v": 8,
-"sa": "नैव किंचित्करोमीति युक्तो मन्येत तत्त्ववित्।\nपश्यन् श्रृणवन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्स्वपन् श्वसन्॥",
-"tr": "naiva kiṃcitkaromīti yukto manyeta tattvavit\npaśyan śrṛṇavanspṛśañjighrannaśnangacchansvapan śvasan",
+"sa": "नैव किंचित्करोमीति युक्तो मन्येत तत्त्ववित्।\nपश्यन् शृण्वन्स्पृशञ्जिघ्रन्नश्नन्गच्छन्स्वपन् श्वसन्॥",
+"tr": "naiva kiṃcitkaromīti yukto manyeta tattvavit\npaśyan śṛṇvanspṛśañjighrannaśnangacchansvapan śvasan",
 "mean": "The one who knows the truth, joined in yoga, thinks, 'I do nothing at all,' while seeing, hearing, touching, smelling, eating, walking, sleeping and breathing,",
 "take": "Let the senses work while you stay the witness.",
 "purport": "The knower of truth, joined in yoga, thinks 'I do nothing at all' while seeing, hearing, touching, smelling, eating, walking, sleeping and breathing. The senses do their work; the soul, connected to the Lord, does not claim them as its own achievements."
@@ -3335,8 +3335,8 @@
 {
 "c": 9,
 "v": 21,
-"sa": "ते तं भुक्त्वा स्वर्गलोकं विशालं\nक्षीणे पुण्ये मर्त्यलोकं विशन्ति।\nएव त्रयीधर्ममनुप्रपन्ना\nगतागतं कामकामा लभन्ते॥",
-"tr": "te taṃ bhuktvā svargalokaṃ viśālaṃ\nkṣīṇe puṇye martyalokaṃ viśanti\neva trayīdharmamanuprapannā\ngatāgataṃ kāmakāmā labhante",
+"sa": "ते तं भुक्त्वा स्वर्गलोकं विशालं\nक्षीणे पुण्ये मर्त्यलोकं विशन्ति।\nएवं त्रयीधर्ममनुप्रपन्ना\nगतागतं कामकामा लभन्ते॥",
+"tr": "te taṃ bhuktvā svargalokaṃ viśālaṃ\nkṣīṇe puṇye martyalokaṃ viśanti\nevaṃ trayīdharmamanuprapannā\ngatāgataṃ kāmakāmā labhante",
 "mean": "Having enjoyed that vast heaven, when their merit is used up, they return to the world of mortals. Following the rituals and desiring pleasures, they come and go.",
 "take": "Spending merit on pleasure keeps you on the wheel.",
 "purport": "Having enjoyed the vast heavenly world, they return to the world of mortals when their merit is exhausted. Following the Vedic rituals for desires, they come and go. Heaven is a holiday, not a home."
@@ -3371,8 +3371,8 @@
 {
 "c": 9,
 "v": 25,
-"sa": "यान्ति देवव्रता देवान् पितृ़न्यान्ति पितृव्रताः।\nभूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम्॥",
-"tr": "yānti devavratā devān pitṛ़nyānti pitṛvratāḥ\nbhūtāni yānti bhūtejyā yānti madyājino'pi mām",
+"sa": "यान्ति देवव्रता देवान् पितॄन्यान्ति पितृव्रताः।\nभूतानि यान्ति भूतेज्या यान्ति मद्याजिनोऽपि माम्॥",
+"tr": "yānti devavratā devān pitṝnyānti pitṛvratāḥ\nbhūtāni yānti bhūtejyā yānti madyājino'pi mām",
 "mean": "Worshippers of the gods go to the gods, worshippers of the ancestors go to the ancestors, worshippers of spirits go to spirits, and my worshippers come to me.",
 "take": "You go where your devotion points.",
 "purport": "Worshippers of the devtas go to the devtas, worshippers of the ancestors go to the ancestors, worshippers of spirits go to the spirits, and My worshippers come to Me. We reach what we worship."
@@ -3461,8 +3461,8 @@
 {
 "c": 10,
 "v": 1,
-"sa": "श्री भगवानुवाच\nभूय एव महाबाहो श्रृणु मे परमं वचः।\nयत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया॥",
-"tr": "śrī bhagavānuvāca\nbhūya eva mahābāho śrṛṇu me paramaṃ vacaḥ\nyatte'haṃ prīyamāṇāya vakṣyāmi hitakāmyayā",
+"sa": "श्री भगवानुवाच\nभूय एव महाबाहो शृणु मे परमं वचः।\nयत्तेऽहं प्रीयमाणाय वक्ष्यामि हितकाम्यया॥",
+"tr": "śrī bhagavānuvāca\nbhūya eva mahābāho śṛṇu me paramaṃ vacaḥ\nyatte'haṃ prīyamāṇāya vakṣyāmi hitakāmyayā",
 "mean": "Shri Bhagavan said: Hear again, mighty-armed one, my supreme word, which I will speak to you, who delight in it, wishing your good.",
 "take": "Good teaching is given out of care.",
 "purport": "Listen again, mighty-armed one, to My supreme word, which I speak for your good because you delight in it. Arjuna's joy in hearing draws more teaching from the Lord. Love for the Lord's words opens the treasury."
@@ -3614,8 +3614,8 @@
 {
 "c": 10,
 "v": 18,
-"sa": "विस्तरेणात्मनो योगं विभूतिं च जनार्दन।\nभूयः कथय तृप्तिर्हि श्रृण्वतो नास्ति मेऽमृतम्॥",
-"tr": "vistareṇātmano yogaṃ vibhūtiṃ ca janārdana\nbhūyaḥ kathaya tṛptirhi śrṛṇvato nāsti me'mṛtam",
+"sa": "विस्तरेणात्मनो योगं विभूतिं च जनार्दन।\nभूयः कथय तृप्तिर्हि शृण्वतो नास्ति मेऽमृतम्॥",
+"tr": "vistareṇātmano yogaṃ vibhūtiṃ ca janārdana\nbhūyaḥ kathaya tṛptirhi śṛṇvato nāsti me'mṛtam",
 "mean": "Tell me again in detail of your yoga and glory, Janardana, for I am never satisfied hearing your nectar-like words.",
 "take": "Good words never grow old.",
 "purport": "Tell me again in detail of Your yoga and glories, Janardana, for I am not satisfied hearing Your nectar-like words. The devotee's thirst for hearing about the Lord never ends."
@@ -3713,8 +3713,8 @@
 {
 "c": 10,
 "v": 29,
-"sa": "अनन्तश्चास्मि नागानां वरुणो यादसामहम्।\nपितृ़णामर्यमा चास्मि यमः संयमतामहम्॥",
-"tr": "anantaścāsmi nāgānāṃ varuṇo yādasāmaham\npitṛ़ṇāmaryamā cāsmi yamaḥ saṃyamatāmaham",
+"sa": "अनन्तश्चास्मि नागानां वरुणो यादसामहम्।\nपितॄणामर्यमा चास्मि यमः संयमतामहम्॥",
+"tr": "anantaścāsmi nāgānāṃ varuṇo yādasāmaham\npitṝṇāmaryamā cāsmi yamaḥ saṃyamatāmaham",
 "mean": "Of nagas I am Ananta; of water beings, Varuna; of ancestors, Aryaman; and of those who restrain, I am Yama.",
 "take": "Order and restraint are also divine.",
 "purport": "Of nagas I am Ananta; of water beings, Varuna; of ancestors, Aryama; of controllers, Yama. Ananta Shesha, on whom the Lord rests, is named first."
@@ -4316,8 +4316,8 @@
 {
 "c": 11,
 "v": 54,
-"sa": "भक्त्या त्वनन्यया शक्यमहमेवंविधोऽर्जुन।\nज्ञातुं दृष्टुं च तत्त्वेन प्रवेष्टुं च परंतप॥",
-"tr": "bhaktyā tvananyayā śakyamahamevaṃvidho'rjuna\njñātuṃ dṛṣṭuṃ ca tattvena praveṣṭuṃ ca paraṃtapa",
+"sa": "भक्त्या त्वनन्यया शक्य अहमेवंविधोऽर्जुन।\nज्ञातुं द्रष्टुं च तत्त्वेन प्रवेष्टुं च परंतप॥",
+"tr": "bhaktyā tvananyayā śakya ahamevaṃvidho'rjuna\njñātuṃ draṣṭuṃ ca tattvena praveṣṭuṃ ca paraṃtapa",
 "mean": "But by undivided devotion, Arjuna, I can be known in this way, seen in truth and entered, scorcher of foes.",
 "take": "Undivided devotion is the key.",
 "purport": "But by undivided devotion (bhaktya tv ananyaya), Arjuna, I can be known, seen in truth, and entered, Parantapa. This is the conclusion of the chapter: bhakti alone opens the door to the Lord's personal form."
@@ -4541,8 +4541,8 @@
 {
 "c": 13,
 "v": 4,
-"sa": "तत्क्षेत्रं यच्च यादृक् च यद्विकारि यतश्च यत्।\nस च यो यत्प्रभावश्च तत्समासेन मे श्रृणु॥",
-"tr": "tatkṣetraṃ yacca yādṛk ca yadvikāri yataśca yat\nsa ca yo yatprabhāvaśca tatsamāsena me śrṛṇu",
+"sa": "तत्क्षेत्रं यच्च यादृक् च यद्विकारि यतश्च यत्।\nस च यो यत्प्रभावश्च तत्समासेन मे शृणु॥",
+"tr": "tatkṣetraṃ yacca yādṛk ca yadvikāri yataśca yat\nsa ca yo yatprabhāvaśca tatsamāsena me śṛṇu",
 "mean": "Hear from me briefly what the field is, what it is like, what changes it has and where it comes from, and who the knower is and what his powers are.",
 "take": "Study what you are made of.",
 "purport": "Hear briefly from Me what the field is, of what nature, what changes it undergoes, where it comes from, who the knower is and what his powers are. A systematic analysis follows."
@@ -5297,8 +5297,8 @@
 {
 "c": 16,
 "v": 6,
-"sa": "द्वौ भूतसर्गौ लोकेऽस्मिन् दैव आसुर एव च।\nदैवो विस्तरशः प्रोक्त आसुरं पार्थ मे श्रृणु॥",
-"tr": "dvau bhūtasargau loke'smin daiva āsura eva ca\ndaivo vistaraśaḥ prokta āsuraṃ pārtha me śrṛṇu",
+"sa": "द्वौ भूतसर्गौ लोकेऽस्मिन् दैव आसुर एव च।\nदैवो विस्तरशः प्रोक्त आसुरं पार्थ मे शृणु॥",
+"tr": "dvau bhūtasargau loke'smin daiva āsura eva ca\ndaivo vistaraśaḥ prokta āsuraṃ pārtha me śṛṇu",
 "mean": "There are two kinds of beings in this world, the divine and the demonic. The divine has been described at length; now hear from me about the demonic, Partha.",
 "take": "Know both natures to choose wisely.",
 "purport": "There are two kinds of beings in this world, the divine and the asuric. I have spoken of the divine at length; now hear of the asuric. Knowing both helps one recognise them in oneself and others."
@@ -5423,8 +5423,8 @@
 {
 "c": 16,
 "v": 20,
-"sa": "असुरीं योनिमापन्ना मूढा जन्मनि जन्मनि।\nमामप्राप्यैव कौन्तेय ततो यान्त्यधमां गतिम्॥",
-"tr": "asurīṃ yonimāpannā mūḍhā janmani janmani\nmāmaprāpyaiva kaunteya tato yāntyadhamāṃ gatim",
+"sa": "आसुरीं योनिमापन्ना मूढा जन्मनि जन्मनि।\nमामप्राप्यैव कौन्तेय ततो यान्त्यधमां गतिम्॥",
+"tr": "āsurīṃ yonimāpannā mūḍhā janmani janmani\nmāmaprāpyaiva kaunteya tato yāntyadhamāṃ gatim",
 "mean": "Entering demonic wombs, deluded birth after birth, not reaching me, they sink to the lowest state, son of Kunti.",
 "take": "Without change, the fall continues.",
 "purport": "Entering asuric wombs, deluded birth after birth, they never reach Me, Kaunteya, and sink to the lowest state. The downward path continues as long as the nature remains unchanged; yet the door of devotion (9.30) is never fully closed."
@@ -5477,8 +5477,8 @@
 {
 "c": 17,
 "v": 2,
-"sa": "श्री भगवानुवाच\nत्रिविधा भवति श्रद्धा देहिनां सा स्वभावजा।\nसात्त्विकी राजसी चैव तामसी चेति तां श्रृणु॥",
-"tr": "śrī bhagavānuvāca\ntrividhā bhavati śraddhā dehināṃ sā svabhāvajā\nsāttvikī rājasī caiva tāmasī ceti tāṃ śrṛṇu",
+"sa": "श्री भगवानुवाच\nत्रिविधा भवति श्रद्धा देहिनां सा स्वभावजा।\nसात्त्विकी राजसी चैव तामसी चेति तां शृणु॥",
+"tr": "śrī bhagavānuvāca\ntrividhā bhavati śraddhā dehināṃ sā svabhāvajā\nsāttvikī rājasī caiva tāmasī ceti tāṃ śṛṇu",
 "mean": "Shri Bhagavan said: The faith of embodied beings, born of their nature, is of three kinds: of goodness, of passion and of dullness. Hear about it.",
 "take": "Faith takes the colour of your nature.",
 "purport": "Bhagavan says: the faith of embodied beings is of three kinds, born of their own nature: sattvic, rajasic and tamasic. Hear of it. Faith is not one thing; it takes the colour of the heart."
@@ -5522,8 +5522,8 @@
 {
 "c": 17,
 "v": 7,
-"sa": "आहारस्त्वपि सर्वस्य त्रिविधो भवति प्रियः।\nयज्ञस्तपस्तथा दानं तेषां भेदमिमं श्रृणु॥",
-"tr": "āhārastvapi sarvasya trividho bhavati priyaḥ\nyajñastapastathā dānaṃ teṣāṃ bhedamimaṃ śrṛṇu",
+"sa": "आहारस्त्वपि सर्वस्य त्रिविधो भवति प्रियः।\nयज्ञस्तपस्तथा दानं तेषां भेदमिमं शृणु॥",
+"tr": "āhārastvapi sarvasya trividho bhavati priyaḥ\nyajñastapastathā dānaṃ teṣāṃ bhedamimaṃ śṛṇu",
 "mean": "Even the food that each person likes is of three kinds, as are their sacrifice, austerity and giving. Hear about their differences.",
 "take": "Even your food choices reflect your nature.",
 "purport": "Even food dear to each is of three kinds, as are sacrifice, austerity and charity. Hear the distinction. Daily choices reveal and shape the gunas."
@@ -5612,8 +5612,8 @@
 {
 "c": 17,
 "v": 17,
-"sa": "श्रद्धया परया तप्तं तपस्तत्ति्रविधं नरैः।\nअफलाकाङ्क्षिभिर्युक्तैः सात्त्विकं परिचक्षते॥",
-"tr": "śraddhayā parayā taptaṃ tapastattiravidhaṃ naraiḥ\naphalākāṅkṣibhiryuktaiḥ sāttvikaṃ paricakṣate",
+"sa": "श्रद्धया परया तप्तं तपस्तत्त्रिविधं नरैः।\nअफलाकाङ्क्षिभिर्युक्तैः सात्त्विकं परिचक्षते॥",
+"tr": "śraddhayā parayā taptaṃ tapastattrividhaṃ naraiḥ\naphalākāṅkṣibhiryuktaiḥ sāttvikaṃ paricakṣate",
 "mean": "This threefold austerity, practised with supreme faith by steadfast people who do not desire its fruit, is said to be of goodness.",
 "take": "Discipline with faith and no expectation is pure.",
 "purport": "This threefold austerity, practised with supreme faith by people not seeking reward and steady in yoga, is called sattvic. Body, speech and mind, all offered."
@@ -5684,8 +5684,8 @@
 {
 "c": 17,
 "v": 25,
-"sa": "तदित्यनभिसन्धाय फलं यज्ञतपःक्रियाः।\nदानक्रियाश्च विविधाः क्रियन्ते मोक्षकाङ्क्षि॥",
-"tr": "tadityanabhisandhāya phalaṃ yajñatapaḥkriyāḥ\ndānakriyāśca vividhāḥ kriyante mokṣakāṅkṣi",
+"sa": "तदित्यनभिसन्धाय फलं यज्ञतपःक्रियाः।\nदानक्रियाश्च विविधाः क्रियन्ते मोक्षकाङ्क्षिभिः॥",
+"tr": "tadityanabhisandhāya phalaṃ yajñatapaḥkriyāḥ\ndānakriyāśca vividhāḥ kriyante mokṣakāṅkṣibhiḥ",
 "mean": "Uttering Tat, without seeking the fruit, seekers of freedom perform the various acts of sacrifice, austerity and giving.",
 "take": "'Tat': do it for That, not for yourself.",
 "purport": "Uttering Tat, without seeking reward, seekers of liberation perform sacrifice, austerity and charity. Tat, 'That', reminds us the act is for Him, not for us."
@@ -5747,8 +5747,8 @@
 {
 "c": 18,
 "v": 4,
-"sa": "निश्चयं श्रृणु मे तत्र त्यागे भरतसत्तम।\nत्यागो हि पुरुषव्याघ्र त्रिविधः संप्रकीर्तितः॥",
-"tr": "niścayaṃ śrṛṇu me tatra tyāge bharatasattama\ntyāgo hi puruṣavyāghra trividhaḥ saṃprakīrtitaḥ",
+"sa": "निश्चयं शृणु मे तत्र त्यागे भरतसत्तम।\nत्यागो हि पुरुषव्याघ्र त्रिविधः संप्रकीर्तितः॥",
+"tr": "niścayaṃ śṛṇu me tatra tyāge bharatasattama\ntyāgo hi puruṣavyāghra trividhaḥ saṃprakīrtitaḥ",
 "mean": "Hear my conclusion about giving up, best of the Bharatas. Giving up, tiger among men, is declared to be of three kinds.",
 "take": "Even letting go has its kinds.",
 "purport": "Hear My conclusion about tyaga, best of the Bharatas; tyaga is declared to be of three kinds. The Lord's own verdict follows, sorted by the gunas."
@@ -5972,8 +5972,8 @@
 {
 "c": 18,
 "v": 29,
-"sa": "बुद्धेर्भेदं धृतेश्चैव गुणतस्त्रिविधं श्रृणु।\nप्रोच्यमानमशेषेण पृथक्त्वेन धनञ्जय॥",
-"tr": "buddherbhedaṃ dhṛteścaiva guṇatastrividhaṃ śrṛṇu\nprocyamānamaśeṣeṇa pṛthaktvena dhanañjaya",
+"sa": "बुद्धेर्भेदं धृतेश्चैव गुणतस्त्रिविधं शृणु।\nप्रोच्यमानमशेषेण पृथक्त्वेन धनञ्जय॥",
+"tr": "buddherbhedaṃ dhṛteścaiva guṇatastrividhaṃ śṛṇu\nprocyamānamaśeṣeṇa pṛthaktvena dhanañjaya",
 "mean": "Hear now the threefold division of intellect and of steadiness according to the qualities, explained fully and separately, Dhananjaya.",
 "take": "Even your judgement has shades.",
 "purport": "Hear now the threefold division of intellect and of steadiness according to the gunas, explained fully and separately, Dhananjaya."
@@ -6035,8 +6035,8 @@
 {
 "c": 18,
 "v": 36,
-"sa": "सुखं त्विदानीं त्रिविधं श्रृणु मे भरतर्षभ।\nअभ्यासाद्रमते यत्र दुःखान्तं च निगच्छति॥",
-"tr": "sukhaṃ tvidānīṃ trividhaṃ śrṛṇu me bharatarṣabha\nabhyāsādramate yatra duḥkhāntaṃ ca nigacchati",
+"sa": "सुखं त्विदानीं त्रिविधं शृणु मे भरतर्षभ।\nअभ्यासाद्रमते यत्र दुःखान्तं च निगच्छति॥",
+"tr": "sukhaṃ tvidānīṃ trividhaṃ śṛṇu me bharatarṣabha\nabhyāsādramate yatra duḥkhāntaṃ ca nigacchati",
 "mean": "Now hear from me, best of the Bharatas, the three kinds of happiness: that in which one delights through practice and in which sorrow ends,",
 "take": "Some happiness grows with practice.",
 "purport": "Now hear of the three kinds of happiness, in which one rejoices through practice and reaches the end of sorrow. Happiness too has its gunas."
@@ -6071,8 +6071,8 @@
 {
 "c": 18,
 "v": 40,
-"sa": "न तदस्ति पृथिव्यां वा दिवि देवेषु वा पुनः।\nसत्त्वं प्रकृतिजैर्मुक्तं यदेभिः स्यात्ति्रभिर्गुणैः॥",
-"tr": "na tadasti pṛthivyāṃ vā divi deveṣu vā punaḥ\nsattvaṃ prakṛtijairmuktaṃ yadebhiḥ syāttirabhirguṇaiḥ",
+"sa": "न तदस्ति पृथिव्यां वा दिवि देवेषु वा पुनः।\nसत्त्वं प्रकृतिजैर्मुक्तं यदेभिः स्यात्त्रिभिर्गुणैः॥",
+"tr": "na tadasti pṛthivyāṃ vā divi deveṣu vā punaḥ\nsattvaṃ prakṛtijairmuktaṃ yadebhiḥ syāttribhirguṇaiḥ",
 "mean": "Search the earth, or search heaven among the devtas: you will not find one creature untouched by the three gunas that nature brings forth.",
 "take": "Everyone is shaped by these qualities.",
 "purport": "There is no being on earth or among the devtas in heaven who is free from these three gunas born of prakriti. Even the devtas are within the gunas; only the Lord is beyond them."
@@ -6287,8 +6287,8 @@
 {
 "c": 18,
 "v": 64,
-"sa": "सर्वगुह्यतमं भूयः श्रृणु मे परमं वचः।\nइष्टोऽसि मे दृढमिति ततो वक्ष्यामि ते हितम्॥",
-"tr": "sarvaguhyatamaṃ bhūyaḥ śrṛṇu me paramaṃ vacaḥ\niṣṭo'si me dṛḍhamiti tato vakṣyāmi te hitam",
+"sa": "सर्वगुह्यतमं भूयः शृणु मे परमं वचः।\nइष्टोऽसि मे दृढमिति ततो वक्ष्यामि ते हितम्॥",
+"tr": "sarvaguhyatamaṃ bhūyaḥ śṛṇu me paramaṃ vacaḥ\niṣṭo'si me dṛḍhamiti tato vakṣyāmi te hitam",
 "mean": "Listen once more, for this is the deepest secret and my last word on it. I love you dearly, and so I will say what will truly help you.",
 "take": "You are dearly loved.",
 "purport": "Hear again My supreme word, the most secret of all. You are dearly loved by Me (ishto 'si me dridham), so I will tell you what is for your good. The final teaching is given out of love."
@@ -6323,8 +6323,8 @@
 {
 "c": 18,
 "v": 68,
-"sa": "य इमं परमं गुह्यं मद्भक्तेष्वभिधास्यति।\nभक्तिं मयि परां कृत्वा मामेवैष्यत्यसंशयः॥",
-"tr": "ya imaṃ paramaṃ guhyaṃ madbhakteṣvabhidhāsyati\nbhaktiṃ mayi parāṃ kṛtvā māmevaiṣyatyasaṃśayaḥ",
+"sa": "य इदं परमं गुह्यं मद्भक्तेष्वभिधास्यति।\nभक्तिं मयि परां कृत्वा मामेवैष्यत्यसंशयः॥",
+"tr": "ya idaṃ paramaṃ guhyaṃ madbhakteṣvabhidhāsyati\nbhaktiṃ mayi parāṃ kṛtvā māmevaiṣyatyasaṃśayaḥ",
 "mean": "One who teaches this supreme secret to my devotees, with the highest devotion to me, will surely come to me.",
 "take": "Sharing wisdom with love is itself devotion.",
 "purport": "One who teaches this supreme secret to My devotees, with the highest devotion to Me, will surely come to Me. Sharing the Gita with devotees is itself a high form of devotion."
@@ -6350,8 +6350,8 @@
 {
 "c": 18,
 "v": 71,
-"sa": "श्रद्धावाननसूयश्च श्रृणुयादपि यो नरः।\nसोऽपि मुक्तः शुभाँल्लोकान्प्राप्नुयात्पुण्यकर्मणाम्॥",
-"tr": "śraddhāvānanasūyaśca śrṛṇuyādapi yo naraḥ\nso'pi muktaḥ śubhā~llokānprāpnuyātpuṇyakarmaṇām",
+"sa": "श्रद्धावाननसूयश्च शृणुयादपि यो नरः।\nसोऽपि मुक्तः शुभाँल्लोकान्प्राप्नुयात्पुण्यकर्मणाम्॥",
+"tr": "śraddhāvānanasūyaśca śṛṇuyādapi yo naraḥ\nso'pi muktaḥ śubhā~llokānprāpnuyātpuṇyakarmaṇām",
 "mean": "And one who just listens to it with faith and without finding fault will also be freed and reach the happy worlds of the righteous.",
 "take": "Even listening with faith uplifts.",
 "purport": "Even one who only hears it with faith and without envy is freed and attains the auspicious worlds of the virtuous. Simple faithful hearing is enough to purify."
