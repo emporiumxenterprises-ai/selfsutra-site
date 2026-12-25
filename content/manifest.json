@@ -1,7 +1,10 @@
 {
   "about": "Content updates for the Bhagavad Gita Android app. Put a JSON file in this folder and list it here with a higher number; the app downloads it within 6 hours and uses it the next time it opens. Use -1 to go back to the built-in copy. Files: gita.json, gita_hi.json, gita_mr.json, gita_own.json, guidance.json, calendar.json, app_extra.json, bhaktas.json, narada.json, ui_strings.json, bhakti.json (extra bhajans), notice.json (a message on the Me tab).",
   "minVersionCode": 0,
-  "files": {},
+  "files": {
+    "narada.json": 1,
+    "app_extra.json": 1
+  },
   "ai": {
     "url": "https://antarctic-snowiness-bony.ngrok-free.dev"
   }
