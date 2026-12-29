@@ -1,0 +1,160 @@
+# Stotra and aarti library, part A. Public-domain texts; Hindi and English meanings are Selfsutras' own.
+# Each verse: (text, Hindi meaning, English meaning). A label line like "दोहा" can be given as the 4th item.
+S = []
+
+S.append(dict(
+slug='hanuman-chalisa', kind='chalisa', deity='Hanuman',
+en='Hanuman Chalisa', hi='श्री हनुमान चालीसा',
+by_en='Goswami Tulsidas, 16th century, in Awadhi', by_hi='गोस्वामी तुलसीदास, सोलहवीं शताब्दी, अवधी में',
+desc='Hanuman Chalisa full text in Hindi (Devanagari), with the meaning of every chaupai in Hindi and English. Read or chant all 40 verses.',
+intro_en='Forty chaupais in praise of Hanuman, the servant of Shri Rama, framed by dohas at the start and the end. Many people chant it every Tuesday and Saturday, or every morning, and it is often recited seven, eleven or a hundred times on special days.',
+intro_hi='श्री राम के सेवक हनुमान जी की स्तुति में चालीस चौपाइयाँ, आरंभ और अंत में दोहों के साथ। बहुत से लोग इसे प्रतिदिन प्रातः, या मंगलवार और शनिवार को पढ़ते हैं।',
+verses=[
+('श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।\nबरनउँ रघुबर बिमल जसु, जो दायकु फल चारि॥','श्री गुरु के चरण-कमलों की धूल से अपने मन रूपी दर्पण को स्वच्छ करके, मैं श्री रघुवीर के निर्मल यश का वर्णन करता हूँ, जो धर्म, अर्थ, काम और मोक्ष चारों फल देने वाला है।','With the dust of my Guru\'s lotus feet I clean the mirror of my mind, and then I sing the pure glory of Shri Rama, which grants all four aims of life.','दोहा'),
+('बुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार।\nबल बुधि बिद्या देहु मोहिं, हरहु कलेस बिकार॥','अपने को बुद्धिहीन जानकर मैं पवनपुत्र हनुमान का स्मरण करता हूँ। हे प्रभु, मुझे बल, बुद्धि और विद्या दीजिए और मेरे क्लेश तथा विकार दूर कीजिए।','Knowing how little I understand, I remember Hanuman, son of the Wind. Give me strength, wisdom and learning, and take away my troubles and faults.','दोहा'),
+('जय हनुमान ज्ञान गुन सागर।\nजय कपीस तिहुँ लोक उजागर॥','हे हनुमान, आप ज्ञान और गुणों के सागर हैं, आपकी जय हो। हे वानरों के स्वामी, तीनों लोकों में आपकी कीर्ति प्रकाशित है।','Victory to Hanuman, ocean of wisdom and virtue. Victory to the lord of the vanaras, whose fame lights up the three worlds.','चौपाई'),
+('राम दूत अतुलित बल धामा।\nअंजनि-पुत्र पवनसुत नामा॥','आप श्री राम के दूत हैं, अतुलनीय बल के धाम हैं, और अंजनीपुत्र तथा पवनसुत नाम से जाने जाते हैं।','You are Rama\'s messenger, home of strength beyond measure, known as Anjani\'s son and son of the Wind.'),
+('महाबीर बिक्रम बजरंगी।\nकुमति निवार सुमति के संगी॥','आप महावीर और पराक्रमी हैं, आपका शरीर वज्र के समान है। आप कुबुद्धि को दूर करते हैं और सद्बुद्धि वालों के साथी हैं।','Great hero, mighty one with a body like a thunderbolt, you drive away wrong thinking and stand by those who think rightly.'),
+('कंचन बरन बिराज सुबेसा।\nकानन कुंडल कुंचित केसा॥','आपका रंग सोने जैसा है, आप सुंदर वेश में शोभित हैं, कानों में कुंडल हैं और बाल घुँघराले हैं।','Your colour is golden and your dress is fine, with earrings in your ears and curly hair.'),
+('हाथ बज्र औ ध्वजा बिराजै।\nकाँधे मूँज जनेऊ साजै॥','आपके हाथों में वज्र और ध्वजा शोभित हैं, और कंधे पर मूँज का जनेऊ सुशोभित है।','A mace like a thunderbolt and a flag shine in your hands, and a sacred thread of munja grass rests on your shoulder.'),
+('संकर सुवन केसरीनंदन।\nतेज प्रताप महा जग बंदन॥','आप शंकर के अंश और केसरी के पुत्र हैं। आपके तेज और प्रताप की सारा जगत वंदना करता है।','You are a form of Shankar and the son of Kesari. The whole world bows to your radiance and power.'),
+('बिद्यावान गुनी अति चातुर।\nराम काज करिबे को आतुर॥','आप विद्वान, गुणवान और अत्यंत चतुर हैं, और श्री राम का कार्य करने के लिए सदा उत्सुक रहते हैं।','Learned, virtuous and very clever, you are always eager to do Rama\'s work.'),
+('प्रभु चरित्र सुनिबे को रसिया।\nराम लखन सीता मन बसिया॥','आप प्रभु की कथा सुनने के रसिक हैं। श्री राम, लक्ष्मण और सीता जी आपके मन में बसते हैं।','You delight in hearing the Lord\'s story, and Rama, Lakshmana and Sita live in your heart.'),
+('सूक्ष्म रूप धरि सियहिं दिखावा।\nबिकट रूप धरि लंक जरावा॥','आपने छोटा रूप धारण करके सीता जी को दर्शन दिए, और भयंकर रूप धारण करके लंका को जलाया।','Taking a tiny form you appeared before Sita, and taking a fearsome form you set Lanka on fire.'),
+('भीम रूप धरि असुर सँहारे।\nरामचंद्र के काज सँवारे॥','आपने विशाल रूप धारण करके असुरों का संहार किया और श्री रामचंद्र के कार्य पूरे किए।','Taking a huge form you destroyed the demons and carried out Shri Rama\'s tasks.'),
+('लाय सजीवन लखन जियाये।\nश्रीरघुबीर हरषि उर लाये॥','आपने संजीवनी बूटी लाकर लक्ष्मण को जीवित किया, तब श्री रघुवीर ने प्रसन्न होकर आपको हृदय से लगा लिया।','You brought the sanjivani herb and revived Lakshmana, and Shri Rama joyfully held you to his heart.'),
+('रघुपति कीन्ही बहुत बड़ाई।\nतुम मम प्रिय भरतहि सम भाई॥','श्री रघुनाथ ने आपकी बहुत प्रशंसा की और कहा, तुम मुझे भरत के समान प्रिय भाई हो।','Rama praised you greatly and said: you are as dear to me as my brother Bharata.'),
+('सहस बदन तुम्हरो जस गावैं।\nअस कहि श्रीपति कंठ लगावैं॥','हजार मुखों वाले शेषनाग आपका यश गाते हैं, ऐसा कहकर लक्ष्मीपति श्री राम ने आपको गले से लगाया।','Saying "the thousand-headed Shesha sings your glory", the Lord embraced you.'),
+('सनकादिक ब्रह्मादि मुनीसा।\nनारद सारद सहित अहीसा॥','सनक आदि ऋषि, ब्रह्मा आदि देवता, बड़े-बड़े मुनि, नारद, सरस्वती और शेषनाग भी आपका यश गाते हैं।','Sanaka and the sages, Brahma and the gods, the great munis, Narada, Saraswati and Shesha all sing of you.'),
+('जम कुबेर दिगपाल जहाँ ते।\nकबि कोबिद कहि सके कहाँ ते॥','यम, कुबेर और दिशाओं के रक्षक भी आपका पूरा यश नहीं कह सकते, तो कवि और विद्वान कैसे कह सकेंगे।','Even Yama, Kubera and the guardians of the directions cannot tell your glory in full, so how could poets and scholars?'),
+('तुम उपकार सुग्रीवहिं कीन्हा।\nराम मिलाय राज पद दीन्हा॥','आपने सुग्रीव पर उपकार किया, उन्हें श्री राम से मिलाया और राजपद दिलाया।','You helped Sugriva: you brought him to Rama and won him back his kingdom.'),
+('तुम्हरो मंत्र बिभीषन माना।\nलंकेस्वर भए सब जग जाना॥','विभीषण ने आपकी सलाह मानी और लंका के राजा बने, यह सारा संसार जानता है।','Vibhishana took your advice and became king of Lanka, as the whole world knows.'),
+('जुग सहस्र जोजन पर भानू।\nलील्यो ताहि मधुर फल जानू॥','जो सूर्य हजारों योजन दूर है, उसे आपने मीठा फल समझकर निगल लिया।','The sun, thousands of yojanas away, you swallowed, thinking it was a sweet fruit.'),
+('प्रभु मुद्रिका मेलि मुख माहीं।\nजलधि लाँघि गये अचरज नाहीं॥','प्रभु की अँगूठी मुख में रखकर आपने समुद्र लाँघ लिया, इसमें कोई आश्चर्य नहीं।','Holding the Lord\'s ring in your mouth you leapt across the ocean, and for you this is no wonder.'),
+('दुर्गम काज जगत के जेते।\nसुगम अनुग्रह तुम्हरे तेते॥','संसार के जितने भी कठिन कार्य हैं, वे आपकी कृपा से सरल हो जाते हैं।','Every hard task in the world becomes easy by your grace.'),
+('राम दुआरे तुम रखवारे।\nहोत न आज्ञा बिनु पैसारे॥','आप श्री राम के द्वार के रक्षक हैं, आपकी आज्ञा के बिना कोई भीतर नहीं जा सकता।','You guard Rama\'s door, and no one enters without your leave.'),
+('सब सुख लहै तुम्हारी सरना।\nतुम रच्छक काहू को डर ना॥','जो आपकी शरण में आता है उसे सब सुख मिलते हैं। जब आप रक्षक हैं, तो किसी का डर नहीं।','Whoever takes refuge in you finds every happiness. With you as protector there is nothing to fear.'),
+('आपन तेज सम्हारो आपै।\nतीनों लोक हाँक तें काँपै॥','अपने तेज को आप ही सँभाल सकते हैं। आपकी एक गर्जना से तीनों लोक काँप उठते हैं।','Only you can hold your own power, and the three worlds tremble at your roar.'),
+('भूत पिसाच निकट नहिं आवै।\nमहाबीर जब नाम सुनावै॥','जहाँ महावीर का नाम लिया जाता है, वहाँ भूत-पिशाच पास नहीं आते।','Where the name of the great hero is spoken, ghosts and evil spirits do not come near.'),
+('नासै रोग हरै सब पीरा।\nजपत निरंतर हनुमत बीरा॥','वीर हनुमान का निरंतर जप करने से रोग नष्ट होते हैं और सारी पीड़ा दूर होती है।','Chanting the name of brave Hanuman without break destroys illness and removes all pain.'),
+('संकट तें हनुमान छुड़ावै।\nमन क्रम बचन ध्यान जो लावै॥','जो मन, कर्म और वचन से हनुमान जी का ध्यान करता है, उसे वे संकट से छुड़ाते हैं।','Hanuman frees from trouble everyone who keeps him in mind, in deed and in word.'),
+('सब पर राम तपस्वी राजा।\nतिन के काज सकल तुम साजा॥','तपस्वी राजा श्री राम सबसे ऊपर हैं, और उनके सारे कार्य आपने ही सँवारे।','Rama, the ascetic king, is above all, and it was you who carried out all his work.'),
+('और मनोरथ जो कोई लावै।\nसोइ अमित जीवन फल पावै॥','जो कोई और भी कामना लेकर आता है, वह जीवन का अपार फल पाता है।','Whoever comes to you with any other wish receives the boundless fruit of life.'),
+('चारों जुग परताप तुम्हारा।\nहै परसिद्ध जगत उजियारा॥','चारों युगों में आपका प्रताप फैला है, और आपकी कीर्ति संसार में प्रसिद्ध है।','Your glory runs through all four ages, and your fame lights up the world.'),
+('साधु संत के तुम रखवारे।\nअसुर निकंदन राम दुलारे॥','आप साधु-संतों के रक्षक हैं, असुरों का नाश करने वाले हैं और श्री राम के दुलारे हैं।','You protect the good and the saintly, you destroy the demons, and you are Rama\'s darling.'),
+('अष्ट सिद्धि नौ निधि के दाता।\nअस बर दीन जानकी माता॥','माता जानकी ने आपको ऐसा वर दिया है कि आप आठों सिद्धियाँ और नौ निधियाँ दे सकते हैं।','Mother Sita gave you the boon to grant the eight powers and the nine treasures.'),
+('राम रसायन तुम्हरे पासा।\nसदा रहो रघुपति के दासा॥','आपके पास राम-नाम रूपी रसायन है, और आप सदा श्री रघुनाथ के सेवक रहते हैं।','You hold the healing nectar of Rama\'s name, and you remain for ever Rama\'s servant.'),
+('तुम्हरे भजन राम को पावै।\nजनम जनम के दुख बिसरावै॥','आपके भजन से मनुष्य श्री राम को पाता है और जन्म-जन्म के दुख भूल जाता है।','By singing of you one reaches Rama and forgets the sorrows of many lives.'),
+('अंत काल रघुबर पुर जाई।\nजहाँ जन्म हरि-भक्त कहाई॥','अंत समय में वह श्री राम के धाम जाता है, और जहाँ भी जन्म ले, हरिभक्त कहलाता है।','At the end such a person goes to Rama\'s abode, and wherever born again is known as a devotee of Hari.'),
+('और देवता चित्त न धरई।\nहनुमत सेइ सर्ब सुख करई॥','दूसरे देवताओं का ध्यान न करते हुए भी, हनुमान जी की सेवा करने से सब सुख मिल जाते हैं।','Even without keeping other gods in mind, one who serves Hanuman gains every happiness.'),
+('संकट कटै मिटै सब पीरा।\nजो सुमिरै हनुमत बलबीरा॥','जो बलवान वीर हनुमान का स्मरण करता है, उसके संकट कट जाते हैं और सारी पीड़ा मिट जाती है।','Whoever remembers mighty Hanuman sees troubles cut away and every pain erased.'),
+('जै जै जै हनुमान गोसाईं।\nकृपा करहु गुरुदेव की नाईं॥','हे स्वामी हनुमान, आपकी जय हो, जय हो, जय हो। गुरुदेव की भाँति मुझ पर कृपा कीजिए।','Victory, victory, victory to you, Lord Hanuman. Be gracious to me as a guru is.'),
+('जो सत बार पाठ कर कोई।\nछूटहि बंदि महा सुख होई॥','जो कोई इसका सौ बार पाठ करता है, वह बंधनों से छूटता है और उसे महान सुख मिलता है।','Whoever recites this a hundred times is freed from bondage and finds great joy.'),
+('जो यह पढ़ै हनुमान चालीसा।\nहोय सिद्धि साखी गौरीसा॥','जो यह हनुमान चालीसा पढ़ता है, उसे सिद्धि मिलती है, इसके साक्षी स्वयं गौरीपति शिव हैं।','Whoever reads this Hanuman Chalisa attains success, and Shiva, Lord of Gauri, is the witness.'),
+('तुलसीदास सदा हरि चेरा।\nकीजै नाथ हृदय महँ डेरा॥','तुलसीदास सदा श्री हरि का सेवक है। हे नाथ, मेरे हृदय में निवास कीजिए।','Tulsidas is ever the servant of Hari. Lord, make your home in my heart.'),
+('पवनतनय संकट हरन, मंगल मूरति रूप।\nराम लखन सीता सहित, हृदय बसहु सुर भूप॥','हे पवनपुत्र, संकटों को हरने वाले, मंगल की मूर्ति, आप श्री राम, लक्ष्मण और सीता जी सहित मेरे हृदय में बसिए।','Son of the Wind, remover of trouble, form of all that is auspicious: live in my heart, together with Rama, Lakshmana and Sita.','दोहा'),
+]))
+
+S.append(dict(
+slug='hanuman-aarti', kind='aarti', deity='Hanuman',
+en='Hanuman Aarti · Aarti Kije Hanuman Lala Ki', hi='आरती कीजै हनुमान लला की',
+by_en='Traditional aarti, in Awadhi', by_hi='पारंपरिक आरती, अवधी में',
+desc='Aarti Kije Hanuman Lala Ki full lyrics in Hindi with the meaning of every line in Hindi and English. The aarti sung after the Hanuman Chalisa.',
+intro_en='The aarti most often sung after the Hanuman Chalisa, on Tuesdays and Saturdays and on Hanuman Jayanti. Each line remembers a deed of Hanuman in the service of Shri Rama.',
+intro_hi='हनुमान चालीसा के बाद सबसे अधिक गाई जाने वाली आरती। हर पंक्ति श्री राम की सेवा में हनुमान जी के किसी कार्य का स्मरण कराती है।',
+verses=[
+('आरती कीजै हनुमान लला की।\nदुष्ट दलन रघुनाथ कला की॥','हनुमान लला की आरती कीजिए, जो दुष्टों का नाश करते हैं और श्री रघुनाथ की ही शक्ति हैं।','Offer the aarti to dear Hanuman, destroyer of the wicked, the very power of Rama.'),
+('जाके बल से गिरिवर काँपे।\nरोग दोष जाके निकट न झाँके॥','जिनके बल से पर्वत भी काँप उठते हैं, और रोग तथा दोष जिनके पास झाँकते भी नहीं।','Mountains tremble at his strength, and illness and faults do not even peep near him.'),
+('अंजनि पुत्र महा बलदाई।\nसंतन के प्रभु सदा सहाई॥','अंजनी के पुत्र महान बल देने वाले हैं, और प्रभु संतों के सदा सहायक हैं।','Anjani\'s son gives great strength, and he is always a help to the saintly.'),
+('दे बीरा रघुनाथ पठाए।\nलंका जारि सिया सुधि लाए॥','श्री रघुनाथ ने उन्हें बीड़ा देकर भेजा, और वे लंका जलाकर सीता जी का समाचार ले आए।','Rama sent him out on the mission, and he burned Lanka and brought back news of Sita.'),
+('लंका सो कोट समुद्र सी खाई।\nजात पवनसुत बार न लाई॥','लंका जैसा किला और समुद्र जैसी खाई थी, फिर भी पवनपुत्र को पार जाने में देर न लगी।','A fortress like Lanka and a moat as wide as the sea, yet the son of the Wind crossed without delay.'),
+('लंका जारि असुर संहारे।\nसियारामजी के काज सँवारे॥','उन्होंने लंका जलाई, असुरों का संहार किया और सीता-राम जी के कार्य सँवारे।','He burned Lanka, destroyed the demons and fulfilled the work of Sita and Rama.'),
+('लक्ष्मण मूर्छित पड़े सकारे।\nआनि सजीवन प्राण उबारे॥','जब लक्ष्मण मूर्छित पड़े थे, तब सवेरा होने से पहले संजीवनी लाकर उन्होंने उनके प्राण बचाए।','When Lakshmana lay unconscious, he brought the sanjivani before dawn and saved his life.'),
+('पैठि पाताल तोरि जम कारे।\nअहिरावण की भुजा उखारे॥','पाताल में जाकर उन्होंने यम के बंधन तोड़े और अहिरावण की भुजाएँ उखाड़ दीं।','Entering the underworld, he broke the bonds of death and tore off Ahiravana\'s arms.'),
+('बाएँ भुजा असुर दल मारे।\nदाहिने भुजा संतजन तारे॥','बाईं भुजा से उन्होंने असुरों के दल मारे, और दाहिनी भुजा से संतजनों को पार लगाया।','With his left arm he struck down the demon armies, with his right he carried the good to safety.'),
+('सुर नर मुनि आरती उतारें।\nजय जय जय हनुमान उचारें॥','देवता, मनुष्य और मुनि उनकी आरती उतारते हैं और जय जय जय हनुमान कहते हैं।','Gods, people and sages wave the lamp before him and cry: victory, victory, victory to Hanuman.'),
+('कंचन थार कपूर लौ छाई।\nआरती करत अंजना माई॥','सोने की थाली में कपूर की लौ जल रही है, और माता अंजना उनकी आरती कर रही हैं।','In a golden plate the camphor flame glows, and Mother Anjana herself performs his aarti.'),
+('लंक विध्वंस किए रघुराई।\nतुलसीदास स्वामी कीर्ति गाई॥','श्री रघुनाथ ने लंका का विध्वंस किया, और तुलसीदास ने अपने स्वामी की कीर्ति गाई।','Rama destroyed Lanka, and Tulsidas sang the fame of his master.'),
+('जो हनुमानजी की आरती गावै।\nबसि बैकुण्ठ परमपद पावै॥','जो हनुमान जी की आरती गाता है, वह वैकुंठ में बसकर परम पद पाता है।','Whoever sings Hanuman\'s aarti dwells in Vaikuntha and reaches the highest state.'),
+]))
+
+S.append(dict(
+slug='om-jai-jagdish-hare', kind='aarti', deity='Vishnu',
+en='Om Jai Jagdish Hare Aarti', hi='ॐ जय जगदीश हरे',
+by_en='Pandit Shraddha Ram Phillauri, about 1870, in Hindi', by_hi='पंडित श्रद्धाराम फिल्लौरी, लगभग 1870, हिंदी में',
+desc='Om Jai Jagdish Hare aarti full lyrics in Hindi with the meaning of every verse in Hindi and English. The best-known aarti, sung in homes and temples.',
+intro_en='The aarti heard in more Hindu homes than any other, sung at the end of almost every puja. It praises Bhagavan Vishnu, Lord of the universe, as mother, father and the only refuge.',
+intro_hi='यह आरती सबसे अधिक घरों में गाई जाती है और लगभग हर पूजा के अंत में होती है। इसमें जगत के स्वामी भगवान विष्णु को माता, पिता और एकमात्र शरण कहा गया है।',
+verses=[
+('ॐ जय जगदीश हरे, स्वामी जय जगदीश हरे।\nभक्त जनों के संकट, दास जनों के संकट, क्षण में दूर करे॥\nॐ जय जगदीश हरे॥','हे जगत के स्वामी श्री हरि, आपकी जय हो। आप भक्तों और सेवकों के संकट क्षण भर में दूर कर देते हैं।','Victory to you, Hari, Lord of the universe. In a moment you remove the troubles of your devotees and servants.'),
+('जो ध्यावे फल पावे, दुख बिनसे मन का, स्वामी दुख बिनसे मन का।\nसुख सम्पति घर आवे, कष्ट मिटे तन का॥','जो आपका ध्यान करता है उसे फल मिलता है और मन का दुख नष्ट होता है। घर में सुख और संपत्ति आती है और शरीर के कष्ट मिटते हैं।','Whoever meditates on you receives the fruit: the mind\'s sorrow ends, joy and plenty come home, and the body\'s pains go.'),
+('मात पिता तुम मेरे, शरण गहूँ मैं किसकी, स्वामी शरण गहूँ मैं किसकी।\nतुम बिन और न दूजा, आस करूँ मैं जिसकी॥','आप ही मेरे माता-पिता हैं, मैं और किसकी शरण लूँ। आपके बिना कोई दूसरा नहीं, जिससे मैं आशा रखूँ।','You are my mother and my father; whose refuge should I take? There is no one else but you in whom I can hope.'),
+('तुम पूरण परमात्मा, तुम अन्तर्यामी, स्वामी तुम अन्तर्यामी।\nपारब्रह्म परमेश्वर, तुम सब के स्वामी॥','आप पूर्ण परमात्मा हैं, सबके हृदय की जानने वाले हैं। आप परब्रह्म परमेश्वर और सबके स्वामी हैं।','You are the complete Supreme Self, who knows every heart from within, the highest Brahman, the Lord of all.'),
+('तुम करुणा के सागर, तुम पालनकर्ता, स्वामी तुम पालनकर्ता।\nमैं मूरख फलकामी, मैं सेवक तुम स्वामी, कृपा करो भर्ता॥','आप करुणा के सागर और सबका पालन करने वाले हैं। मैं मूर्ख हूँ, फल की इच्छा रखता हूँ; मैं सेवक हूँ और आप स्वामी, हे पालनहार, कृपा कीजिए।','You are an ocean of compassion who sustains all. I am foolish and want rewards; I am the servant and you the master. Be kind to me, Lord.'),
+('तुम हो एक अगोचर, सबके प्राणपति, स्वामी सबके प्राणपति।\nकिस विध मिलूँ दयामय, तुमको मैं कुमति॥','आप एक हैं, इंद्रियों से परे हैं और सबके प्राणों के स्वामी हैं। हे दयामय, मैं कुबुद्धि आपसे कैसे मिलूँ?','You are the One, beyond the senses, Lord of every life. Merciful one, how can someone as unwise as me reach you?'),
+('दीनबन्धु दुखहर्ता, ठाकुर तुम मेरे, स्वामी रक्षक तुम मेरे।\nअपने हाथ उठाओ, अपने शरण लगाओ, द्वार पड़ा तेरे॥','आप दीनों के बंधु और दुख हरने वाले हैं, आप ही मेरे रक्षक हैं। अपना हाथ बढ़ाकर मुझे अपनी शरण में लीजिए, मैं आपके द्वार पर पड़ा हूँ।','Friend of the helpless, remover of sorrow, you are my protector. Reach out your hand and take me in; I lie at your door.'),
+('विषय-विकार मिटाओ, पाप हरो देवा, स्वामी पाप हरो देवा।\nश्रद्धा भक्ति बढ़ाओ, सन्तन की सेवा॥\nॐ जय जगदीश हरे॥','हे देव, विषयों के विकार मिटाइए और पाप हरिए। मेरी श्रद्धा, भक्ति और संतों की सेवा बढ़ाइए।','Lord, wipe away the pull of the senses and take away my wrongs. Grow my faith, my devotion and my service of the saintly.'),
+]))
+
+S.append(dict(
+slug='aarti-kunj-bihari-ki', kind='aarti', deity='Krishna',
+en='Aarti Kunj Bihari Ki', hi='आरती कुंजबिहारी की',
+by_en='Traditional aarti, in Braj bhasha', by_hi='पारंपरिक आरती, ब्रजभाषा में',
+desc='Aarti Kunj Bihari Ki full lyrics in Hindi with the meaning of every verse in Hindi and English. The Krishna aarti sung on Janmashtami and every evening.',
+intro_en='The best-loved aarti of Bhagavan Shri Krishna as Kunj Bihari, the one who plays in the groves of Vrindavan. It is sung every evening in many homes and above all on Janmashtami.',
+intro_hi='भगवान श्री कृष्ण के कुंजबिहारी रूप की सबसे प्रिय आरती, जो वृंदावन के कुंजों में विहार करते हैं। यह बहुत से घरों में प्रतिदिन संध्या को और विशेषकर जन्माष्टमी पर गाई जाती है।',
+verses=[
+('आरती कुंजबिहारी की, श्री गिरिधर कृष्णमुरारी की॥','कुंजों में विहार करने वाले, गोवर्धन धारण करने वाले श्री कृष्ण मुरारी की आरती।','The aarti of Kunj Bihari, who plays in the groves, of Krishna Murari, who held up the mountain.'),
+('गले में बैजंती माला, बजावै मुरली मधुर बाला।\nश्रवण में कुण्डल झलकाला, नंद के आनंद नंदलाला।\nगगन सम अंग कांति काली, राधिका चमक रही आली।\nलतन में ठाढ़े बनमाली, भ्रमर सी अलक, कस्तूरी तिलक, चंद्र सी झलक,\nललित छवि श्यामा प्यारी की॥','गले में वैजयंती माला है, वे मधुर मुरली बजा रहे हैं, कानों में कुंडल झिलमिला रहे हैं; वे नंद बाबा के आनंद हैं। उनका श्याम अंग आकाश जैसा है और साथ में राधा जी चमक रही हैं। वनमाला पहने वे लताओं के बीच खड़े हैं, भौंरे जैसी अलकें, कस्तूरी का तिलक और चंद्रमा जैसी आभा है; प्रिया राधा के साथ उनकी छवि मनोहर है।','A garland of vaijayanti flowers at his neck, he plays the sweet flute; earrings glint in his ears, he is the joy of Nanda. His dark body is like the sky, and Radha shines beside him. Wearing a forest garland he stands among the vines, curls like black bees, a musk tilak, a glow like the moon, so lovely with his beloved Radha.'),
+('कनकमय मोर मुकुट बिलसै, देवता दरसन को तरसैं।\nगगन सों सुमन रासि बरसै, बजे मुरचंग, मधुर मिरदंग, ग्वालिनी संग,\nअतुल रति गोप कुमारी की॥','सोने का मोर-मुकुट शोभित है और देवता उनके दर्शन को तरसते हैं। आकाश से फूलों की वर्षा होती है, मुरचंग और मधुर मृदंग बजते हैं, ग्वालिनें साथ हैं, और गोपकुमारी राधा का प्रेम अतुलनीय है।','His golden peacock crown shines, and the gods long to see him. Flowers rain from the sky, the murchang and the sweet mridang play, the gopis are with him, and the love of the cowherd girl is beyond compare.'),
+('जहां ते प्रकट भई गंगा, कलुष कलि हारिणि श्रीगंगा।\nस्मरन ते होत मोह भंगा, बसी शिव सीस, जटा के बीच, हरै अघ कीच,\nचरन छवि श्रीबनवारी की॥','जिन चरणों से गंगा प्रकट हुईं, वे कलियुग के पाप हरने वाली हैं। उनके स्मरण से मोह टूटता है; वे शिव जी के सिर पर जटाओं में बसी हैं और पाप का कीचड़ धो देती हैं। ऐसी है श्री बनवारी के चरणों की छवि।','From his feet the Ganga came forth, who washes away the stains of this age. Remembering them breaks delusion; she lives in Shiva\'s matted hair and clears the mud of wrongdoing. Such is the beauty of the feet of the Lord of the forest.'),
+('चमकती उज्ज्वल तट रेनू, बज रही वृंदावन बेनू।\nचहुं दिसि गोपि ग्वाल धेनू, हंसत मृदु मंद, चांदनी चंद, कटत भव फंद,\nटेर सुन दीन दुखारी की॥','यमुना तट की उजली रेत चमक रही है, वृंदावन में बाँसुरी बज रही है। चारों ओर गोपियाँ, ग्वाले और गायें हैं। वे मंद-मंद मुस्कुराते हैं, चाँदनी फैली है, संसार के बंधन कट रहे हैं; वे दीन-दुखियों की पुकार सुनते हैं।','The bright sand of the river bank sparkles, the flute plays in Vrindavan, gopis, cowherds and cows all around. He smiles softly in the moonlight, the knots of worldly life fall away, and he hears the call of the poor and the suffering.'),
+]))
+
+S.append(dict(
+slug='ganesh-aarti', kind='aarti', deity='Ganesha',
+en='Ganesh Aarti · Jai Ganesh Jai Ganesh Deva', hi='जय गणेश जय गणेश देवा',
+by_en='Traditional aarti, in Hindi', by_hi='पारंपरिक आरती, हिंदी में',
+desc='Jai Ganesh Jai Ganesh Deva aarti full lyrics in Hindi with the meaning of every verse in Hindi and English. Sung at the start of every puja and on Ganesh Chaturthi.',
+intro_en='Ganesha is worshipped first in every puja, and this is the aarti most often sung to him in Hindi-speaking homes, on Wednesdays, on every Chaturthi and through the ten days of Ganeshotsav.',
+intro_hi='हर पूजा में सबसे पहले गणेश जी की पूजा होती है, और हिंदी भाषी घरों में उनकी यही आरती सबसे अधिक गाई जाती है, बुधवार, हर चतुर्थी और गणेशोत्सव के दस दिनों में।',
+verses=[
+('जय गणेश जय गणेश, जय गणेश देवा।\nमाता जाकी पार्वती, पिता महादेवा॥','हे गणेश देव, आपकी जय हो, जिनकी माता पार्वती और पिता महादेव हैं।','Victory to Lord Ganesha, whose mother is Parvati and whose father is Mahadeva.'),
+('एक दंत दयावंत, चार भुजा धारी।\nमाथे सिंदूर सोहे, मूसे की सवारी॥','आपका एक दाँत है, आप दयालु हैं और चार भुजाएँ धारण करते हैं। माथे पर सिंदूर शोभित है और मूषक आपका वाहन है।','You have one tusk, you are kind and you have four arms. Sindoor shines on your forehead and you ride a mouse.'),
+('पान चढ़े फूल चढ़े, और चढ़े मेवा।\nलड्डुअन का भोग लगे, संत करें सेवा॥','आपको पान, फूल और मेवे चढ़ाए जाते हैं, लड्डुओं का भोग लगता है और संत आपकी सेवा करते हैं।','Betel leaves, flowers and dry fruit are offered to you, laddoos are your food, and the saintly serve you.'),
+('अंधन को आँख देत, कोढ़िन को काया।\nबाँझन को पुत्र देत, निर्धन को माया॥','आप अंधों को आँखें, रोगियों को स्वस्थ शरीर, निःसंतानों को संतान और निर्धनों को धन देते हैं।','You give sight to the blind, a healthy body to the sick, children to the childless and wealth to the poor.'),
+('दीनन की लाज रखो, शंभु सुतकारी।\nकामना को पूर्ण करो, जाऊं बलिहारी॥','हे शंभु के पुत्र, दीनों की लाज रखिए और हमारी कामनाएँ पूरी कीजिए, मैं आप पर बलिहारी जाऊँ।','Son of Shambhu, protect the honour of the helpless and fulfil our wishes; I offer myself to you.'),
+('\'सूर\' श्याम शरण आए, सफल कीजे सेवा।\nमाता जाकी पार्वती, पिता महादेवा॥','सूरदास श्याम की शरण में आए हैं, उनकी सेवा सफल कीजिए। आपकी माता पार्वती और पिता महादेव हैं।','The poet Sur has come to the refuge of Shyam; make his service fruitful. Your mother is Parvati and your father Mahadeva.'),
+]))
+
+S.append(dict(
+slug='sukhakarta-dukhaharta', kind='aarti', deity='Ganesha',
+en='Sukhakarta Dukhaharta · Ganpati Aarti in Marathi', hi='सुखकर्ता दुःखहर्ता',
+by_en='Samarth Ramdas, 17th century, in Marathi', by_hi='समर्थ रामदास, सत्रहवीं शताब्दी, मराठी में',
+desc='Sukhakarta Dukhaharta Marathi Ganpati aarti full lyrics with the meaning of every verse in Hindi and English. Written by Samarth Ramdas at Morgaon.',
+intro_en='The Marathi aarti to Ganpati that fills Maharashtra during Ganeshotsav. Samarth Ramdas is said to have written it after his darshan of Shri Mayureshwar at Morgaon, the first of the Ashtavinayak.',
+intro_hi='गणपति की मराठी आरती, जो गणेशोत्सव में पूरे महाराष्ट्र में गूँजती है। कहा जाता है कि समर्थ रामदास ने इसे मोरगाँव में अष्टविनायक के पहले, श्री मयूरेश्वर के दर्शन के बाद लिखा।',
+verses=[
+('सुखकर्ता दुःखहर्ता वार्ता विघ्नाची।\nनुरवी पुरवी प्रेम कृपा जयाची।\nसर्वांगी सुंदर उटी शेंदुराची।\nकंठी झळके माळ मुक्ताफळांची॥','आप सुख देने वाले और दुख हरने वाले हैं, विघ्नों का नाम तक नहीं रहने देते, और प्रेम तथा कृपा बरसाते हैं। आपके पूरे शरीर पर सिंदूर का सुंदर लेप है और गले में मोतियों की माला चमक रही है।','You give joy and take away sorrow, you leave not even a trace of obstacles, and you pour out love and grace. Your whole body is beautiful with a coat of sindoor, and a string of pearls shines at your throat.'),
+('जय देव जय देव जय मंगलमूर्ती।\nदर्शनमात्रे मनकामना पुरती॥\nजय देव जय देव॥','हे मंगलमूर्ति देव, आपकी जय हो। आपके दर्शन मात्र से मन की कामनाएँ पूरी होती हैं।','Victory to you, Lord, form of all that is auspicious. Just seeing you fulfils the wishes of the heart.','धृपद'),
+('रत्नखचित फरा तुज गौरीकुमरा।\nचंदनाची उटी कुंकुमकेशरा।\nहिरेजडित मुकुट शोभतो बरा।\nरुणझुणती नूपुरे चरणी घागरिया॥','हे गौरीपुत्र, आपके लिए रत्नों से जड़ा आसन है, चंदन का लेप है, कुमकुम और केसर है। हीरों से जड़ा मुकुट सुंदर लगता है और चरणों में घुँघरू वाले नूपुर रुनझुन करते हैं।','Son of Gauri, a seat set with gems is ready for you, with sandal paste, kumkum and saffron. A diamond crown shines on you, and the bells of your anklets jingle at your feet.'),
+('लंबोदर पीतांबर फणिवरबंधना।\nसरळ सोंड वक्रतुंड त्रिनयना।\nदास रामाचा वाट पाहे सदना।\nसंकटी पावावे निर्वाणी रक्षावे सुरवरवंदना॥','आप लंबोदर हैं, पीतांबर पहनते हैं और नाग को कमरबंद बनाते हैं; आपकी सूँड़ सीधी है, मुख वक्र है और तीन नेत्र हैं। राम का यह दास घर पर आपकी प्रतीक्षा करता है। हे देवताओं द्वारा वंदित, संकट में आइए और अंत समय में रक्षा कीजिए।','Big-bellied one in yellow silk, with a serpent for your belt, a straight trunk, a curved face and three eyes: this servant of Rama waits for you at home. You whom the gods worship, come to me in trouble and protect me at the end.'),
+]))
+
+S.append(dict(
+slug='om-jai-shiv-omkara', kind='aarti', deity='Shiva',
+en='Shiv Aarti · Om Jai Shiv Omkara', hi='ॐ जय शिव ओंकारा',
+by_en='Traditional aarti, in Hindi', by_hi='पारंपरिक आरती, हिंदी में',
+desc='Om Jai Shiv Omkara aarti full lyrics in Hindi with the meaning of every verse in Hindi and English. The Shiva aarti for Mondays, Pradosh and Maha Shivaratri.',
+intro_en='The Shiva aarti sung on Mondays, on Pradosh and through the night of Maha Shivaratri. It sees Brahma, Vishnu and Shiva as one, joined in the sound Om.',
+intro_hi='शिव जी की यह आरती सोमवार, प्रदोष और महाशिवरात्रि की रात गाई जाती है। इसमें ब्रह्मा, विष्णु और शिव को ओंकार में एक माना गया है।',
+verses=[
+('ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा।\nब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥','हे ओंकार स्वरूप शिव, आपकी जय हो। ब्रह्मा, विष्णु और सदाशिव आप ही हैं, और आप पार्वती जी को अपने आधे अंग में धारण करते हैं।','Victory to Shiva, the sound Om itself. You are Brahma, Vishnu and Sadashiva, and you hold Parvati as half of your own body.'),
+('एकानन चतुरानन पंचानन राजे।\nहंसासन गरुड़ासन वृषवाहन साजे॥','आप एक मुख वाले विष्णु, चार मुख वाले ब्रह्मा और पाँच मुख वाले शिव के रूप में शोभित हैं, और हंस, गरुड़ तथा बैल पर विराजते हैं।','You shine with one face, with four faces and with five, seated on the swan, on Garuda and on the bull.'),
+('दो भुज चार चतुर्भुज दसभुज अति सोहे।\nत्रिगुण रूप निरखते त्रिभुवन जन मोहे॥','आपके दो भुजाओं, चार भुजाओं और दस भुजाओं वाले रूप अत्यंत सुंदर हैं। आपके त्रिगुणमय रूप को देखकर तीनों लोकों के लोग मोहित हो जाते हैं।','Your forms with two, four and ten arms are wonderful, and the people of the three worlds are enchanted to see you in the three gunas.'),
+('अक्षमाला वनमाला मुण्डमाला धारी।\nचन्दन मृगमद सोहै भाले शशिधारी॥','आप रुद्राक्ष माला, वनमाला और मुंडमाला धारण करते हैं। चंदन और कस्तूरी आप पर शोभित हैं, और माथे पर चंद्रमा है।','You wear a rudraksha rosary, a forest garland and a garland of skulls. Sandal and musk adorn you, and the moon rests on your brow.'),
+('श्वेताम्बर पीताम्बर बाघम्बर अंगे।\nसनकादिक गरुड़ादिक भूतादिक संगे॥','आपके अंगों पर श्वेत वस्त्र, पीत वस्त्र और बाघंबर हैं। सनक आदि ऋषि, गरुड़ आदि और भूतगण आपके साथ रहते हैं।','You wear white cloth, yellow silk and a tiger skin, and with you are the sages like Sanaka, Garuda and the others, and the bhutas.'),
+('कर के मध्य कमण्डलु, चक्र त्रिशूलधारी।\nसुखकारी दुखहारी, जगपालन कारी॥','आपके हाथों में कमंडलु, चक्र और त्रिशूल हैं। आप सुख देने वाले, दुख हरने वाले और जगत का पालन करने वाले हैं।','In your hands are the water pot, the discus and the trident. You bring joy, take away sorrow and sustain the world.'),
+('ब्रह्मा विष्णु सदाशिव, जानत अविवेका।\nप्रणवाक्षर में शोभित, ये तीनों एका॥','अज्ञानी लोग ब्रह्मा, विष्णु और सदाशिव को अलग-अलग जानते हैं, पर ये तीनों ॐ अक्षर में एक होकर शोभित हैं।','Only the unwise think Brahma, Vishnu and Sadashiva are separate. In the syllable Om all three shine as one.'),
+('त्रिगुणस्वामी जी की आरती, जो कोई नर गावे।\nकहत शिवानन्द स्वामी, सुख सम्पति पावे॥','शिवानंद स्वामी कहते हैं, जो कोई त्रिगुण के स्वामी की यह आरती गाता है, उसे सुख और संपत्ति मिलती है।','Swami Shivananda says: whoever sings this aarti of the Lord of the three gunas gains happiness and plenty.'),
+]))
