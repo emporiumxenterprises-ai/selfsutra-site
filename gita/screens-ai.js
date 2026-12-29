@@ -58,19 +58,48 @@ function answerBubble(m, idx) {
     ${others.length ? `<div class="mt8">${others.map(o => `<div class="soft" style="font-size:11px;padding:4px 0;cursor:pointer" onclick="chat[${idx}].pick='${o.id}';render()">${esc('↳ ' + o.title[LI()])}</div>`).join('')}</div>` : ''}`;
   return h + '</div>';
 }
+// ------------------------------------------------------------------ live Sakha (server on selfsutra.com), offline answers as fallback
+let sakhaBase = null;
+async function sakhaAsk(m) {
+  try {
+    if (!sakhaBase) { const r = await fetch('/content/manifest.json', { cache: 'no-cache' }); const j = await r.json(); sakhaBase = ((j.ai && j.ai.url) || '').replace(/\/$/, ''); }
+    if (!sakhaBase.startsWith('https://')) throw 0;
+    const hist = chat.filter(x => x.live && x.live.answer).slice(-3).map(x => ({ q: x.q, a: x.live.answer }));
+    let r = null;
+    for (let i = 0; i < 3; i++) {
+      r = await fetch(sakhaBase + '/web/ask', { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' },
+        body: JSON.stringify({ q: m.q.slice(0, 600), lang: ['en', 'hi', 'mr'][LI()], history: hist }) });
+      if (![502, 503, 504].includes(r.status)) break;
+      await new Promise(z => setTimeout(z, 6000));
+    }
+    const j = await r.json();
+    if (!r.ok || !j.answer) throw 0;
+    m.live = { answer: j.answer, sources: j.sources || [] };
+  } catch (e) { m.live = false; }
+  if (location.hash.replace('#/', '') === 'ai') render();
+}
+function liveBubble(m, idx) {
+  if (m.live === 'pending') return `<div class="bubble-ai"><div class="soft" style="font-size:13px">${esc(L3(['Sakha is thinking…', 'सखा सोच रहा है…', 'सखा विचार करत आहे…']))}</div></div>`;
+  if (!m.live) return answerBubble(m, idx);
+  const src = m.live.sources.slice(0, 4).map(s => { const k = /^BG (\d+\.\d+)/.exec(s.cite || ''); const l = esc(s.label || s.cite || '');
+    return k ? `<button class="pill" style="font-size:11px;padding:6px 12px" onclick="openVerse('${k[1]}')">${l}</button>` : `<span class="pill" style="font-size:11px;padding:6px 12px">${l}</span>`; }).join('');
+  const crisis = isCrisis(m.q) ? `<div style="font-weight:400;font-size:14px;line-height:1.5">${esc(L3(['You matter. Please talk to someone right now — Tele-MANAS is free, 24×7 and confidential.', 'आप मायने रखते हैं। कृपया अभी किसी से बात करें — टेली-मानस निःशुल्क, 24×7 और गोपनीय है।', 'तुम्ही महत्त्वाचे आहात. कृपया आत्ता कोणाशी बोला — टेली-मानस मोफत, 24×7 आणि गोपनीय आहे.']))}</div>${telBtn()}<div style="height:14px"></div>` : '';
+  return `<div class="bubble-ai">${crisis}<div class="soft" style="font-size:10px">${esc(L3(['sakha', 'सखा', 'सखा']))}</div><div class="mt4" style="font-size:14.5px;line-height:1.6;white-space:pre-line">${esc(m.live.answer)}</div>
+    ${src ? `<div class="row wrap gap6 mt8">${src}</div>` : ''}<div class="soft mt8" style="font-size:10px">${esc(L3(['AI friend, not a guru · can be wrong, check the verse', 'AI मित्र, गुरु नहीं · भूल हो सकती है, श्लोक देखें', 'AI मित्र, गुरू नव्हे · चूक होऊ शकते, श्लोक पाहा']))}</div></div>`;
+}
 function chatSend(text) {
   const t = (text || '').trim(); if (!t) return;
   if (isBhakta(t) && BHAKTAS && BHAKTAS.length) { const named = BHAKTAS.find(b => b.title.some(x => t.toLowerCase().includes(x.toLowerCase().split(' ')[0].replace(/,$/, '')))); return askLeela((named || rnd(BHAKTAS)).id, t); }
   if (/narada|bhakti sutra|नारद|भक्ति सूत्र|भक्ती सूत्र/i.test(t)) return go('#/narada');
   if (isStory(t)) return askLeela(rnd(D.leelas).id, t);
-  chat.push({ q: t }); render();
+  const m = { q: t, live: 'pending' }; chat.push(m); render(); sakhaAsk(m);
 }
 function askLeela(id, shown) { chat.push({ q: shown, story: id }); render(); }
 Screens.ai = () => {
   if (!GUIDE) { loadAI().then(render); return { tab: 'ai', html: '<p class="soft center" style="margin-top:30vh">…</p>' }; }
   return { tab: 'ai', html: `
     <div class="row" style="align-items:flex-end;margin:8px 2px"><div class="f1"><div style="font-size:22px">${T('ai')}</div>
-      <div class="soft" style="font-size:10px">${esc(L3(['ask anything · answers from the Gita · works offline', 'कुछ भी पूछें · गीता से उत्तर · बिना इंटरनेट', 'काहीही विचारा · गीतेतून उत्तर · ऑफलाइन']))}</div></div>
+      <div class="soft" style="font-size:10px">${esc(L3(['ask anything · Sakha answers from the shastras · offline answers without internet', 'कुछ भी पूछें · सखा शास्त्रों से उत्तर देता है · बिना इंटरनेट भी उत्तर', 'काहीही विचारा · सखा शास्त्रांतून उत्तर देतो · इंटरनेटशिवायही उत्तर']))}</div></div>
       ${chat.length ? `<button class="pill" onclick="chat=[];render()">${esc(L3(['clear', 'साफ़ करें', 'पुसा']))}</button>` : ''}</div>
     <div class="col" style="gap:12px;margin-top:8px">
       <div class="bubble-ai"><div class="sa" style="font-size:15px">॥ नमस्ते ॥</div>
@@ -79,7 +108,7 @@ Screens.ai = () => {
         ${shelf(D.leelas, ['bhagavan shri krishna leela · stories with a lesson', 'भगवान श्रीकृष्ण लीला · कहानी और सीख', 'भगवान श्रीकृष्ण लीला · गोष्ट आणि शिकवण'], 'pickLeela')}
         ${BHAKTAS.length ? shelf(BHAKTAS, ['bhakta stories · from the bhaktamal tradition', 'भक्त कथाएँ · भक्तमाल परंपरा से', 'भक्त कथा · भक्तमाल परंपरेतून'], 'pickLeela') : ''}
         <a href="#/narada" class="pill mt12" style="display:inline-block;white-space:normal">${esc(L3(['Narada Bhakti Sutra · all 84 sutras →', 'नारद भक्ति सूत्र · सभी 84 सूत्र →', 'नारद भक्तिसूत्र · सर्व 84 सूत्रे →']))}</a></div>
-      ${chat.map((m, i) => `<div class="bubble-me">${esc(m.q)}</div>${m.story ? leelaBubble(leelaById(m.story), i) : answerBubble(m, i)}`).join('')}
+      ${chat.map((m, i) => `<div class="bubble-me">${esc(m.q)}</div>${m.story ? leelaBubble(leelaById(m.story), i) : liveBubble(m, i)}`).join('')}
     </div>
     <div id="chatbar" style="position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;background:var(--pg);padding:8px 12px">
       <div class="row" style="max-width:616px;margin:0 auto;gap:8px"><input type="text" id="cq" placeholder="${esc(L3(['Type your question…', 'अपना सवाल लिखें…', 'तुमचा प्रश्न लिहा…']))}" enterkeyhint="send">

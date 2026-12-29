@@ -205,7 +205,8 @@ Screens.gita = () => {
         <div class="sa" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${T(c.sa)}</div>
         <div style="font-weight:400;font-size:13.5px;line-height:1.3;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${CT(c.en.toLowerCase())}</div>
         <div class="mt4" style="font-size:9.5px">${T(here === 0 ? `${c.count} verses →` : `${here} / ${c.count} read →`)}</div>
-        ${here > 0 ? `<div class="prog mt4" style="height:5px;border-width:1px"><div style="width:${pct}%"></div></div>` : ''}</a>`; }).join('')}</div>` };
+        ${here > 0 ? `<div class="prog mt4" style="height:5px;border-width:1px"><div style="width:${pct}%"></div></div>` : ''}</a>`; }).join('')}</div>
+    <a href="#/kapila" class="card" style="display:block;margin-top:14px"><div class="soft" style="font-size:10px">${esc(L3(['more gitas', 'और गीताएँ', 'आणखी गीता']))}</div><div style="font-weight:400;font-size:17px">${esc(L3(['Kapila Gita', 'कपिल गीता', 'कपिल गीता']))} →</div><div class="sm soft mt4">${esc(L3(['Bhagavan Kapila teaches his mother Devahuti · 9 chapters', 'भगवान कपिल माता देवहूति को उपदेश देते हैं · 9 अध्याय', 'भगवान कपिल माता देवहूतीला उपदेश करतात · 9 अध्याय']))}</div></a>` };
 };
 Screens.chapter = n => {
   n = +n; const c = chapter(n); if (!c) return Screens.gita();
