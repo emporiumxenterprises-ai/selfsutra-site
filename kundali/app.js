@@ -144,6 +144,7 @@
   let chartNow = null;
   function render(b) {
     const c = V.chart(b); chartNow = c;
+    try { localStorage.setItem('ss.kyogas', JSON.stringify(V.yogas(c).filter(y => y.status === 'present' && /^(Ruchaka|Bhadra|Hamsa|Malavya|Shasha)/.test(y.name)).map(y => y.name))); } catch (e) {}
     const now = Date.now(), ds = V.dashas(c), out = [];
     const card = (lab, inner, id, src) => out.push(`<section class="v k"${id ? ` id="${id}"` : ''}><div class="lab">${lab}</div>${src ? `<p class="xs src">${lang === 'en' ? 'Source: ' : 'आधार: '}${esc(lang === 'en' ? src[0] : src[1])}</p>` : ''}${inner}</section>`);
     const m = V.lagnaMargin(c), mm = { 1: Math.round(m[1]), 9: Math.round(m[9]) };
