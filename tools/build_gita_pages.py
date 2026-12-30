@@ -62,6 +62,7 @@ def page(path,title,desc,body,graph,items,l='en'):
 """)
 def pn(a,b):return '<div class="pn">'+''.join(f'<a href="{q}"><span class="u">{w}</span><br>{E(t)}</a>' for w,x in(('Previous',a),('Next',b)) if x for q,t in[x])+'</div>'
 HOME=[('Home','/'),('Bhagavad Gita','/bhagavad-gita/')]
+TOPICS=json.load(open('tools/gita_topics.json',encoding='utf-8')) if os.path.exists('tools/gita_topics.json') else {}
 for i,v in enumerate(V):
     c,n=v['c'],v['v'];k=f'{c}.{n}';sp,sa,tr=split(v)
     b=[f'<h1>Bhagavad Gita {k}</h1><p class="soft">Chapter {c}, {E(CH[c-1]["en"])}</p>@@LK@@<article class="v">'+(f'<p class="sa sp" lang="sa">{E(sp)}</p>' if sp else '')+f'<div class="sa" lang="sa">{E(chr(10).join(sa))}</div><p class="ia" lang="sa-Latn">{E(chr(10).join(tr))}</p></article>',
@@ -71,6 +72,8 @@ for i,v in enumerate(V):
     b.append(f'<h2>Purport</h2><p>{E(v["purport"])}</p>')
     ms=[m for m,r in mind if k in r]
     if ms:b.append('<h2>When this shloka helps</h2><div class="lk">'+''.join(f'<span>{E(m)}</span>' for m in ms)+'</div>')
+    tp=TOPICS.get(k)
+    if tp:b.append('<p class="soft">More Gita shlokas on '+', '.join(f'<a href="/gita-quotes/{s}/">{E(e.lower() if s not in ("krishna","god-promises") else e)}</a>' for s,e in tp)+'.</p>')
     b.append(f'<p style="margin-top:34px"><a class="b" href="/gita/#/read/{c}/{n}">Read it in the free app</a></p>')
     nb=lambda x:(url(x['c'],x['v']),f"Bhagavad Gita {x['c']}.{x['v']}")
     b.append(pn(nb(V[i-1]) if i else None,nb(V[i+1]) if i+1<len(V) else None))
