@@ -145,7 +145,7 @@
   function render(b) {
     const c = V.chart(b); chartNow = c;
     const now = Date.now(), ds = V.dashas(c), out = [];
-    const card = (lab, inner, id) => out.push(`<section class="v k"${id ? ` id="${id}"` : ''}><div class="lab">${lab}</div>${inner}</section>`);
+    const card = (lab, inner, id, src) => out.push(`<section class="v k"${id ? ` id="${id}"` : ''}><div class="lab">${lab}</div>${src ? `<p class="xs src">${lang === 'en' ? 'Source: ' : 'आधार: '}${esc(lang === 'en' ? src[0] : src[1])}</p>` : ''}${inner}</section>`);
     const m = V.lagnaMargin(c), mm = { 1: Math.round(m[1]), 9: Math.round(m[9]) };
     card(esc((b.name ? b.name + ' · ' : '') + fmtd(Date.UTC(b.y, b.m - 1, b.d)) + ` · ${String(b.h).padStart(2, '0')}:${String(b.mi).padStart(2, '0')} · ` + b.place),
       `<div class="ch">${north(c, gold())}</div><p class="u">${t('chart')} · Lahiri · mean Rahu · whole-sign</p><p class="s">${t('sens')(mm)}</p>`);
@@ -153,34 +153,34 @@
     let h = `<table class="tb"><tr><th>${t('graha')}</th><th>${t('rashi')}</th><th>${t('deg')}</th><th>${t('nak')}</th><th>${t('house')}</th></tr>`;
     [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(i => { const lon = i < 0 ? c.lagna : c.graha[i];
       h += `<tr><td class="bd${i < 0 ? ' g' : ''}">${i < 0 ? (lang === 'en' ? 'Lagna' : 'लग्न') : gname(i)}${i >= 0 && V.retro(c, i) ? ' <span class="g">R</span>' : ''}</td><td>${rname(V.sign(lon))}</td><td>${deg(lon)}</td><td>${nname(V.nakOf(lon))}</td><td>${i < 0 ? 1 : c.house(i)}</td></tr>`; });
-    card(t('grahas'), h + '</table>');
+    card(t('grahas'), h + '</table>', null, ['Brihat Parashara Hora Shastra (rashi, nakshatra, bhava)', 'बृहत् पराशर होरा शास्त्र (राशि, नक्षत्र, भाव)']);
     // vargas
-    card(t('vargas'), `<div class="pills" id="vp">${V.VARGAS.map(d => `<button data-d="${d}">D${d}</button>`).join('')}</div><div class="ch" id="vch"></div><div id="vcap"></div>`, 'vargas');
+    card(t('vargas'), `<div class="pills" id="vp">${V.VARGAS.map(d => `<button data-d="${d}">D${d}</button>`).join('')}</div><div class="ch" id="vch"></div><div id="vcap"></div>`, 'vargas', ['Brihat Parashara Hora Shastra (Shodasha varga)', 'बृहत् पराशर होरा शास्त्र (षोडश वर्ग)']);
     // condition
     h = `<table class="tb"><tr><th>${t('graha')}</th><th>${t('dig')}</th><th>${t('fn')}</th><th>${t('av')}</th></tr>`;
     [0, 1, 2, 3, 4, 5, 6, 7, 8].forEach(i => { const d = V.dignity(c, i, c.graha[i]), f = V.functional(c, i);
       h += `<tr title="${esc(f[1])}"><td class="bd">${gname(i)}${V.retro(c, i) ? ' <span class="g">R</span>' : ''}${V.combust(c, i) ? ' <span class="g">C</span>' : ''}</td><td>${d}${V.vargottama(c, i) ? ' · vargottama' : ''}</td><td>${f[0]}<div class="xs">${esc(f[1])}</div></td><td>${V.baladi(c.graha[i]).split(' ')[0]}<div class="xs">${i < 7 ? V.deeptadi(c, i, d).split(' ')[0] + ' · ' : ''}${V.jagradadi(d).split(' ')[0]}</div></td></tr>`; });
-    card(t('cond'), h + '</table><p class="xs">R retrograde · C combust</p>');
+    card(t('cond'), h + '</table><p class="xs">R retrograde · C combust</p>', null, ['BPHS (dignity, avasthas) · Laghu Parashari (functional nature) · Surya Siddhanta (combustion)', 'बृ. पराशर होरा शास्त्र (बल, अवस्था) · लघु पाराशरी (कार्येश) · सूर्य सिद्धांत (अस्त)']);
     // shadbala
     const sb = V.shadbala(c);
     h = `<p class="s">${t('sbn')}</p>`;
     sb.forEach((x, i) => { h += `<details${i ? '' : ' open'}><summary><span class="bd nm">${gname(i)}</span><span class="bar"><i style="width:${Math.min(100, x.rupas * 10)}%"></i><b style="left:${x.required * 10}%"></b></span><span class="nr">${x.rupas.toFixed(2)} / ${x.required}</span></summary>
       <div class="sub">${Object.keys(V.GROUPS).map(g => `<div class="rw"><span>${g}</span><span>${V.group(x, g).toFixed(1)} virupas</span></div>`).join('')}
       <div class="rw"><span>Ishta / Kashta phala</span><span>${V.ishta(x).toFixed(1)} / ${V.kashta(x).toFixed(1)}</span></div><div class="rw"><span>Vimshopaka (16 vargas)</span><span>${V.vimshopaka(c, i).toFixed(1)} / 20</span></div></div></details>`; });
-    card(t('sb'), h);
+    card(t('sb'), h, null, ['Brihat Parashara Hora Shastra (Shadbala) · B. V. Raman, Graha and Bhava Balas', 'बृहत् पराशर होरा शास्त्र (षड्बल) · बी. वी. रमण, ग्रह और भाव बल']);
     // yogas
     h = V.yogas(c).map(y => `<div class="y"><div class="bd">${esc(y.name)}<span class="tag${y.status === 'present' ? ' on' : ''}">${y.status}</span>${y.kind !== 'classical' ? `<span class="tag">${y.kind}</span>` : ''}</div><div class="s">${esc(y.why)}</div><div class="xs">${esc(y.source)}</div></div>`).join('');
-    card(t('yogas'), h);
+    card(t('yogas'), h, null, ['BPHS · Phaladeepika · Brihat Jataka · Saravali · Uttara Kalamrita (each yoga names its own)', 'बृ. पराशर होरा शास्त्र · फलदीपिका · बृहत् जातक · सारावली · उत्तर कालामृत (हर योग का अपना स्रोत)']);
     // ashtakavarga
     const sav = V.sav(c);
     h = '<div class="grid">' + [...Array(12)].map((_, k) => { const s = (c.lagnaSign + k) % 12; return `<div class="cell${sav[s] >= 28 ? ' on' : ''}"><b>${sav[s]}</b><span>${t('house')} ${k + 1}</span></div>`; }).join('') + '</div>';
-    card(t('av8'), h + `<p class="xs">${t('av8n')}</p><p class="s">${[0, 1, 2, 3, 4, 5, 6].map(p => short(p) + ' ' + V.bav(c, p).reduce((a, b) => a + b, 0)).join(' · ')}</p>`);
+    card(t('av8'), h + `<p class="xs">${t('av8n')}</p><p class="s">${[0, 1, 2, 3, 4, 5, 6].map(p => short(p) + ' ' + V.bav(c, p).reduce((a, b) => a + b, 0)).join(' · ')}</p>`, null, ['Brihat Parashara Hora Shastra (Ashtakavarga)', 'बृहत् पराशर होरा शास्त्र (अष्टकवर्ग)']);
     // jaimini
     const ks = V.karakas(c);
     card(t('jai'), ks.map((p, k) => `<div class="rw"><span>${V.KARAKA[k]}</span><b>${gname(p)}</b></div>`).join('') +
-      `<div class="rw" style="margin-top:8px"><span>Karakamsha</span><b>${rname(V.karakamsha(c))}</b></div><div class="rw"><span>Arudha lagna (AL)</span><b>${rname(V.arudha(c, 1))}</b></div><div class="rw"><span>Upapada (UL)</span><b>${rname(V.arudha(c, 12))}</b></div>`);
+      `<div class="rw" style="margin-top:8px"><span>Karakamsha</span><b>${rname(V.karakamsha(c))}</b></div><div class="rw"><span>Arudha lagna (AL)</span><b>${rname(V.arudha(c, 1))}</b></div><div class="rw"><span>Upapada (UL)</span><b>${rname(V.arudha(c, 12))}</b></div>`, null, ['Jaimini Upadesha Sutras', 'जैमिनि उपदेश सूत्र']);
     // sade sati
-    card(t('ss'), V.saturnSpans(c, now - 3 * V.YEAR).slice(0, 4).map(s => `<div class="rw${now >= s.start && now < s.end ? ' g bd' : ''}"><span>${s.kind}</span><span>${fmt(s.start)} – ${fmt(s.end)}</span></div>`).join('') + `<p class="xs">${t('ssn')}</p>`);
+    card(t('ss'), V.saturnSpans(c, now - 3 * V.YEAR).slice(0, 4).map(s => `<div class="rw${now >= s.start && now < s.end ? ' g bd' : ''}"><span>${s.kind}</span><span>${fmt(s.start)} – ${fmt(s.end)}</span></div>`).join('') + `<p class="xs">${t('ssn')}</p>`, null, ['Phaladeepika (Shani gochar); "Sade Sati" is a later name', 'फलदीपिका (शनि गोचर); "साढ़ेसाती" नाम परवर्ती है']);
     // dasha
     const chain = V.runningChain(ds, now);
     h = `<p class="s">${t('now')}: ${chain.map(p => gname(p.lord)).join(' / ')}</p>`;
@@ -190,11 +190,11 @@
           return `<details${ac ? ' open' : ''}><summary class="rw${ac ? ' g' : ''}"><span>${gname(p.lord)} / ${gname(a.lord)}</span><span>${fmt(a.start)} – ${fmt(a.end)}</span></summary><div class="sub">` +
             V.subPeriods(a).map(q => `<div class="rw xs${now >= q.start && now < q.end ? ' g' : ''}"><span>${gname(a.lord)} / ${gname(q.lord)}</span><span>${fmtd(q.start)}</span></div>`).join('') + '</div></details>'; }).join('') + '</div></details>'; });
     h += `<div class="lab" style="margin-top:14px">${t('yogini')}</div>` + V.yogini(c).filter(y => y.end > now).slice(0, 3).map(y => `<div class="rw${now >= y.start ? ' g bd' : ''}"><span>${y.name} · ${gname(y.lord)}</span><span>${fmt(y.start)} – ${fmt(y.end)}</span></div>`).join('');
-    card(t('vim'), h);
+    card(t('vim'), h, null, ['Brihat Parashara Hora Shastra (Vimshottari) · Mansagari (Yogini)', 'बृहत् पराशर होरा शास्त्र (विंशोत्तरी) · मानसागरी (योगिनी)']);
     // reading
     card(t('read'), `<p class="s">${t('private')}</p><button class="b" id="rb">${t('readBtn')}</button><div id="rd" class="rd"></div>
       <div id="mo" hidden><div class="lab" style="margin-top:18px">${t('more')}</div><div class="pills" id="tp">${TOPICS.map(x => `<button data-k="${x[0]}">${lang === 'en' ? x[2] : lang === 'hi' ? x[3] : x[4]}</button>`).join('')}</div>
-      <form id="qf"><input id="qq" maxlength="300" placeholder="${t('ask')}"><button class="b">${t('send')}</button></form><div id="md" class="rd"></div></div>`, 'reading');
+      <form id="qf"><input id="qq" maxlength="300" placeholder="${t('ask')}"><button class="b">${t('send')}</button></form><div id="md" class="rd"></div></div>`, 'reading', ['BPHS · Brihat Jataka · Saravali · Phaladeepika · Jataka Parijata · Jaimini Sutras', 'बृ. पराशर होरा शास्त्र · बृहत् जातक · सारावली · फलदीपिका · जातक पारिजात · जैमिनि सूत्र']);
     // settings
     card(t('settings'), `<ul class="xs cv">${V.CONVENTIONS.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`);
     $('out').innerHTML = out.join('');
