@@ -27,7 +27,7 @@ def hn(t):return re.sub('(ो|ं)$','',t)
 def page(path,title,desc,body,graph):
     u=f'{B}/{path}/';ld=json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace('</','<\\/')
     os.makedirs(path,exist_ok=True);open(path+'/index.html','w').write(f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script async src="/ga.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}"><link rel="canonical" href="{u}">
 <meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Selfsutras"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{B}/ribhu/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/read/read.css?v=1">

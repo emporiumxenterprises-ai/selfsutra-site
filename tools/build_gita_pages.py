@@ -47,7 +47,7 @@ def page(path,title,desc,body,graph,items,l='en'):
     ld=json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace('</','<\\/')
     cr=' / '.join(f'<a href="{q}">{E(n)}</a>' for n,q in items[:-1])+' / '+E(items[-1][0])
     os.makedirs(p,exist_ok=True);open(p+'/index.html','w',encoding='utf-8').write(f"""<!DOCTYPE html>
-<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="{l}"><head><meta charset="utf-8"><script async src="/ga.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">{rob}<link rel="canonical" href="{u}">{alt}
 <meta property="og:type" content="article"><meta property="og:url" content="{u}"><meta property="og:site_name" content="Selfsutras"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:image" content="{B}/icon-512.png"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/read/read.css?v=1"><link rel="stylesheet" href="/read/gita.css?v=3">

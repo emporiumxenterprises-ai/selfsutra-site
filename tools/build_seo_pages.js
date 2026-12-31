@@ -45,7 +45,7 @@ const FOOT = '<footer><div class="w u">© Selfsutras · <a href="/">Home</a> · 
 const TG = "<script>document.getElementById('tg').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('ss.dark',d)}catch{}}</script>";
 const urls = [];
 const page = (path, title, desc, body, ld, extra = '') => `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><script async src="/ga.js"></script><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${E(title)}</title><meta name="description" content="${E(desc)}"><link rel="canonical" href="${B}${path}">
 <meta property="og:type" content="article"><meta property="og:url" content="${B}${path}"><meta property="og:site_name" content="Selfsutras"><meta property="og:title" content="${E(title)}"><meta property="og:description" content="${E(desc)}"><meta property="og:image" content="${B}/icon-512.png">
 <link rel="icon" href="/icon-32.png"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="stylesheet" href="/fonts.css">
