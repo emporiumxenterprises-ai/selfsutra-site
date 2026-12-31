@@ -26,6 +26,25 @@ const crisisCard = () => `<div class="dk" style="background:var(--ink);color:var
 
 // ------------------------------------------------------------------ the chat
 let chat = [];       // {q, story?:id, pick?:id}
+// keep the chat for 5 minutes after leaving the AI tab (or closing the page), then start fresh
+const CHAT_KEEP = 5 * 60 * 1000;
+let chatLeftAt = 0;
+function saveChat() { try { localStorage.setItem('ss.sakhaChat', JSON.stringify({ t: Date.now(), chat: chat.map(m => ({ ...m, live: m.live === 'pending' ? false : m.live })) })); } catch {} }
+try { const sv = JSON.parse(localStorage.getItem('ss.sakhaChat') || 'null'); if (sv && Date.now() - sv.t < CHAT_KEEP && Array.isArray(sv.chat)) chat = sv.chat; else localStorage.removeItem('ss.sakhaChat'); } catch {}
+addEventListener('pagehide', () => { if (chat.length) saveChat(); });
+function clearChat() { chat = []; try { localStorage.removeItem('ss.sakhaChat'); } catch {} render(); }
+(() => { const st = document.createElement('style'); st.textContent = '.sk-dots{display:inline-flex;gap:5px;align-items:center;height:18px}.sk-dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);opacity:.2;animation:skdot 1.2s infinite}.sk-dots i:nth-child(2){animation-delay:.2s}.sk-dots i:nth-child(3){animation-delay:.4s}@keyframes skdot{0%,100%{opacity:.15;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.sk-dots i{animation:none;opacity:.6}}'; document.head.appendChild(st); })();
+// after an answer: invite the next question, so the talk keeps going
+const followUps = [['Tell me more about this', 'इसके बारे में और बताइए', 'याबद्दल आणखी सांगा'], ['Which verse should I read today?', 'आज मुझे कौन-सा श्लोक पढ़ना चाहिए?', 'आज मी कोणता श्लोक वाचू?'], ['Tell me a Krishna leela', 'भगवान श्रीकृष्ण की एक लीला सुनाइए', 'भगवान श्रीकृष्णाची एक लीला सांगा'], ['How do I practise this today?', 'आज इसे जीवन में कैसे उतारूँ?', 'आज हे आचरणात कसे आणू?']];
+function nextAsk(idx) {
+  if (idx !== chat.length - 1 || chat[idx].live === 'pending') return '';
+  const picks = followUps.filter((_, i) => i !== (idx % followUps.length)).slice(0, 3);
+  return `<div class="bubble-ai" style="background:transparent;border:1px dashed var(--line)"><div style="font-size:13.5px;line-height:1.5">${esc(L3(['Would you like to ask something new? Pick one or type your own question below.', 'क्या आप कुछ नया पूछना चाहेंगे? नीचे से चुनें या अपना प्रश्न लिखें।', 'तुम्हाला काही नवीन विचारायचे आहे का? खालून निवडा किंवा तुमचा प्रश्न लिहा.']))}</div>
+    <div class="col mt8" style="align-items:flex-start;gap:6px">${picks.map(s => `<button class="pill" style="font-size:11px;white-space:normal;text-align:left" onclick="chatSend(this.textContent)">${esc(s[LI()])}</button>`).join('')}
+    <button class="pill" style="font-size:11px" onclick="$('#cq').focus()">${esc(L3(['✎ Ask a new question', '✎ नया प्रश्न पूछें', '✎ नवीन प्रश्न विचारा']))}</button></div></div>`;
+}
+function shareAnswer(idx) { const m = chat[idx]; if (!m || !m.live) return; const text = `${m.q}\n\n${m.live.answer}\n\n— Sakha, ${location.origin}/sakha/`;
+  try { if (navigator.share) navigator.share({ text }); else navigator.clipboard.writeText(text).then(() => toast(tr('Copied'))); } catch {} }
 const starters = [['I can\'t stop overthinking', 'मुझे बहुत चिंता होती है', 'मला खूप काळजी वाटते'], ['How do I find peace?', 'मन को शांति कैसे मिले?', 'मनःशांती कशी मिळेल?'],
   ['I feel lost in life', 'जीवन में दिशा नहीं मिल रही', 'आयुष्यात दिशा सापडत नाही'], ['How do I control anger?', 'क्रोध पर काबू कैसे करूँ?', 'रागावर नियंत्रण कसे ठेवू?']];
 function shelf(list, heading, onpick) {
@@ -65,42 +84,52 @@ async function sakhaAsk(m) {
     if (!sakhaBase) { const r = await fetch('/content/manifest.json', { cache: 'no-cache' }); const j = await r.json(); sakhaBase = ((j.ai && j.ai.url) || '').replace(/\/$/, ''); }
     if (!sakhaBase.startsWith('https://')) throw 0;
     const hist = chat.filter(x => x.live && x.live.answer).slice(-3).map(x => ({ q: x.q, a: x.live.answer }));
+    // repeated first questions are answered from this device for 24 hours, with no server call
+    const ck = 'ss.sakhaCache', key = ['en', 'hi', 'mr'][LI()] + '|' + m.q.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
+    let cache = {}; try { cache = JSON.parse(localStorage.getItem(ck) || '{}'); } catch {}
+    if (!hist.length && cache[key] && Date.now() - cache[key].t < 864e5) { m.live = cache[key].live; saveChat(); if (location.hash.replace('#/', '') === 'ai') render(); return; }
+    const ac = new AbortController(), stop = setTimeout(() => ac.abort(), 45000);
     let r = null;
     for (let i = 0; i < 3; i++) {
       r = await fetch(sakhaBase + '/web/ask', { method: 'POST', headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': '1' },
-        body: JSON.stringify({ q: m.q.slice(0, 600), lang: ['en', 'hi', 'mr'][LI()], history: hist }) });
+        body: JSON.stringify({ q: m.q.slice(0, 600), lang: ['en', 'hi', 'mr'][LI()], history: hist }), signal: ac.signal });
       if (![502, 503, 504].includes(r.status)) break;
-      await new Promise(z => setTimeout(z, 6000));
+      if (ac.signal.aborted) break; await new Promise(z => setTimeout(z, 6000));
     }
     const j = await r.json();
     if (!r.ok || !j.answer) throw 0;
     m.live = { answer: j.answer, sources: j.sources || [] };
+    clearTimeout(stop);
+    if (!hist.length) { cache[key] = { t: Date.now(), live: m.live }; const ks = Object.keys(cache); if (ks.length > 60) ks.sort((x, y) => cache[x].t - cache[y].t).slice(0, ks.length - 60).forEach(k => delete cache[k]); try { localStorage.setItem(ck, JSON.stringify(cache)); } catch {} }
   } catch (e) { m.live = false; }
+  saveChat();
   if (location.hash.replace('#/', '') === 'ai') render();
 }
 function liveBubble(m, idx) {
-  if (m.live === 'pending') return `<div class="bubble-ai"><div class="soft" style="font-size:13px">${esc(L3(['Sakha is thinking…', 'सखा सोच रहा है…', 'सखा विचार करत आहे…']))}</div></div>`;
+  if (m.live === 'pending') return `<div class="bubble-ai" aria-live="polite"><div class="soft" style="font-size:10px">${esc(L3(['sakha', 'सखा', 'सखा']))}</div><div class="row gap8 mt4" style="align-items:center"><span class="sk-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="soft" style="font-size:12px">${esc(L3(['Sakha is thinking', 'सखा सोच रहा है', 'सखा विचार करत आहे']))}</span></div></div>`;
   if (!m.live) return answerBubble(m, idx);
   const src = m.live.sources.slice(0, 4).map(s => { const k = /^BG (\d+\.\d+)/.exec(s.cite || ''); const l = esc(s.label || s.cite || '');
     return k ? `<button class="pill" style="font-size:11px;padding:6px 12px" onclick="openVerse('${k[1]}')">${l}</button>` : `<span class="pill" style="font-size:11px;padding:6px 12px">${l}</span>`; }).join('');
   const crisis = isCrisis(m.q) ? `<div style="font-weight:400;font-size:14px;line-height:1.5">${esc(L3(['You matter. Please talk to someone right now — Tele-MANAS is free, 24×7 and confidential.', 'आप मायने रखते हैं। कृपया अभी किसी से बात करें — टेली-मानस निःशुल्क, 24×7 और गोपनीय है।', 'तुम्ही महत्त्वाचे आहात. कृपया आत्ता कोणाशी बोला — टेली-मानस मोफत, 24×7 आणि गोपनीय आहे.']))}</div>${telBtn()}<div style="height:14px"></div>` : '';
   return `<div class="bubble-ai">${crisis}<div class="soft" style="font-size:10px">${esc(L3(['sakha', 'सखा', 'सखा']))}</div><div class="mt4" style="font-size:14.5px;line-height:1.6;white-space:pre-line">${esc(m.live.answer)}</div>
-    ${src ? `<div class="row wrap gap6 mt8">${src}</div>` : ''}<div class="soft mt8" style="font-size:10px">${esc(L3(['AI friend, not a guru · can be wrong, check the verse', 'AI मित्र, गुरु नहीं · भूल हो सकती है, श्लोक देखें', 'AI मित्र, गुरू नव्हे · चूक होऊ शकते, श्लोक पाहा']))}</div></div>`;
+    ${src ? `<div class="row wrap gap6 mt8">${src}</div>` : ''}<div class="row mt8" style="align-items:center"><div class="soft f1" style="font-size:10px">${esc(L3(['AI friend, not a guru · can be wrong, check the verse', 'AI मित्र, गुरु नहीं · भूल हो सकती है, श्लोक देखें', 'AI मित्र, गुरू नव्हे · चूक होऊ शकते, श्लोक पाहा']))}</div><button class="pill" style="font-size:10px;padding:5px 10px" onclick="shareAnswer(${idx})">${esc(L3(['share', 'शेयर करें', 'शेअर करा']))}</button></div></div>`;
 }
 function chatSend(text) {
   const t = (text || '').trim(); if (!t) return;
   if (isBhakta(t) && BHAKTAS && BHAKTAS.length) { const named = BHAKTAS.find(b => b.title.some(x => t.toLowerCase().includes(x.toLowerCase().split(' ')[0].replace(/,$/, '')))); return askLeela((named || rnd(BHAKTAS)).id, t); }
   if (/narada|bhakti sutra|नारद|भक्ति सूत्र|भक्ती सूत्र/i.test(t)) return go('#/narada');
   if (isStory(t)) return askLeela(rnd(D.leelas).id, t);
-  const m = { q: t, live: 'pending' }; chat.push(m); render(); sakhaAsk(m);
+  const m = { q: t, live: 'pending' }; chat.push(m); saveChat(); render(); sakhaAsk(m);
 }
-function askLeela(id, shown) { chat.push({ q: shown, story: id }); render(); }
+function askLeela(id, shown) { chat.push({ q: shown, story: id }); saveChat(); render(); }
 Screens.ai = () => {
+  if (chatLeftAt && Date.now() - chatLeftAt > CHAT_KEEP) { chat = []; try { localStorage.removeItem('ss.sakhaChat'); } catch {} }
+  chatLeftAt = 0;
   if (!GUIDE) { loadAI().then(render); return { tab: 'ai', html: '<p class="soft center" style="margin-top:30vh">…</p>' }; }
   return { tab: 'ai', html: `
     <div class="row" style="align-items:flex-end;margin:8px 2px"><div class="f1"><div style="font-size:22px">${T('ai')}</div>
       <div class="soft" style="font-size:10px">${esc(L3(['ask anything · Sakha answers from the shastras · offline answers without internet', 'कुछ भी पूछें · सखा शास्त्रों से उत्तर देता है · बिना इंटरनेट भी उत्तर', 'काहीही विचारा · सखा शास्त्रांतून उत्तर देतो · इंटरनेटशिवायही उत्तर']))}</div></div>
-      ${chat.length ? `<button class="pill" onclick="chat=[];render()">${esc(L3(['clear', 'साफ़ करें', 'पुसा']))}</button>` : ''}</div>
+      ${chat.length ? `<button class="pill" onclick="clearChat()">${esc(L3(['clear', 'साफ़ करें', 'पुसा']))}</button>` : ''}</div>
     <div class="col" style="gap:12px;margin-top:8px">
       <div class="bubble-ai"><div class="sa" style="font-size:15px">॥ नमस्ते ॥</div>
         <div class="mt4" style="font-size:14px;line-height:1.6">${esc(L3(['Tell me what\'s on your mind — worry, anger, a decision, a loss, anything. I\'ll answer from the Gita and give you one small thing to do today.', 'जो भी मन में है, बताइए — चिंता, क्रोध, कोई निर्णय, कोई दुःख, कुछ भी। मैं गीता से उत्तर दूँगा और आज करने के लिए एक छोटा-सा काम बताऊँगा।', 'मनात जे काही आहे ते सांगा — काळजी, राग, एखादा निर्णय, दुःख, काहीही. मी गीतेतून उत्तर देईन आणि आज करण्यासाठी एक छोटे काम सांगेन.']))}</div>
@@ -108,13 +137,13 @@ Screens.ai = () => {
         ${shelf(D.leelas, ['bhagavan shri krishna leela · stories with a lesson', 'भगवान श्रीकृष्ण लीला · कहानी और सीख', 'भगवान श्रीकृष्ण लीला · गोष्ट आणि शिकवण'], 'pickLeela')}
         ${BHAKTAS.length ? shelf(BHAKTAS, ['bhakta stories · from the bhaktamal tradition', 'भक्त कथाएँ · भक्तमाल परंपरा से', 'भक्त कथा · भक्तमाल परंपरेतून'], 'pickLeela') : ''}
         <a href="#/narada" class="pill mt12" style="display:inline-block;white-space:normal">${esc(L3(['Narada Bhakti Sutra · all 84 sutras →', 'नारद भक्ति सूत्र · सभी 84 सूत्र →', 'नारद भक्तिसूत्र · सर्व 84 सूत्रे →']))}</a></div>
-      ${chat.map((m, i) => `<div class="bubble-me">${esc(m.q)}</div>${m.story ? leelaBubble(leelaById(m.story), i) : liveBubble(m, i)}`).join('')}
+      ${chat.map((m, i) => `<div class="bubble-me">${esc(m.q)}</div>${m.story ? leelaBubble(leelaById(m.story), i) : liveBubble(m, i)}${nextAsk(i)}`).join('')}
     </div>
     <div id="chatbar" style="position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:8;background:var(--pg);padding:8px 12px">
       <div class="row" style="max-width:616px;margin:0 auto;gap:8px"><input type="text" id="cq" placeholder="${esc(L3(['Type your question…', 'अपना सवाल लिखें…', 'तुमचा प्रश्न लिहा…']))}" enterkeyhint="send">
         <button class="iconbtn" style="background:var(--ink);color:var(--onink)" onclick="chatSend($('#cq').value)" aria-label="Send">${I.send}</button></div></div>
     <div style="height:64px"></div>`,
-    mount() { const q = $('#cq'); q.onkeydown = e => { if (e.key === 'Enter') chatSend(q.value); }; if (chat.length) setTimeout(() => scrollTo(0, document.body.scrollHeight), 30); } };
+    mount() { onLeave(() => { chatLeftAt = Date.now(); saveChat(); }); const q = $('#cq'); q.onkeydown = e => { if (e.key === 'Enter') chatSend(q.value); }; if (chat.length) setTimeout(() => scrollTo(0, document.body.scrollHeight), 30); } };
 };
 function pickLeela(id) { const l = leelaById(id); askLeela(id, L3(['Tell me: ', 'सुनाइए: ', 'सांगा: ']) + l.title[LI()]); }
 

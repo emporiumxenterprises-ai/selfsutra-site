@@ -41,14 +41,16 @@ Screens.akash = () => {
       <div class="row soft" style="font-size:10px"><span class="f1">${T('5 years back')}</span><span class="f1 center">${T('today')}</span><span class="f1" style="text-align:right">${T('5 years ahead')}</span></div>
       <div class="soft mt8" style="font-size:11px">${T('Where each graha stands')}</div>
       <div id="glist">${grahasOn ? Grahas.navagraha(ms).map(g => skyRow(g.name, tr(Sky.nakshatraAt(g.lon, 2026)))).join('') : `<p class="sm" style="color:var(--bsoft)">${T("Planets are hidden this far from today. Their orbits can't be worked out reliably across thousands of years.")}</p>`}</div></div>
-    <div class="sky-card"><div class="soft" style="font-size:11px">${T('Time machine · precession')}</div>
+    <div class="sky-card" id="ak-time"><div class="soft" style="font-size:11px">${T('Time machine · precession')}</div>
       <div class="row" style="align-items:flex-end"><span class="f1" style="font-size:24px;white-space:nowrap" id="ylab">${esc(yearLabel(AK.year))}</span><span class="soft" style="font-size:11px" id="ypole">${T(`pole star: ${tr(ps)} (${pd.toFixed(1)}° off)`)}</span></div>
       <input type="range" min="-12000" max="12000" value="${AK.year}" id="yrange" class="mt8">
       <div id="yrows">${skyRow('Spring equinox in', tr(Sky.nakshatraAt(0, AK.year)))}${skyRow('Autumn equinox in', tr(Sky.nakshatraAt(180, AK.year)))}</div>
       <div class="hscroll mt8">${presets.map(([y, n]) => skyPill(n ? n : yearLabel(y), AK.year === y, `akYear(${y})`, !n)).join('')}</div>
       <p class="soft mt8" style="font-size:11px;line-height:1.5" id="ynote">${T(notes[AK.year] || 'The whole sky turns once around the pole of the ecliptic every 25,800 years.')}</p>
       ${skyPill(akPlay ? 'Stop' : 'Play 26,000 years', !!akPlay, 'akTogglePlay()')}</div>
-    <div style="font-size:22px;margin-top:18px">${T('Sky in the Mahabharata')}</div>
+        <div class="sky-card" style="cursor:pointer" onclick="go('#/kaal')"><div class="row"><div class="f1"><div class="soft" style="font-size:11px">${esc(L3(['Kaal · from the Ribhu Gita app', 'काल · ऋभु गीता ऐप से', 'काळ · ऋभु गीता ॲपमधून']))}</div>
+      <div style="font-size:18px;line-height:1.3">${esc(L3(['Rings of time, from a blink to a day of Brahma', 'काल के वृत्त, निमेष से ब्रह्मा के एक दिन तक', 'काळाची वर्तुळे, निमेषापासून ब्रह्मदेवाच्या दिवसापर्यंत']))}</div></div><span class="soft" style="font-size:18px">→</span></div></div>
+    <div id="ak-mbh" style="font-size:22px;margin-top:18px">${T('Sky in the Mahabharata')}</div>
     <div class="soft" style="font-size:11px;line-height:1.5">${T('What Vyasa saw in the sky, and why it still matters. Tap a story to open it.')}</div>
     ${D.skyTales.map((t, i) => `<div class="sky-card" style="cursor:pointer" onclick="AK.open[${i}]=!AK.open[${i}];render()">
       <div class="row"><span class="f1" style="font-size:18px;line-height:1.3">${T(t.title)}</span><span class="soft" style="font-size:18px">${AK.open[i] ? '–' : '+'}</span></div>

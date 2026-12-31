@@ -3,7 +3,7 @@
   "minVersionCode": 0,
   "files": {
     "narada.json": 2,
-    "app_extra.json": 4
+    "app_extra.json": 5
   },
   "ai": {
     "url": "https://antarctic-snowiness-bony.ngrok-free.dev"

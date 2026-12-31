@@ -309,6 +309,17 @@ Screens.search = () => ({ tab: 'gita', title: CT('Search'), html: `
     q.oninput = out; out(); setTimeout(() => q.focus(), 50); } });
 
 // ================================================================== ME
+// books on the Me tab: [title, line, store, link]
+const MY_BOOKS = [
+  [['The Golden Lid', 'सुनहरा ढक्कन', 'सोनेरी झाकण'], ['Isha Upanishad for kids, 8 to 12', 'बच्चों के लिए ईश उपनिषद, 8 से 12', 'मुलांसाठी ईश उपनिषद, 8 ते 12'], 'Google Play', 'https://play.google.com/store/books/details?id=5x1BEgAAQBAJ'],
+  [['The Blade of Grass', 'घास का तिनका', 'गवताची काडी'], ['Kena Upanishad for kids', 'बच्चों के लिए केन उपनिषद', 'मुलांसाठी केन उपनिषद'], 'Google Play', 'https://play.google.com/store/books/details?id=iGlDEgAAQBAJ'],
+  [['The Upside-Down Tree', 'उल्टा पेड़', 'उलटे झाड'], ['Katha Upanishad for kids', 'बच्चों के लिए कठ उपनिषद', 'मुलांसाठी कठ उपनिषद'], 'Google Play', 'https://play.google.com/store/books/details?id=jUVEEgAAQBAJ'],
+  [['The Glimmer Practice', 'द ग्लिमर प्रैक्टिस', 'द ग्लिमर प्रॅक्टिस'], ['Small daily joys', 'रोज़ की छोटी खुशियाँ', 'रोजचे छोटे आनंद'], 'Google Play', 'https://play.google.com/store/books/details?id=900wEgAAQBAJ'],
+  [['Ribhu Gita', 'ऋभु गीता', 'ऋभु गीता'], ['The full teaching, in English', 'पूरी शिक्षा, अंग्रेज़ी में', 'संपूर्ण शिकवण, इंग्रजीत'], 'Kindle', '/books/#ribhu'],
+  [['Taoist Wisdom Stories', 'ताओ ज्ञान कथाएँ', 'ताओ ज्ञानकथा'], ['Five short books', 'पाँच छोटी पुस्तकें', 'पाच छोटी पुस्तके'], 'Kindle', '/books/#taoist'],
+  [['Stoic Wisdom Stories', 'स्टोइक ज्ञान कथाएँ', 'स्टोइक ज्ञानकथा'], ['Epictetus, Seneca, Marcus', 'एपिक्टेटस, सेनेका, मार्कस', 'एपिक्टेटस, सेनेका, मार्कस'], 'Kindle', '/books/#stoic'],
+  [['The Way of the Koan', 'कोआन का मार्ग', 'कोआनचा मार्ग'], ['Zen stories', 'ज़ेन कथाएँ', 'झेन कथा'], 'Kindle', '/books/#koan'],
+];
 Screens.me = () => {
   const st = U.streak(), plansDone = Plans().filter(p => U.planProgress(p) === p.days.length).length, stars = Object.values(U.stars()).reduce((a, b) => a + b, 0);
   const f = D.festivals.map(x => ({ ...x, d: parseD(x.date) })).find(x => epochDay(x.d) >= epochDay(todayA()));
@@ -329,6 +340,10 @@ Screens.me = () => {
       <span class="go">${esc(L3(['all →', 'सभी →', 'सर्व →']))}</span></a>` : ''}
     ${row('bookmarks', 'bookmarks', U.bookmarks().length, '#/saved/0')}${row('pen', 'highlights', Object.keys(U.highlights()).length, '#/saved/1')}
     ${row('note', 'notes', Object.keys(U.notes()).length, '#/saved/2')}${row('gear', 'reminders & settings', null, '#/settings')}
+    <div style="font-size:20px;margin:22px 2px 4px">${esc(L3(['Books by Selfsutras', 'सेल्फ़सूत्रास की पुस्तकें', 'सेल्फसूत्रासची पुस्तके']))}</div>
+    <div class="soft" style="font-size:11px;margin:0 2px">${esc(L3(['Written by Shubham Patil · on Google Play Books and Kindle', 'शुभम पाटिल द्वारा लिखित · Google Play Books और Kindle पर', 'शुभम पाटील लिखित · Google Play Books आणि Kindle वर']))}</div>
+    <div class="hscroll mt8">${MY_BOOKS.map(b => `<a href="${b[3]}" target="_blank" rel="noopener" style="flex:none;width:150px;background:var(--cd);border-radius:18px;padding:14px;text-decoration:none;color:inherit"><div class="soft" style="font-size:9.5px">${esc(b[2])}</div><div style="font-size:14px;line-height:1.3;margin-top:4px">${esc(L3(b[0]))}</div><div class="soft mt4" style="font-size:10.5px;line-height:1.4">${esc(L3(b[1]))}</div></a>`).join('')}</div>
+    ${row('book', 'all books', null, '/books/" target="_blank')}
     ${row('star', 'rate us on play store', null, '#/me" onclick="toast(tr(\'Google Play · coming soon\'));return false')}${row('info', 'about & legal', null, '#/legal')}
     <p class="center soft sm mt16">${T('Bhagavad Gita by Selfsutras · translations and takeaways written by Selfsutras · Works fully offline.')}</p>` };
 };

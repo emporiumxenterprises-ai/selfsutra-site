@@ -20,6 +20,9 @@ const P = {
 
 // ------------------------------------------------------------------ language + UI translations (ui_strings.json, same as the app)
 let lang = P.get('lang', 'en');
+// ?embed=1 shows one screen without the tab bar, for pages on selfsutra.com such as /astronomy/ (the page passes ?lang=hi or mr)
+const QS = new URLSearchParams(location.search), EMBED = QS.has('embed');
+if (EMBED && ['en', 'hi', 'mr'].includes(QS.get('lang'))) lang = QS.get('lang');
 const LI = () => lang === 'hi' ? 1 : lang === 'mr' ? 2 : 0;
 const L3 = a => a[LI()];
 const UIS = { plain: new Map(), lower: new Map(), pats: [], cache: [new Map(), new Map()] };
@@ -280,7 +283,8 @@ function render() {
   app.innerHTML = (s.title != null ? `<header class="bar">${s.noBack ? '<span style="width:6px"></span>' : `<button class="iconbtn" onclick="history.length > 1 ? history.back() : go('#/${s.tab || 'today'}')" aria-label="${T('Back')}">${I.back}</button>`}
       <div class="bt">${s.title}</div>${s.actions || ''}</header>` : '') + s.html;
   $('#tabs').innerHTML = TABS.map(([r, l, i]) => `<a href="#/${r}" class="${s.tab === r ? 'on' : ''}"><span class="ic">${I[i]}</span><span>${T(l)}</span></a>`).join('');
-  $('#tabs').style.display = s.noTabs ? 'none' : '';
+  $('#tabs').style.display = s.noTabs || EMBED ? 'none' : '';
+  if (EMBED) { document.documentElement.classList.add('embed'); const post = () => parent.postMessage({ ssHeight: document.documentElement.scrollHeight }, location.origin); setTimeout(post, 50); setTimeout(post, 600); if (!render.ro) { render.ro = new ResizeObserver(post); render.ro.observe(document.body); } }
   if (h !== lastHash) window.scrollTo(0, 0);
   lastHash = h;
   if (s.mount) s.mount();
