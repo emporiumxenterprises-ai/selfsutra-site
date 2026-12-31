@@ -1,0 +1,927 @@
+[
+ {
+  "id": "nak:ashwini",
+  "name": [
+   "Ashwini",
+   "अश्विनी",
+   "अश्विनी"
+  ],
+  "deity": [
+   "Ashvins",
+   "अश्विनीकुमार",
+   "अश्विनीकुमार"
+  ],
+  "symbol": [
+   "horse's head",
+   "घोड़े का सिर",
+   "घोड्याचे डोके"
+  ],
+  "star": "β Arietis",
+  "ly": 60,
+  "radec": [
+   28.66,
+   20.81
+  ],
+  "division": 1,
+  "rashi": [
+   "rashi:mesh"
+  ],
+  "graha": "Ketu",
+  "url": "/nakshatra/ashwini/",
+  "names": "/baby-names/ashwini/",
+  "tales": [
+   "Why the oldest"
+  ]
+ },
+ {
+  "id": "nak:bharani",
+  "name": [
+   "Bharani",
+   "भरणी",
+   "भरणी"
+  ],
+  "deity": [
+   "Yama",
+   "यम",
+   "यम"
+  ],
+  "symbol": [
+   "yoni",
+   "योनि",
+   "योनी"
+  ],
+  "star": "41 Arietis",
+  "ly": 160,
+  "radec": [
+   42.5,
+   27.26
+  ],
+  "division": 2,
+  "rashi": [
+   "rashi:mesh"
+  ],
+  "graha": "Shukra (Venus)",
+  "url": "/nakshatra/bharani/",
+  "names": "/baby-names/bharani/",
+  "tales": []
+ },
+ {
+  "id": "nak:krittika",
+  "name": [
+   "Krittika",
+   "कृत्तिका",
+   "कृत्तिका"
+  ],
+  "deity": [
+   "Agni",
+   "अग्नि",
+   "अग्नी"
+  ],
+  "symbol": [
+   "razor, flame",
+   "उस्तरा, ज्वाला",
+   "वस्तरा, ज्वाला"
+  ],
+  "star": "Alcyone (Pleiades)",
+  "ly": 440,
+  "radec": [
+   56.87,
+   24.11
+  ],
+  "division": 3,
+  "rashi": [
+   "rashi:mesh",
+   "rashi:vrishabh"
+  ],
+  "graha": "Surya (Sun)",
+  "url": "/nakshatra/krittika/",
+  "names": "/baby-names/krittika/",
+  "tales": [
+   "Why the oldest"
+  ]
+ },
+ {
+  "id": "nak:rohini",
+  "name": [
+   "Rohini",
+   "रोहिणी",
+   "रोहिणी"
+  ],
+  "deity": [
+   "Prajapati",
+   "प्रजापति",
+   "प्रजापती"
+  ],
+  "symbol": [
+   "chariot",
+   "रथ",
+   "रथ"
+  ],
+  "star": "Aldebaran",
+  "ly": 65,
+  "radec": [
+   68.98,
+   16.51
+  ],
+  "division": 4,
+  "rashi": [
+   "rashi:vrishabh"
+  ],
+  "graha": "Chandra (Moon)",
+  "url": "/nakshatra/rohini/",
+  "names": "/baby-names/rohini/",
+  "tales": [
+   "Saturn presses",
+   "Abhijit slipped"
+  ]
+ },
+ {
+  "id": "nak:mrigashira",
+  "name": [
+   "Mrigashira",
+   "मृगशिरा",
+   "मृगशीर्ष"
+  ],
+  "deity": [
+   "Soma",
+   "सोम",
+   "सोम"
+  ],
+  "symbol": [
+   "deer's head",
+   "हिरण का सिर",
+   "हरणाचे डोके"
+  ],
+  "star": "λ Orionis",
+  "ly": 1100,
+  "radec": [
+   83.78,
+   9.93
+  ],
+  "division": 5,
+  "rashi": [
+   "rashi:vrishabh",
+   "rashi:mithun"
+  ],
+  "graha": "Mangala (Mars)",
+  "url": "/nakshatra/mrigashira/",
+  "names": "/baby-names/mrigashira/",
+  "tales": []
+ },
+ {
+  "id": "nak:ardra",
+  "name": [
+   "Ardra",
+   "आर्द्रा",
+   "आर्द्रा"
+  ],
+  "deity": [
+   "Rudra",
+   "रुद्र",
+   "रुद्र"
+  ],
+  "symbol": [
+   "teardrop",
+   "आँसू की बूँद",
+   "अश्रूचा थेंब"
+  ],
+  "star": "Betelgeuse",
+  "ly": 550,
+  "radec": [
+   88.79,
+   7.41
+  ],
+  "division": 6,
+  "rashi": [
+   "rashi:mithun"
+  ],
+  "graha": "Rahu",
+  "url": "/nakshatra/ardra/",
+  "names": "/baby-names/ardra/",
+  "tales": []
+ },
+ {
+  "id": "nak:punarvasu",
+  "name": [
+   "Punarvasu",
+   "पुनर्वसु",
+   "पुनर्वसू"
+  ],
+  "deity": [
+   "Aditi",
+   "अदिति",
+   "अदिती"
+  ],
+  "symbol": [
+   "quiver",
+   "तरकश",
+   "भाता"
+  ],
+  "star": "Pollux",
+  "ly": 34,
+  "radec": [
+   116.33,
+   28.03
+  ],
+  "division": 7,
+  "rashi": [
+   "rashi:mithun",
+   "rashi:kark"
+  ],
+  "graha": "Guru (Jupiter)",
+  "url": "/nakshatra/punarvasu/",
+  "names": "/baby-names/punarvasu/",
+  "tales": []
+ },
+ {
+  "id": "nak:pushya",
+  "name": [
+   "Pushya",
+   "पुष्य",
+   "पुष्य"
+  ],
+  "deity": [
+   "Brihaspati",
+   "बृहस्पति",
+   "बृहस्पती"
+  ],
+  "symbol": [
+   "cow's udder",
+   "गाय का थन",
+   "गायीची कास"
+  ],
+  "star": "δ Cancri",
+  "ly": 130,
+  "radec": [
+   131.17,
+   18.15
+  ],
+  "division": 8,
+  "rashi": [
+   "rashi:kark"
+  ],
+  "graha": "Shani (Saturn)",
+  "url": "/nakshatra/pushya/",
+  "names": "/baby-names/pushya/",
+  "tales": [
+   "A comet",
+   "Balarama"
+  ]
+ },
+ {
+  "id": "nak:ashlesha",
+  "name": [
+   "Ashlesha",
+   "आश्लेषा",
+   "आश्लेषा"
+  ],
+  "deity": [
+   "Sarpa (Nagas)",
+   "सर्प (नाग)",
+   "सर्प (नाग)"
+  ],
+  "symbol": [
+   "coiled serpent",
+   "कुंडली मारा सर्प",
+   "वेटोळे घातलेला सर्प"
+  ],
+  "star": "ε Hydrae",
+  "ly": 130,
+  "radec": [
+   131.69,
+   6.42
+  ],
+  "division": 9,
+  "rashi": [
+   "rashi:kark"
+  ],
+  "graha": "Budha (Mercury)",
+  "url": "/nakshatra/ashlesha/",
+  "names": "/baby-names/ashlesha/",
+  "tales": []
+ },
+ {
+  "id": "nak:magha",
+  "name": [
+   "Magha",
+   "मघा",
+   "मघा"
+  ],
+  "deity": [
+   "Pitris",
+   "पितर",
+   "पितर"
+  ],
+  "symbol": [
+   "throne",
+   "सिंहासन",
+   "सिंहासन"
+  ],
+  "star": "Regulus",
+  "ly": 79,
+  "radec": [
+   152.09,
+   11.97
+  ],
+  "division": 10,
+  "rashi": [
+   "rashi:singh"
+  ],
+  "graha": "Ketu",
+  "url": "/nakshatra/magha/",
+  "names": "/baby-names/magha/",
+  "tales": []
+ },
+ {
+  "id": "nak:purva-phalguni",
+  "name": [
+   "Purva Phalguni",
+   "पूर्वा फाल्गुनी",
+   "पूर्वा फाल्गुनी"
+  ],
+  "deity": [
+   "Bhaga",
+   "भग",
+   "भग"
+  ],
+  "symbol": [
+   "front legs of a bed",
+   "खाट के आगे के पाए",
+   "खाटेचे पुढचे पाय"
+  ],
+  "star": "Zosma",
+  "ly": 58,
+  "radec": [
+   168.53,
+   20.52
+  ],
+  "division": 11,
+  "rashi": [
+   "rashi:singh"
+  ],
+  "graha": "Shukra (Venus)",
+  "url": "/nakshatra/purva-phalguni/",
+  "names": "/baby-names/purva-phalguni/",
+  "tales": []
+ },
+ {
+  "id": "nak:uttara-phalguni",
+  "name": [
+   "Uttara Phalguni",
+   "उत्तरा फाल्गुनी",
+   "उत्तरा फाल्गुनी"
+  ],
+  "deity": [
+   "Aryaman",
+   "अर्यमा",
+   "अर्यमा"
+  ],
+  "symbol": [
+   "back legs of a bed",
+   "खाट के पीछे के पाए",
+   "खाटेचे मागचे पाय"
+  ],
+  "star": "Denebola",
+  "ly": 36,
+  "radec": [
+   177.26,
+   14.57
+  ],
+  "division": 12,
+  "rashi": [
+   "rashi:singh",
+   "rashi:kanya"
+  ],
+  "graha": "Surya (Sun)",
+  "url": "/nakshatra/uttara-phalguni/",
+  "names": "/baby-names/uttara-phalguni/",
+  "tales": []
+ },
+ {
+  "id": "nak:hasta",
+  "name": [
+   "Hasta",
+   "हस्त",
+   "हस्त"
+  ],
+  "deity": [
+   "Savitr",
+   "सविता",
+   "सविता"
+  ],
+  "symbol": [
+   "hand",
+   "हाथ",
+   "हात"
+  ],
+  "star": "δ Corvi",
+  "ly": 87,
+  "radec": [
+   187.47,
+   -16.52
+  ],
+  "division": 13,
+  "rashi": [
+   "rashi:kanya"
+  ],
+  "graha": "Chandra (Moon)",
+  "url": "/nakshatra/hasta/",
+  "names": "/baby-names/hasta/",
+  "tales": []
+ },
+ {
+  "id": "nak:chitra",
+  "name": [
+   "Chitra",
+   "चित्रा",
+   "चित्रा"
+  ],
+  "deity": [
+   "Tvashtr",
+   "त्वष्टा",
+   "त्वष्टा"
+  ],
+  "symbol": [
+   "bright pearl",
+   "चमकता मोती",
+   "चमकणारा मोती"
+  ],
+  "star": "Spica",
+  "ly": 250,
+  "radec": [
+   201.3,
+   -11.16
+  ],
+  "division": 14,
+  "rashi": [
+   "rashi:kanya",
+   "rashi:tula"
+  ],
+  "graha": "Mangala (Mars)",
+  "url": "/nakshatra/chitra/",
+  "names": "/baby-names/chitra/",
+  "tales": []
+ },
+ {
+  "id": "nak:swati",
+  "name": [
+   "Swati",
+   "स्वाति",
+   "स्वाती"
+  ],
+  "deity": [
+   "Vayu",
+   "वायु",
+   "वायू"
+  ],
+  "symbol": [
+   "young shoot",
+   "कोंपल",
+   "कोवळा अंकुर"
+  ],
+  "star": "Arcturus",
+  "ly": 37,
+  "radec": [
+   213.92,
+   19.18
+  ],
+  "division": 15,
+  "rashi": [
+   "rashi:tula"
+  ],
+  "graha": "Rahu",
+  "url": "/nakshatra/swati/",
+  "names": "/baby-names/swati/",
+  "tales": []
+ },
+ {
+  "id": "nak:vishakha",
+  "name": [
+   "Vishakha",
+   "विशाखा",
+   "विशाखा"
+  ],
+  "deity": [
+   "Indra-Agni",
+   "इंद्राग्नि",
+   "इंद्राग्नी"
+  ],
+  "symbol": [
+   "triumphal arch",
+   "विजय तोरण",
+   "विजय तोरण"
+  ],
+  "star": "α Librae",
+  "ly": 75,
+  "radec": [
+   222.72,
+   -16.04
+  ],
+  "division": 16,
+  "rashi": [
+   "rashi:tula",
+   "rashi:vrishchik"
+  ],
+  "graha": "Guru (Jupiter)",
+  "url": "/nakshatra/vishakha/",
+  "names": "/baby-names/vishakha/",
+  "tales": []
+ },
+ {
+  "id": "nak:anuradha",
+  "name": [
+   "Anuradha",
+   "अनुराधा",
+   "अनुराधा"
+  ],
+  "deity": [
+   "Mitra",
+   "मित्र",
+   "मित्र"
+  ],
+  "symbol": [
+   "lotus",
+   "कमल",
+   "कमळ"
+  ],
+  "star": "δ Scorpii",
+  "ly": 440,
+  "radec": [
+   240.08,
+   -22.62
+  ],
+  "division": 17,
+  "rashi": [
+   "rashi:vrishchik"
+  ],
+  "graha": "Shani (Saturn)",
+  "url": "/nakshatra/anuradha/",
+  "names": "/baby-names/anuradha/",
+  "tales": [
+   "Mars turns"
+  ]
+ },
+ {
+  "id": "nak:jyeshtha",
+  "name": [
+   "Jyeshtha",
+   "ज्येष्ठा",
+   "ज्येष्ठा"
+  ],
+  "deity": [
+   "Indra",
+   "इंद्र",
+   "इंद्र"
+  ],
+  "symbol": [
+   "earring",
+   "कुंडल",
+   "कुंडल"
+  ],
+  "star": "Antares",
+  "ly": 550,
+  "radec": [
+   247.35,
+   -26.43
+  ],
+  "division": 18,
+  "rashi": [
+   "rashi:vrishchik"
+  ],
+  "graha": "Budha (Mercury)",
+  "url": "/nakshatra/jyeshtha/",
+  "names": "/baby-names/jyeshtha/",
+  "tales": [
+   "Mars turns"
+  ]
+ },
+ {
+  "id": "nak:mula",
+  "name": [
+   "Mula",
+   "मूल",
+   "मूळ"
+  ],
+  "deity": [
+   "Nirriti",
+   "निर्ऋति",
+   "निर्ऋती"
+  ],
+  "symbol": [
+   "bunch of roots",
+   "जड़ों का गुच्छा",
+   "मुळांचा गुच्छ"
+  ],
+  "star": "Shaula",
+  "ly": 570,
+  "radec": [
+   263.4,
+   -37.1
+  ],
+  "division": 19,
+  "rashi": [
+   "rashi:dhanu"
+  ],
+  "graha": "Ketu",
+  "url": "/nakshatra/mula/",
+  "names": "/baby-names/mula/",
+  "tales": []
+ },
+ {
+  "id": "nak:purva-ashadha",
+  "name": [
+   "Purva Ashadha",
+   "पूर्वाषाढ़ा",
+   "पूर्वाषाढा"
+  ],
+  "deity": [
+   "Apas (waters)",
+   "आपः (जल)",
+   "आप (जल)"
+  ],
+  "symbol": [
+   "fan",
+   "पंखा",
+   "पंखा"
+  ],
+  "star": "δ Sagittarii",
+  "ly": 350,
+  "radec": [
+   275.25,
+   -29.83
+  ],
+  "division": 20,
+  "rashi": [
+   "rashi:dhanu"
+  ],
+  "graha": "Shukra (Venus)",
+  "url": "/nakshatra/purva-ashadha/",
+  "names": "/baby-names/purva-ashadha/",
+  "tales": []
+ },
+ {
+  "id": "nak:uttara-ashadha",
+  "name": [
+   "Uttara Ashadha",
+   "उत्तराषाढ़ा",
+   "उत्तराषाढा"
+  ],
+  "deity": [
+   "Vishvedevas",
+   "विश्वेदेव",
+   "विश्वेदेव"
+  ],
+  "symbol": [
+   "elephant tusk",
+   "हाथी दाँत",
+   "हस्तिदंत"
+  ],
+  "star": "Nunki",
+  "ly": 230,
+  "radec": [
+   283.82,
+   -26.3
+  ],
+  "division": 21,
+  "rashi": [
+   "rashi:dhanu",
+   "rashi:makar"
+  ],
+  "graha": "Surya (Sun)",
+  "url": "/nakshatra/uttara-ashadha/",
+  "names": "/baby-names/uttara-ashadha/",
+  "tales": []
+ },
+ {
+  "id": "nak:abhijit",
+  "name": [
+   "Abhijit",
+   "अभिजित",
+   "अभिजित"
+  ],
+  "deity": [
+   "Brahma",
+   "ब्रह्मा",
+   "ब्रह्मा"
+  ],
+  "symbol": [
+   "the 28th, 'victorious'",
+   "28वाँ, 'विजयी'",
+   "28 वे, 'विजयी'"
+  ],
+  "star": "Vega",
+  "ly": 25,
+  "radec": [
+   279.23,
+   38.78
+  ],
+  "division": null,
+  "rashi": [],
+  "graha": null,
+  "url": "/nakshatra/abhijit/",
+  "names": null,
+  "tales": [
+   "Abhijit slipped"
+  ]
+ },
+ {
+  "id": "nak:shravana",
+  "name": [
+   "Shravana",
+   "श्रवण",
+   "श्रवण"
+  ],
+  "deity": [
+   "Vishnu",
+   "विष्णु",
+   "विष्णू"
+  ],
+  "symbol": [
+   "ear, three footsteps",
+   "कान, तीन पग",
+   "कान, तीन पावले"
+  ],
+  "star": "Altair",
+  "ly": 17,
+  "radec": [
+   297.7,
+   8.87
+  ],
+  "division": 22,
+  "rashi": [
+   "rashi:makar"
+  ],
+  "graha": "Chandra (Moon)",
+  "url": "/nakshatra/shravana/",
+  "names": "/baby-names/shravana/",
+  "tales": [
+   "Balarama"
+  ]
+ },
+ {
+  "id": "nak:dhanishta",
+  "name": [
+   "Dhanishta",
+   "धनिष्ठा",
+   "धनिष्ठा"
+  ],
+  "deity": [
+   "Vasus",
+   "वसु",
+   "वसू"
+  ],
+  "symbol": [
+   "drum",
+   "ढोल",
+   "ढोल"
+  ],
+  "star": "β Delphini",
+  "ly": 100,
+  "radec": [
+   309.39,
+   14.6
+  ],
+  "division": 23,
+  "rashi": [
+   "rashi:makar",
+   "rashi:kumbh"
+  ],
+  "graha": "Mangala (Mars)",
+  "url": "/nakshatra/dhanishta/",
+  "names": "/baby-names/dhanishta/",
+  "tales": [
+   "Abhijit slipped"
+  ]
+ },
+ {
+  "id": "nak:shatabhisha",
+  "name": [
+   "Shatabhisha",
+   "शतभिषा",
+   "शततारका"
+  ],
+  "deity": [
+   "Varuna",
+   "वरुण",
+   "वरुण"
+  ],
+  "symbol": [
+   "empty circle, 100 healers",
+   "खाली वृत्त, 100 वैद्य",
+   "रिकामे वर्तुळ, 100 वैद्य"
+  ],
+  "star": "λ Aquarii",
+  "ly": 390,
+  "radec": [
+   343.15,
+   -7.58
+  ],
+  "division": 24,
+  "rashi": [
+   "rashi:kumbh"
+  ],
+  "graha": "Rahu",
+  "url": "/nakshatra/shatabhisha/",
+  "names": "/baby-names/shatabhisha/",
+  "tales": []
+ },
+ {
+  "id": "nak:purva-bhadrapada",
+  "name": [
+   "Purva Bhadrapada",
+   "पूर्वा भाद्रपद",
+   "पूर्वा भाद्रपदा"
+  ],
+  "deity": [
+   "Aja Ekapada",
+   "अज एकपाद",
+   "अज एकपाद"
+  ],
+  "symbol": [
+   "front of a funeral cot",
+   "अर्थी का अगला भाग",
+   "तिरडीचा पुढचा भाग"
+  ],
+  "star": "Markab",
+  "ly": 140,
+  "radec": [
+   346.19,
+   15.21
+  ],
+  "division": 25,
+  "rashi": [
+   "rashi:kumbh",
+   "rashi:meen"
+  ],
+  "graha": "Guru (Jupiter)",
+  "url": "/nakshatra/purva-bhadrapada/",
+  "names": "/baby-names/purva-bhadrapada/",
+  "tales": []
+ },
+ {
+  "id": "nak:uttara-bhadrapada",
+  "name": [
+   "Uttara Bhadrapada",
+   "उत्तरा भाद्रपद",
+   "उत्तरा भाद्रपदा"
+  ],
+  "deity": [
+   "Ahir Budhnya",
+   "अहिर्बुध्न्य",
+   "अहिर्बुध्न्य"
+  ],
+  "symbol": [
+   "back of a funeral cot",
+   "अर्थी का पिछला भाग",
+   "तिरडीचा मागचा भाग"
+  ],
+  "star": "Algenib",
+  "ly": 390,
+  "radec": [
+   3.31,
+   15.18
+  ],
+  "division": 26,
+  "rashi": [
+   "rashi:meen"
+  ],
+  "graha": "Shani (Saturn)",
+  "url": "/nakshatra/uttara-bhadrapada/",
+  "names": "/baby-names/uttara-bhadrapada/",
+  "tales": []
+ },
+ {
+  "id": "nak:revati",
+  "name": [
+   "Revati",
+   "रेवती",
+   "रेवती"
+  ],
+  "deity": [
+   "Pushan",
+   "पूषा",
+   "पूषा"
+  ],
+  "symbol": [
+   "fish, drum",
+   "मछली, ढोल",
+   "मासा, ढोल"
+  ],
+  "star": "ζ Piscium",
+  "ly": 150,
+  "radec": [
+   18.44,
+   7.58
+  ],
+  "division": 27,
+  "rashi": [
+   "rashi:meen"
+  ],
+  "graha": "Budha (Mercury)",
+  "url": "/nakshatra/revati/",
+  "names": "/baby-names/revati/",
+  "tales": [
+   "Krishna sets out"
+  ]
+ }
+]

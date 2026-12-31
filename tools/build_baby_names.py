@@ -123,7 +123,7 @@ for i, (nk, hi, rashi, deity, syl, boys, girls) in enumerate(N):
 <h1>Baby names for {E(nk)} nakshatra</h1><div class="hi1" lang="hi">{hi} नक्षत्र के नाम · पहला अक्षर</div>
 <p>{E(nk)} is the {i + 1}{'st' if i == 0 else 'nd' if i == 1 else 'rd' if i == 2 else 'th'} nakshatra, in {rashi}, ruled by {deity}. By the avakahada chakra, a baby born under it is named with the syllable of the pada the Moon was in:</p>{sy}
 {lists}{rare}
-<h2>Questions</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qs)}
+<p><a href="/nakshatra/{nk.lower().replace(' ', '-')}/">{E(nk)} nakshatra: its deity, stars and Moon dates</a></p><h2>Questions</h2>{''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in qs)}
 <h2>Other nakshatras</h2><div class="lk">{''.join(f'<a href="/baby-names/{slug(x[0])}/"><span lang="hi">{x[1]}</span>{E(x[0])}<small>{", ".join(r for _, r in x[4])}</small></a>' for x in N if x[0] != nk)}</div>
 <p><a class="b" href="/kundali/">Find the nakshatra and pada with a free kundali</a> <a class="ql" href="/muhurat/namkaran-{2027}/">Namkaran muhurat 2027</a></p>'''
     title = f'{nk} nakshatra baby names: starting letters {letters} · {hi} नक्षत्र नाम'
