@@ -106,6 +106,7 @@ async function sakhaAsk(m) {
   if (location.hash.replace('#/', '') === 'ai') render();
 }
 function liveBubble(m, idx) {
+  if (m.feel) return feelBubble(m, idx);
   if (m.live === 'pending') return `<div class="bubble-ai" aria-live="polite"><div class="soft" style="font-size:10px">${esc(L3(['sakha', 'सखा', 'सखा']))}</div><div class="row gap8 mt4" style="align-items:center"><span class="sk-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="soft" style="font-size:12px">${esc(L3(['Sakha is thinking', 'सखा सोच रहा है', 'सखा विचार करत आहे']))}</span></div></div>`;
   if (!m.live) return answerBubble(m, idx);
   const src = m.live.sources.slice(0, 4).map(s => { const k = /^BG (\d+\.\d+)/.exec(s.cite || ''); const l = esc(s.label || s.cite || '');

@@ -35,3 +35,5 @@ Checked against the repo on 1 January 2027. Read this first in a new session, an
 - Our own translations. Never invent a verse, a source or a date.
 - Keep astronomy (what is in the sky) apart from Jyotish (what tradition says it means).
 - Respect for every community. No claims about living people.
+
+Gita web app texts come from the Android app: run `python3 tools/sync_gita_app.py <app assets folder>`, then raise `V` in `gita/sw.js`. Screens added to match app 1.4.7 are in `gita/screens-new.js`.

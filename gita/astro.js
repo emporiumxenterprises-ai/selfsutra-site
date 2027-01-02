@@ -89,5 +89,29 @@ const Astro = (() => {
     }
     return out;
   }
-  return { panchang, sunDay, rahu, abhijit, ekadashis, ymd, addDays, msAt, IST };
+  // One calendar day: tithi at sunrise (0-29), lunar month (0 Chaitra, amanta), nakshatra and sun times. Same as the app's Hindu calendar.
+  function calDay(a) {
+    const s = sunDay(a), r = msAt(a, s.rise), el = elong(r), t = Math.min(29, Math.floor(el / 12)), y = a[0];
+    const nm = crossBefore(r, 0), nx = crossBefore(nm + 35 * DAY, 0), sg = ms => Math.floor(norm(sun(ms) - aya(y)) / 30);
+    return { date: a, tithi: t, elong: el, month: (sg(nm) + 1) % 12, adhik: sg(nm) === sg(nx), lunation: Math.round((nm - 947182440000) / 2551442877),
+      nak: Math.floor(norm(moon(r) - aya(y)) / (360 / 27)) % 27, rise: s.rise, set: s.set, tithiEnd: cross(r + 60000, ((t + 1) * 12) % 360), rahu: rahu(a, s) };
+  }
+  // "pradosh": Trayodashi at dusk. "masik" or "maha" Shivaratri: Krishna Chaturdashi at midnight.
+  function shivaDays(from, days) {
+    const out = [], ed = a => Date.UTC(a[0], a[1] - 1, a[2]) / DAY; let d = from;
+    for (let i = 0; i < days; i++, d = addDays(d, 1)) {
+      const set = msAt(d, sunDay(d).set), tp = tithi(set + 36 * 60000);
+      if ((tp === 12 || tp === 27) && !out.some(o => o.kind === 'pradosh' && o.t === tp && ed(d) - ed(o.date) < 3)) out.push({ date: d, kind: 'pradosh', t: tp });
+      const n = addDays(d, 1), nis = (set + msAt(n, sunDay(n).rise)) / 2;
+      if (tithi(nis) === 28 && !out.some(o => o.kind !== 'pradosh' && ed(d) - ed(o.date) < 3)) out.push({ date: d, kind: Math.floor(norm(sun(nis) - aya(d[0])) / 30) === 10 ? 'maha' : 'masik', t: 28 });
+    }
+    return out;
+  }
+  // The puja window and the tithi behind it: Pradosh kaal is 2 h 24 min from sunset, Nishita the middle 48 minutes of the night.
+  function shivaTimes(s) {
+    const set = msAt(s.date, sunDay(s.date).set), n = addDays(s.date, 1), nis = (set + msAt(n, sunDay(n).rise)) / 2, pr = s.kind === 'pradosh';
+    const inside = pr ? set + 36 * 60000 : nis, t = tithi(inside), start = crossBefore(inside, t * 12);
+    return { from: pr ? set : nis - 24 * 60000, to: pr ? set + 144 * 60000 : nis + 24 * 60000, tithiFrom: start, tithiTo: cross(start + 3600000, ((t + 1) * 12) % 360) };
+  }
+  return { calDay, shivaDays, shivaTimes, TITHI, NAKS, panchang, sunDay, rahu, abhijit, ekadashis, ymd, addDays, msAt, IST };
 })();

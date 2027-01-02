@@ -2,22 +2,15 @@
 'use strict';
 
 // ================================================================== TODAY
-let vibe = -1;
-function greeting(m, sd) {
-  if (m >= sd.rise - 90 && m < sd.noon) return 'Good morning';
-  if (m >= sd.noon && m < sd.set - 60) return 'Good afternoon';
-  if (m >= sd.set - 60 && m < sd.set + 180) return 'Good evening';
-  return 'Good night';
-}
 const sandhyaNow = () => { const h = nowIST().getUTCHours(); return h >= 3 && h <= 10 ? 0 : h >= 11 && h <= 15 ? 1 : 2; };
 
 Screens.today = () => {
   const a = todayA(), sd = Astro.sunDay(a), m = minsNow(), pc = Astro.panchang(Date.now());
-  const vod = verseOfDay(a), topics = Topics(), topic = topics[vibe];
-  const hero = topic ? (topic.refs.map(find).filter(Boolean)[floorMod(dayOfYear(a), topic.refs.length)] || vod) : vod;
+  const hero = verseOfDay(a), other = Choice.g();
   const gist = D.punch[hero.key], takeLine = takeaway(hero) || (gist && tr(gist.line));
-  const season = pc.sankranti >= 0 ? (pc.sankranti === 0 ? tr('Makar Sankranti today') : tr(`Makar Sankranti in ${pc.sankranti} days`)) : tr(pc.ritu);
-  const paksha = [tr(pc.paksha), tr(pc.tithi), tr(`Moon in ${pc.nak}`)].join(' · ');
+  const season = pc.sankranti >= 0 ? (pc.sankranti === 0 ? tr('Makar Sankranti today') : pc.sankranti === 1 ? tr('Makar Sankranti tomorrow') : tr(`Makar Sankranti in ${pc.sankranti} days`)) : tr(pc.ritu);
+  // the day's own tithi (at sunrise), the same as in the Hindu calendar
+  const ti = Astro.calDay(a).tithi, paksha = [tr(ti < 15 ? 'Shukla paksha' : 'Krishna paksha'), tr(ti === 14 ? 'Purnima' : ti === 29 ? 'Amavasya' : Astro.TITHI[ti % 15]), tr(`Moon in ${pc.nak}`)].join(' · ');
   const dk = dstr(a), sandhya = [0, 1, 2].filter(i => U.sandhyaDone(dk, i)).length, malas = Jaap.malas(a);
   const slot = sandhyaNow(), sDue = !U.sandhyaDone(dk, slot), prana = popcount(DayMask.get('pranayam'));
   const left = [sDue, malas < Jaap.TARGET, prana < 3].filter(Boolean).length;
@@ -26,41 +19,46 @@ Screens.today = () => {
   const doneQuiz = U.dailyQuizDate === dk, saved = U.isBm(hero.key);
   const ch = chapter(hero.c);
   return { tab: 'today', html: `
-  <div class="row" style="justify-content:center;position:relative;min-height:40px">
-    <span class="sa" style="font-size:14px">॥ जय श्री कृष्ण ॥</span>
-    <span class="row" style="position:absolute;right:-6px;gap:2px">
-      <button class="iconbtn" onclick="go('#/search')" aria-label="${T('Search')}">${I.search}</button>
+  <div style="position:relative;min-height:58px;padding:0 46px" class="center">
+    <div class="sa m" style="font-size:12px">॥ जय श्री कृष्ण ॥</div>
+    <div class="sa" style="font-size:clamp(21px,7.4vw,30px);line-height:1.3">${esc(other ? other.title[1] : 'श्रीमद्भगवद्गीता')}</div>
+    <button class="iconbtn" style="position:absolute;left:-8px;top:9px" onclick="openMenu()" aria-label="${T('Menu')}">${I.menu}</button>
+    <span class="row" style="position:absolute;right:-6px;top:9px;gap:0">
+      <button class="iconbtn" style="width:34px" onclick="go('#/search')" aria-label="${T('Search')}">${I.search}</button>
       <button class="iconbtn" onclick="go('#/me')" aria-label="${T('me')}" style="width:30px;height:30px;border:2px solid var(--m);background:var(--cd)"><span class="ic" style="width:18px;height:18px">${I.person}</span></button>
     </span>
   </div>
   <canvas id="sunline" style="width:100%;height:34px"></canvas>
-  <div class="center" style="font-size:22px;line-height:1.3;margin-top:2px">${T(greeting(m, sd))}<span class="m" style="font-size:11px">  ·  ${esc(paksha)}</span></div>
+  <div class="center m" style="font-size:11px;line-height:1.5">${esc(paksha)}</div>
   <div class="center soft" style="font-size:11.5px">${esc(tr(fmtDate(a, { weekday: 'long', day: 'numeric', month: 'long' })))} · ${esc(season)}</div>
+
+  ${moodRow(a)}
+
+  ${other ? otherVerseCard(other) : `
+  <div class="hero" onclick="openVerse('${hero.key}')" style="cursor:pointer">
+    <div class="row s"><span class="m">✦</span><span class="f1 soft" style="font-size:11px">${T('Verse of the day')}</span>
+      <span class="soft" style="font-size:10px;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${T(`Ch ${hero.c} · ${ch.en.toLowerCase()}`)}</span></div>
+    <div class="row" style="margin-top:2px"><span class="num f1" style="font-size:56px">${T(hero.key)}</span>${listenPill('today' + hero.key, hero)}</div>
+    <div class="mt8">${uvacha(hero)}</div>
+    <div class="sa center" style="font-size:19px;line-height:1.6;color:var(--sa)">${nl(tr(hero.sa))}</div>
+    <div class="center mt12 num" style="font-size:20px;line-height:1.35">“${spokenText('today' + hero.key, hero)}”</div>
+    ${takeLine ? `<div class="take"><div class="l">${T('takeaway')}</div><div class="t" style="font-size:17px">${esc(tr(takeLine))}</div></div>` : ''}
+    <div class="row mt16" style="justify-content:center;gap:8px" onclick="event.stopPropagation()">
+      ${btn('read', 'book', `openVerse('${hero.key}')`)}${btn('share', 'share', `shareText(find('${hero.key}'))`)}${btn(null, 'image', `go('#/maker/${hero.c}/${hero.v}')`)}
+      ${btn(null, saved ? 'heartF' : 'heart', `U.toggleBm('${hero.key}');render()`)}
+    </div>
+  </div>`}
+  ${other ? '' : liveToday(hero.key, a)}
+  ${stepLine(a)}
+  ${Journey.s.done < 7 || Journey.today() ? journeyCard() : ''}
 
   <div class="card" style="padding:10px 0;border-radius:20px"><div class="row" style="gap:0">
     ${[[U.streak(a), 'streak', '#/me'], [`${malas}/${Jaap.TARGET}`, 'malas', '#/jaap'], [`${sandhya}/3`, 'sandhya', '#/sandhya'], [U.quizAttempts, 'quizzes', '#/quiz/daily/0']]
       .map(([n, l, h]) => `<a href="${h}" class="f1 center" style="padding:4px 0"><div style="font-size:17px;font-weight:400">${T(String(n))}</div><div class="soft s">${T(l)}</div></a>`).join('')}
   </div></div>
 
-  <div class="hero" onclick="openVerse('${hero.key}')" style="cursor:pointer">
-    <div class="row s"><span class="m">✦</span><span class="f1 soft" style="font-size:11px">${T(topic ? `for when you feel ${topic.feeling.toLowerCase()}` : 'Verse of the day')}</span>
-      <span class="soft" style="font-size:10px;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${T(`Ch ${hero.c} · ${ch.en.toLowerCase()}`)}</span></div>
-    <div class="num" style="font-size:56px;margin-top:2px">${T(hero.key)}</div>
-    <div class="mt8">${uvacha(hero)}</div>
-    <div class="sa center" style="font-size:19px;line-height:1.6;color:var(--sa)">${nl(tr(hero.sa))}</div>
-    <div class="center mt12 num" style="font-size:20px;line-height:1.35">“${esc(meaning(hero))}”</div>
-    ${takeLine ? `<div class="take"><div class="l">${T('takeaway')}</div><div class="t" style="font-size:17px">${esc(tr(takeLine))}</div></div>` : ''}
-    <div class="row mt16" style="justify-content:center;gap:8px" onclick="event.stopPropagation()">
-      ${btn('read', 'book', `openVerse('${hero.key}')`)}${btn('share', 'share', `shareText(find('${hero.key}'))`)}${btn(null, 'image', `go('#/maker/${hero.c}/${hero.v}')`)}
-      ${btn(null, saved ? 'heartF' : 'heart', `U.toggleBm('${hero.key}');render()`)}
-    </div>
-  </div>
-
   <a href="#/ai" class="row" style="margin-top:12px;background:${isDark() ? '#404040' : '#fff'};border-radius:99px;padding:10px 16px">
     <span class="f1 soft sm">${esc(L3(['ask anything on your mind…', 'मन में जो भी प्रश्न हो, पूछें…', 'मनात जो प्रश्न असेल, विचारा…']))}</span><span class="ic m">${I.spark}</span></a>
-
-  <div class="sec"><span class="t">${T("How's your mind today?")}</span></div>
-  <div class="hscroll" id="vibes">${topics.map((t, i) => `<button class="pill ${vibe === i ? 'on' : ''}" onclick="vibe=${vibe === i ? -1 : i};render()">${T(cap(t.feeling.toLowerCase()))}</button>`).join('')}</div>
 
   <div class="sec"><span class="t">${T("Today's practice")}</span><span class="n">${T(left === 0 ? 'all done ✓' : `${left} left`)}</span></div>
   <div class="hscroll">
@@ -93,10 +91,10 @@ Screens.today = () => {
     <div class="f1"><div style="font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${T(`Ch ${last.c} · ${chapter(last.c).en}`)}</div>
       <div class="soft s">${T(`verse ${last.v} of ${chapter(last.c).count}`)}</div><div class="mt8">${progress(last.v / chapter(last.c).count, 'thin')}</div></div>
     ${btn('continue →', null, `openVerse('${last.key}')`)}</div>` : ''}
-  ${malaPlanCard(active)}
+  ${other ? otherPlanCard(other) : malaPlanCard(active)}
   <div class="center mt8"><a href="#/plans" class="soft sm" style="font-weight:400">${T('see all reading plans →')}</a></div>
   <p class="note center">${esc(L3(['Times are for central India. Works offline once opened. On iPhone: Share → Add to Home Screen.', 'समय मध्य भारत के अनुसार। एक बार खोलने के बाद बिना इंटरनेट चलता है। iPhone पर: Share → Add to Home Screen।', 'वेळा मध्य भारतासाठी. एकदा उघडल्यावर इंटरनेटशिवाय चालते. iPhone वर: Share → Add to Home Screen.']))}</p>`,
-  mount() { drawSunLine(); const r = () => drawSunLine(); addEventListener('resize', r); onLeave(() => removeEventListener('resize', r)); if (vibe >= 0) { const b = $$('#vibes .pill')[vibe]; b && b.scrollIntoView({ inline: 'center', block: 'nearest' }); } } };
+  mount() { drawSunLine(); const r = () => drawSunLine(); addEventListener('resize', r); onLeave(() => removeEventListener('resize', r)); } };
 };
 const popcount = n => { let c = 0; while (n) { c += n & 1; n >>= 1; } return c; };
 function practiceTile(title, status, hl, prog, icon, href) {
@@ -192,8 +190,9 @@ window.drawSunLine = drawSunLine;
 
 // ================================================================== GITA: chapters
 Screens.gita = () => {
+  const og = Choice.g(); if (og) return xHome(og.id, true);
   const read = U.read(), total = G.v.length;
-  return { tab: 'gita', noBack: true, title: CT('Bhagavad Gita'), actions: `<button class="iconbtn" onclick="go('#/search')" aria-label="${T('Search')}">${I.search}</button>`, html: `
+  return { tab: 'gita', noBack: true, title: CT('Bhagavad Gita'), actions: `<button class="iconbtn" onclick="go('#/search')" aria-label="${T('Search')}">${I.search}</button>`, html: `${chooserRow()}<div style="height:12px"></div>
     <div class="dk" style="margin-top:0"><div class="row" style="align-items:flex-end;gap:8px"><span class="num" style="font-size:46px">${T(String(read.length))}</span>
       <span style="font-weight:400;font-size:13px;padding-bottom:7px">${T(`of ${total} verses read`)}</span></div><div class="mt8">${progress(read.length / total)}</div></div>
     <div class="grid2 mt12">${G.ch.map(c => {
@@ -206,9 +205,7 @@ Screens.gita = () => {
         <div style="font-weight:400;font-size:13.5px;line-height:1.3;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${CT(c.en.toLowerCase())}</div>
         <div class="mt4" style="font-size:9.5px">${T(here === 0 ? `${c.count} verses →` : `${here} / ${c.count} read →`)}</div>
         ${here > 0 ? `<div class="prog mt4" style="height:5px;border-width:1px"><div style="width:${pct}%"></div></div>` : ''}</a>`; }).join('')}</div>
-    <a href="#/kapila" class="card" style="display:block;margin-top:14px"><div class="soft" style="font-size:10px">${esc(L3(['more gitas', 'और गीताएँ', 'आणखी गीता']))}</div><div style="font-weight:400;font-size:17px">${esc(L3(['Kapila Gita', 'कपिल गीता', 'कपिल गीता']))} →</div><div class="sm soft mt4">${esc(L3(['Bhagavan Kapila teaches his mother Devahuti · 9 chapters', 'भगवान कपिल माता देवहूति को उपदेश देते हैं · 9 अध्याय', 'भगवान कपिल माता देवहूतीला उपदेश करतात · 9 अध्याय']))}</div></a>
-    <a href="#/xgita/avadhuta" class="card" style="display:block"><div class="soft" style="font-size:10px">${esc(L3(['more gitas · new', 'और गीताएँ · नई', 'आणखी गीता · नवीन']))}</div><div style="font-weight:400;font-size:17px">${esc(L3(['Avadhuta Gita', 'अवधूत गीता', 'अवधूत गीता']))} →</div><div class="sm soft mt4">${esc(L3(['Bhagavan Dattatreya, the song of the free one · 8 chapters · quiz', 'भगवान दत्तात्रेय, मुक्त का गीत · 8 अध्याय · प्रश्नोत्तरी', 'भगवान दत्तात्रेय, मुक्ताचे गीत · 8 अध्याय · प्रश्नमंजूषा']))}</div></a>
-    <a href="#/xgita/jivanmukta" class="card" style="display:block"><div class="soft" style="font-size:10px">${esc(L3(['more gitas · new', 'और गीताएँ · नई', 'आणखी गीता · नवीन']))}</div><div style="font-weight:400;font-size:17px">${esc(L3(['Jivanmukta Gita', 'जीवन्मुक्त गीता', 'जीवन्मुक्त गीता']))} →</div><div class="sm soft mt4">${esc(L3(['Free while living · 23 verses · quiz', 'जीते-जी मुक्त · 23 श्लोक · प्रश्नोत्तरी', 'जिवंतपणी मुक्त · 23 श्लोक · प्रश्नमंजूषा']))}</div></a>` };
+` };
 };
 Screens.chapter = n => {
   n = +n; const c = chapter(n); if (!c) return Screens.gita();
@@ -245,9 +242,11 @@ Screens.read = (c, v) => {
           <div class="sa" style="font-size:calc(${base + 7.5}px);line-height:var(--ls)">${nl(tr(cur.sa))}</div>
           ${U.showTr ? `<div class="translit mt12" style="font-size:${base - 3}px;line-height:var(--ls)">${nl(tr(cur.tr))}</div>` : ''}</div>`
         : U.showTr ? `<div class="translit center mt16" style="font-size:${base - 2}px;line-height:var(--ls)">${nl(tr(cur.tr))}</div>` : ''}
-      <div class="mt16" style="font-weight:400;font-size:11px">${esc(tr(head))}</div>
-      <div class="mt4" style="font-size:${lang === 'en' ? base : base + 1.5}px;line-height:var(--ls)">${esc(meaning(cur))}</div>
+      <div class="row mt16"><span class="f1" style="font-weight:400;font-size:11px">${esc(tr(head))}</span>${listenPill('read' + cur.key, cur)}</div>
+      <div class="mt4" style="font-size:${lang === 'en' ? base : base + 1.5}px;line-height:var(--ls)">${spokenText('read' + cur.key, cur)}</div>
+      ${wordsCard(cur.key, base)}
       ${t ? `<div class="take mt16"><div class="l">${T('takeaway')}</div><div class="t">${esc(t)}</div></div>` : ''}
+      ${liveCard(cur.key, base)}${purportCard(cur.key, base)}
       ${note ? `<div class="card mt16"><div style="font-weight:400;font-size:11px">${T('my note')}</div><div style="font-size:${base - 2}px">${nl(note)}</div></div>` : ''}
       <div class="row mt16" style="justify-content:space-between">
         ${prev ? `<a class="pill" href="#/read/${c}/${prev.v}">← ${T(prev.key)}</a>` : prevCh ? `<a class="pill" href="${prevCh}">← ${T(`chapter ${c - 1}`)}</a>` : '<span></span>'}
@@ -272,14 +271,14 @@ Screens.read = (c, v) => {
 };
 function dialog(html) { const d = document.createElement('div'); d.className = 'dlg'; d.innerHTML = `<div>${html}</div>`; d.onclick = e => { if (e.target === d) d.remove(); }; document.body.appendChild(d); onLeave(() => d.remove()); return d; }
 function hlDialog(k) {
-  const d = dialog(`<h3>${CT(`Highlight ${k}`)}</h3><div class="row gap12">${[0, 1, 2, 3, 4].map(i => `<button aria-label="highlight" style="width:40px;height:40px;border-radius:50%;background:rgba(36,36,36,.35);border:${U.highlights()[k] === i ? '3px solid var(--ink)' : '0'};cursor:pointer" data-i="${i}"></button>`).join('')}</div>
+  const d = dialog(`<h3>${k.startsWith('og:') ? CT('Highlight') : CT(`Highlight ${k}`)}</h3><div class="row gap12">${[0, 1, 2, 3, 4].map(i => `<button aria-label="highlight" style="width:40px;height:40px;border-radius:50%;background:rgba(36,36,36,.35);border:${U.highlights()[k] === i ? '3px solid var(--ink)' : '0'};cursor:pointer" data-i="${i}"></button>`).join('')}</div>
     <div class="acts"><button class="tbtn" data-x="rm">${T('Remove')}</button><button class="tbtn" data-x="ok">${T('Done')}</button></div>`);
   d.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { U.setHl(k, +b.dataset.i); d.remove(); render(); });
   d.querySelector('[data-x=rm]').onclick = () => { U.setHl(k, null); d.remove(); render(); };
   d.querySelector('[data-x=ok]').onclick = () => d.remove();
 }
 function noteDialog(k) {
-  const d = dialog(`<h3>${CT(`Note on ${k}`)}</h3><textarea placeholder="${T('Write your reflection…')}">${esc(U.notes()[k] || '')}</textarea>
+  const d = dialog(`<h3>${k.startsWith('og:') ? CT('Note') : CT(`Note on ${k}`)}</h3><textarea placeholder="${T('Write your reflection…')}">${esc(U.notes()[k] || '')}</textarea>
     <div class="acts"><button class="tbtn" data-x="no">${T('Cancel')}</button><button class="tbtn" data-x="ok">${T('Save')}</button></div>`);
   d.querySelector('[data-x=no]').onclick = () => d.remove();
   d.querySelector('[data-x=ok]').onclick = () => { U.setNote(k, d.querySelector('textarea').value); d.remove(); render(); };
@@ -325,6 +324,7 @@ const MY_BOOKS = [
 Screens.me = () => {
   const st = U.streak(), plansDone = Plans().filter(p => U.planProgress(p) === p.days.length).length, stars = Object.values(U.stars()).reduce((a, b) => a + b, 0);
   const f = D.festivals.map(x => ({ ...x, d: parseD(x.date) })).find(x => epochDay(x.d) >= epochDay(todayA()));
+  const cd = Astro.calDay(todayA());
   const tag = st >= 7 ? 'on fire' : st >= 3 ? 'locked in' : st >= 1 ? 'keep going' : 'start today';
   const row = (icon, label, count, href) => `<a href="${href}" class="card row" style="padding:14px 16px;margin-top:10px"><span class="ic">${I[icon]}</span>
     <span class="f1" style="font-weight:400;font-size:14.5px">${T(label)}</span>${count != null ? `<span style="border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px;font-size:11px;font-weight:400">${T(String(count))}</span>` : ''}<span style="font-weight:400">→</span></a>`;
@@ -337,23 +337,29 @@ Screens.me = () => {
         .map(([v, l]) => `<div><div style="font-weight:400;font-size:18.5px">${T(String(v))}</div><div class="soft xs">${T(l)}</div></div>`).join('')}</div></div>
     <div class="grid2 mt12"><a href="#/levels" class="card" style="margin:0"><div style="font-weight:400;font-size:25px">${T(`${stars} ★`)}</div><div class="s">${T('quiz stars')}</div></a>
       <a href="#/plans" class="card" style="margin:0"><div style="font-weight:400;font-size:25px">${T(String(plansDone))}</div><div class="s">${T('plans finished')}</div></a></div>
-    ${f ? `<a href="#/festivals" class="card row" style="padding:16px 18px"><div class="f1"><div class="s">${esc(L3(['festival calendar', 'त्योहार कैलेंडर', 'सण कॅलेंडर']))}</div>
-      <div style="font-weight:400;font-size:22px;line-height:1.2">${esc(f.name[LI()])}</div><div class="mt4" style="font-size:11px">${esc(fmtDate(f.d, { weekday: 'short', day: 'numeric', month: 'short' }))} · ${esc(countdown(f.d))}</div></div>
-      <span class="go">${esc(L3(['all →', 'सभी →', 'सर्व →']))}</span></a>` : ''}
+    ${secHead(['Your practice', 'आपकी साधना', 'तुमची साधना'])}${sankalpCard()}
+    <div class="grid2 mt12"><a href="/stotra/" class="card" style="margin:0"><span class="ic">${I.sound}</span><div class="mt4" style="font-size:13.5px;line-height:1.35">${esc(L3(['Aarti & chalisa', 'आरती और चालीसा', 'आरती आणि चालीसा']))}</div><div class="soft mt4" style="font-size:10px">${esc(L3(['aartis, chalisas & mantras →', 'आरती, चालीसा और मंत्र →', 'आरती, चालीसा आणि मंत्र →']))}</div></a>
+      <a href="#/memorise" class="card" style="margin:0"><span class="ic">${I.book}</span><div class="mt4" style="font-size:13.5px;line-height:1.35">${esc(L3(['Learn the shlokas', 'श्लोक सीखें', 'श्लोक शिका']))}</div><div class="soft mt4" style="font-size:10px">${esc(L3([`${Mem.learnt()} of ${Mem.keys().length} learnt →`, `${Mem.keys().length} में से ${Mem.learnt()} कंठस्थ →`, `${Mem.keys().length} पैकी ${Mem.learnt()} पाठ →`]))}</div></a></div>
+    ${secHead(['Calendar', 'पंचांग', 'पंचांग'])}
+    <div class="grid2"><a href="#/hinducal" class="card" style="margin:0"><div class="m" style="font-size:9px;letter-spacing:.6px">${esc(L3(['HINDU CALENDAR', 'हिंदू पंचांग', 'हिंदू पंचांग']))}</div><div class="row mt8" style="gap:8px">${moonSvg(cd.elong, 24)}<div class="f1" style="font-size:15px;line-height:1.3">${T(cd.tithi === 14 ? 'Purnima' : cd.tithi === 29 ? 'Amavasya' : Astro.TITHI[cd.tithi % 15])}</div></div><div class="soft mt4" style="font-size:10px">${T(cd.tithi < 15 ? 'Shukla paksha' : 'Krishna paksha')} →</div></a>
+      <a href="#/festivals" class="card" style="margin:0"><div class="m" style="font-size:9px;letter-spacing:.6px">${esc(tr('festivals').toUpperCase())}</div><div class="mt8" style="font-size:15px;line-height:1.3">${f ? esc(f.name[LI()]) : '→'}</div>${f ? `<div class="soft mt4" style="font-size:10px">${esc(dateLabel(f.d))} · ${esc(countdown(f.d))}</div>` : ''}</a></div>
+    ${row('explore', L3(['ancient india discoveries', 'प्राचीन भारत की खोजें', 'प्राचीन भारताचे शोध']), null, '#/discoveries')}
+    ${secHead(['Saved', 'सहेजा हुआ', 'जतन केलेले'])}
     ${row('bookmarks', 'bookmarks', U.bookmarks().length, '#/saved/0')}${row('pen', 'highlights', Object.keys(U.highlights()).length, '#/saved/1')}
-    ${row('note', 'notes', Object.keys(U.notes()).length, '#/saved/2')}${row('gear', 'reminders & settings', null, '#/settings')}
+    ${row('note', 'notes', Object.keys(U.notes()).length, '#/saved/2')}
     <div style="font-size:20px;margin:22px 2px 4px">${esc(L3(['Books by Selfsutras', 'सेल्फ़सूत्रास की पुस्तकें', 'सेल्फसूत्रासची पुस्तके']))}</div>
     <div class="soft" style="font-size:11px;margin:0 2px">${esc(L3(['Written by Shubham Patil · on Google Play Books and Kindle', 'शुभम पाटिल द्वारा लिखित · Google Play Books और Kindle पर', 'शुभम पाटील लिखित · Google Play Books आणि Kindle वर']))}</div>
     <div class="hscroll mt8">${MY_BOOKS.map(b => `<a href="${b[3]}" target="_blank" rel="noopener" style="flex:none;width:150px;background:var(--cd);border-radius:18px;padding:14px;text-decoration:none;color:inherit"><div class="soft" style="font-size:9.5px">${esc(b[2])}</div><div style="font-size:14px;line-height:1.3;margin-top:4px">${esc(L3(b[0]))}</div><div class="soft mt4" style="font-size:10.5px;line-height:1.4">${esc(L3(b[1]))}</div></a>`).join('')}</div>
     ${row('book', 'all books', null, '/books/" target="_blank')}
+    ${secHead(['Settings', 'सेटिंग्स', 'सेटिंग्ज'])}${row('gear', 'reminders & settings', null, '#/settings')}
     ${row('star', 'rate us on play store', null, '#/me" onclick="toast(tr(\'Google Play · coming soon\'));return false')}${row('info', 'about & legal', null, '#/legal')}
-    <p class="center soft sm mt16">${T('Bhagavad Gita by Selfsutras · translations and takeaways written by Selfsutras · Works fully offline.')}</p>` };
+    <p class="center soft sm mt16">${T('Bhagavad Gita by Selfsutras · translations and takeaways written by Selfsutras · Works offline, except AI answers, news and Sangha.').replace('Works offline, except AI answers, news and Sangha', 'Works offline, except listening, AI answers and news')}</p>` };
 };
 Screens.saved = t => {
   t = +t || 0; const names = ['bookmarks', 'highlights', 'notes'];
   const keys = t === 0 ? U.bookmarks() : t === 1 ? Object.keys(U.highlights()).sort(keyCmp) : Object.keys(U.notes()).sort(keyCmp);
   return { tab: 'me', title: CT('saved'), html: `<div class="row gap8">${names.map((n, i) => `<a href="#/saved/${i}" class="chip ${t === i ? 'on' : ''}">${T(n)}</a>`).join('')}</div>
-    ${keys.length ? `<div style="margin:8px -16px 0">${keys.map(k => find(k)).filter(Boolean).map(v => verseRow(v, t === 2 ? U.notes()[v.key] : null)).join('')}</div>`
+    ${keys.length ? `<div style="margin:8px -16px 0">${keys.map(k => { const v = find(k); return v ? verseRow(v, t === 2 ? U.notes()[k] : null) : k.startsWith('og:') ? xRow(k, t === 2 ? U.notes()[k] : null) : ''; }).join('')}</div>`
       : `<p class="center sm" style="padding:24px">${T('nothing here yet. open any verse and tap save, highlight or note at the bottom.')}</p>`}` };
 };
 Screens.settings = () => {
@@ -368,7 +374,7 @@ Screens.settings = () => {
     ${['Follow phone', 'Light', 'Night mode'].map((l, i) => radio(tr(l), U.theme === i, `U.theme=${i};applyLook();render()`)).join('')}
     <div class="mt8">${T(`Text size: ${U.fontScale.toFixed(1)}×`)}</div><input type="range" min="0.8" max="1.8" step="0.1" value="${U.fontScale}" oninput="U.fontScale=+this.value;applyLook();this.previousElementSibling.textContent=tr('Text size: '+(+this.value).toFixed(1)+'×')">
     <div class="mt8">${T(`Line spacing: ${U.lineSpacing.toFixed(1)}`)}</div><input type="range" min="1" max="2.2" step="0.1" value="${U.lineSpacing}" oninput="U.lineSpacing=+this.value;applyLook();this.previousElementSibling.textContent=tr('Line spacing: '+(+this.value).toFixed(1))">
-    ${sw('Show Sanskrit', U.showSa, 'U.showSa=this.checked')}${sw('Show transliteration', U.showTr, 'U.showTr=this.checked')}
+    ${sw(L3(['Ask my mood when I open the app', 'ऐप खोलने पर मन का हाल पूछें', 'ॲप उघडल्यावर मनाची स्थिती विचारा']), P.get('moodGate', true), "P.set('moodGate',this.checked)")}${sw('Show Sanskrit', U.showSa, 'U.showSa=this.checked')}${sw('Show transliteration', U.showTr, 'U.showTr=this.checked')}
     ${sec('ekadashi reminders')}
     <p class="sm soft">${esc(L3(['On the web, reminders can\'t arrive when the page is closed. Add every Ekadashi with its parana time to your phone\'s calendar instead, or use the Android app for notifications.',
       'वेब पर पेज बंद होने पर रिमाइंडर नहीं आ सकते। इसके स्थान पर पारण समय सहित हर एकादशी अपने फ़ोन के कैलेंडर में जोड़ें, या सूचनाओं के लिए एंड्रॉइड ऐप लें।',
@@ -416,8 +422,9 @@ let NS = null;
 Screens.narada = () => {
   if (!NS) { fetch('narada.json').then(r => r.json()).then(j => { NS = j; render(); }); return { tab: 'ai', title: esc(L3(['Narada Bhakti Sutra', 'नारद भक्ति सूत्र', 'नारद भक्तिसूत्र'])), html: '<p class="soft center">…</p>' }; }
   return { tab: 'ai', title: esc(L3(['Narada Bhakti Sutra', 'नारद भक्ति सूत्र', 'नारद भक्तिसूत्र'])), html: `
-    <p class="sm soft" style="line-height:1.6">${esc(L3(['84 short sutras on pure love for the Divine. The Sanskrit is the ancient text; the meanings are in our own words.', 'ईश्वर के प्रति शुद्ध प्रेम पर 84 छोटे सूत्र। संस्कृत प्राचीन मूल पाठ है; अर्थ हमारे अपने शब्दों में।', 'ईश्वराविषयी शुद्ध प्रेमावर 84 लहान सूत्रे. संस्कृत प्राचीन मूळ पाठ; अर्थ आमच्या शब्दांत.']))}</p>
+    <p class="sm soft" style="line-height:1.6">${esc(L3(['84 short sutras on pure love for the Divine, each with what it teaches about bhakti. The Sanskrit is the ancient text; the meanings and explanations are in our own words.', 'ईश्वर के प्रति शुद्ध प्रेम पर 84 छोटे सूत्र, हर एक के साथ उसका भावार्थ कि वह भक्ति के बारे में क्या सिखाता है। संस्कृत प्राचीन मूल पाठ है; अर्थ और भावार्थ हमारे अपने शब्दों में हैं।', 'ईश्वराविषयी शुद्ध प्रेमावर 84 लहान सूत्रे, प्रत्येकासोबत ते भक्तीबद्दल काय शिकवते त्याचा भावार्थ. संस्कृत प्राचीन मूळ पाठ आहे; अर्थ आणि भावार्थ आमच्या स्वतःच्या शब्दांत आहेत.']))}</p>
     ${NS.map(s => `<div class="card"><div class="m xs" style="font-weight:400">${esc(L3(['Sutra', 'सूत्र', 'सूत्र']))} ${esc(s[0])}</div>
       <div class="sa center mt4" style="font-size:17px;line-height:1.6">${nl(s[1])}</div><div class="translit center sm">${nl(s[2])}</div>
-      <div class="center mt8" style="font-size:15px;line-height:1.55">${esc(s[3][LI()])}</div></div>`).join('')}` };
+      <div class="center mt8" style="font-size:15px;line-height:1.55">${esc(s[3][LI()])}</div>
+      ${s[4] && s[4][LI()] ? `<div class="mt12">${small3('what it teaches', 'भावार्थ', 'भावार्थ')}</div><div class="mt4" style="font-size:13.5px;line-height:1.65">${esc(s[4][LI()])}</div>` : ''}</div>`).join('')}` };
 };

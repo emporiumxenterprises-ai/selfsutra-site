@@ -49,7 +49,7 @@ function trl(s, li) {
 }
 // a few web-only words the app's string table doesn't have
 const EXTRA = { 'read': ['पढ़ें', 'वाचा'], 'new': ['नया', 'नवीन'], 'bookmarks': ['बुकमार्क', 'बुकमार्क'], 'verses by topic': ['विषय के अनुसार श्लोक', 'विषयानुसार श्लोक'],
-  'install': ['इंस्टॉल करें', 'इन्स्टॉल करा'], 'about': ['परिचय', 'माहिती'], 'the basics': ['मूल बातें', 'मूलभूत गोष्टी'], 'copied': ['कॉपी हो गया', 'कॉपी झाले'] };
+  'install': ['इंस्टॉल करें', 'इन्स्टॉल करा'], 'about': ['परिचय', 'माहिती'], 'the basics': ['मूल बातें', 'मूलभूत गोष्टी'], 'copied': ['कॉपी हो गया', 'कॉपी झाले'], 'jyotish': ['ज्योतिष', 'ज्योतिष'], 'all books': ['सभी पुस्तकें', 'सर्व पुस्तके'] };
 const tr = s => trl(s, LI());
 const cap = s => s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s;
 const capTr = s => cap(tr(s));
@@ -111,7 +111,7 @@ function expand(ref) {
   if (p.length === 1) return [a];
   const end = +p[1].split('.')[1]; return versesOf(a.c).filter(x => x.v >= a.v && x.v <= end);
 }
-const keyCmp = (a, b) => { const [ac, av] = a.split('.').map(Number), [bc, bv] = b.split('.').map(Number); return ac - bc || av - bv; };
+const keyCmp = (a, b) => { const o = a.startsWith('og:'), q = b.startsWith('og:'); if (o || q) return o && q ? a.localeCompare(b, 'en', { numeric: true }) : o ? 1 : -1; const [ac, av] = a.split('.').map(Number), [bc, bv] = b.split('.').map(Number); return ac - bc || av - bv; };
 
 // topics, plans, glossary
 const Topics = () => D.topics.map(t => ({ title: t[0], subtitle: t[1], refs: t[2], feeling: D.feelings[t[0]] || t[0] }));
@@ -264,7 +264,7 @@ async function shareText(v) {
 
 // ------------------------------------------------------------------ router
 const Screens = {};   // filled by screens-*.js: name -> (args) => ({ html, mount?, tab, title?, back? , full? })
-const TABS = [['today', 'today', 'sun'], ['gita', 'gita', 'gitaTab'], ['explore', 'explore', 'explore'], ['ai', 'ai', 'ai'], ['akash', 'akash', 'scope'], ['me', 'me', 'me']];
+const TABS = [['today', 'today', 'sun'], ['gita', 'gita', 'gitaTab'], ['explore', 'explore', 'explore'], ['ai', 'ai', 'ai'], ['akash', 'akash', 'scope'], ['jyotish', 'jyotish', 'star'], ['me', 'me', 'me']];
 let cleanup = [];
 const onLeave = f => cleanup.push(f);
 let lastHash = '';
@@ -288,6 +288,7 @@ function render() {
   if (h !== lastHash) window.scrollTo(0, 0);
   lastHash = h;
   if (s.mount) s.mount();
+  if (window.afterRender) window.afterRender();
 }
 window.addEventListener('hashchange', render);
 
@@ -298,7 +299,9 @@ async function boot() {
   const [g, ui] = await Promise.all([get('gita.json'), get('ui_strings.json')]);
   loadStrings(ui); loadGita(g);
   U.checkIn();
+  if (Choice.id !== 'bg') await xLoad(Choice.id).catch(() => {});
   render();
+  setTimeout(moodGate, 900);
   // refresh by itself at midnight (India time) and every minute on Today
   let day = dstr(todayA());
   setInterval(() => {

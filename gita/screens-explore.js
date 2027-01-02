@@ -5,11 +5,11 @@ const quizLevels = () => Math.ceil(D.quiz.length / QUIZ_LEVEL);
 const qq = a => ({ q: a[0], options: a[1], answer: a[2], ref: a[3] });
 
 Screens.explore = () => {
-  const stars = U.stars(), L = quizLevels();
+  const stars = U.stars(), L = quizLevels(), og = Choice.g();
   let open = 0; for (let i = 0; i < L; i++) if (i === 0 || (stars[i - 1] || 0) >= 1) open++;
   const qs = stars[open - 1] || 0, jaap = Jaap.malas(todayA());
   const tiles = [
-    ['quiz\nlevels', open < L ? `can you beat lvl ${open + 1}? →` : `all ${L} levels open →`, '#/levels', null, (`lvl ${open} ` + '★'.repeat(qs)).trim()],
+    og ? ['quiz', L3([`${og.title[0]} quiz →`, `${og.title[1]} प्रश्नोत्तरी →`, `${og.title[2]} प्रश्नमंजूषा →`]), '#/xquiz/' + og.id] : ['quiz\nlevels', open < L ? `can you beat lvl ${open + 1}? →` : `all ${L} levels open →`, '#/levels', null, (`lvl ${open} ` + '★'.repeat(qs)).trim()],
     ['finish\nthe verse', null, '#/quiz/verse/0', null, null, 'karmaṇy evā___'],
     ['ask\nthe gita', 'any question on your mind →', '#/ask', null, 'new'],
     ['word\nhunt', 'find the hidden words →', '#/wordsearch'],
@@ -17,28 +17,21 @@ Screens.explore = () => {
     ['gita\nera', `${Plans().length} reading plans →`, '#/plans'],
     ['learn the\nlingo', `${D.glossary.length} sanskrit words →`, '#/glossary', 'धर्म'],
   ];
-  const card = (k, t, sub, h) => `<a href="${h}" class="card" style="display:block;padding:18px">
-    <div class="soft" style="font-size:11px">${T(k)}</div><div style="font-weight:400;font-size:26px;line-height:1.2;letter-spacing:-.5px">${T(t)}</div>
-    <div style="font-size:10px;line-height:1.5;opacity:.85">${T(sub)}</div></a>`;
+  const pc = (k, t, sub, h, dots) => `<a href="${h}" class="card" style="margin:0;display:flex;flex-direction:column;min-height:132px"><div class="soft" style="font-size:10.5px">${esc(L3(k))}</div><div style="font-size:18px;line-height:1.25;letter-spacing:-.4px">${T(t)}</div>${dots || ''}<div class="f1"></div><div class="mt8" style="font-size:10px;line-height:1.45;opacity:.85">${T(sub)}</div></a>`;
   return { tab: 'explore', html: `
-    <div style="font-size:24px;margin:8px 2px">${T('Explore')}</div>
-    <a href="#/jaap" class="card center" style="display:block;padding:20px 18px"><div class="soft" style="font-size:11px">${T('Daily practice')}</div>
-      <div style="font-weight:400;font-size:26px;letter-spacing:-.5px">${T('Naam jaap')}</div>
-      <div class="row mt8" style="justify-content:center;gap:4px">${Array.from({ length: Jaap.TARGET }, (_, k) => `<span style="width:10px;height:10px;border-radius:50%;${k < jaap ? 'background:var(--ink)' : 'border:1px solid var(--soft)'}"></span>`).join('')}</div>
-      <span class="mt8" style="display:inline-block;border:1px solid var(--soft);border-radius:99px;padding:4px 12px;font-size:10px;font-weight:400;margin-top:10px">${T(jaap === 0 ? '16 malas a day · start chanting →' : `${jaap} of ${Jaap.TARGET} malas today · continue →`)}</span></a>
-    ${card('Breath', 'Pranayam', 'Bhastrika · Kapalbhati · Anulom Vilom · Bhramari · Purak Kumbhak Rechak', '#/pranayam')}
-    ${card('Mind', 'Dhyana', 'Guided meditation · 5, 10 or 20 minutes', '#/dhyana')}
-    ${card('Body', 'Yoga Asanas', 'Surya Namaskar · Vrikshasana · Trikonasana · Bhujangasana · Shavasana and more', '#/asanas')}
+    <div style="font-size:24px;margin:8px 2px 0">${T('Explore')}</div><div class="soft" style="font-size:11px;margin:0 2px">${esc(L3(['practise, play and learn', 'साधना, खेल और सीख', 'साधना, खेळ आणि शिक्षण']))}</div>
+    ${lifeQaCard()}${dilemmaCard()}${journeyCard()}
+    ${secHead(['Practise', 'साधना', 'साधना'])}
+    <div class="grid2">${pc(['daily practice', 'दैनिक साधना', 'दैनिक साधना'], 'Naam jaap', jaap === 0 ? '16 malas a day →' : `${jaap} of ${Jaap.TARGET} malas →`, '#/jaap', `<div class="row wrap mt8" style="gap:3px">${Array.from({ length: Jaap.TARGET }, (_, k) => `<span style="width:7px;height:7px;border-radius:50%;${k < jaap ? 'background:var(--m)' : 'border:1px solid var(--soft)'}"></span>`).join('')}</div>`)}
+      ${pc(['breath', 'श्वास', 'श्वास'], 'Pranayam', 'Bhastrika · Kapalbhati · Anulom Vilom →', '#/pranayam')}${pc(['mind', 'मन', 'मन'], 'Dhyana', '5, 10 or 20 minutes →', '#/dhyana')}${pc(['body', 'शरीर', 'शरीर'], 'Yoga Asanas', 'Surya Namaskar and more →', '#/asanas')}</div>
+    ${secHead(['Play and learn', 'खेलें और सीखें', 'खेळा आणि शिका'])}
     <div class="grid2 mt16" style="row-gap:20px">${tiles.map(([t, sub, h, top, tag, prev], i) => `<a href="${h}" style="position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:140px;padding:14px;border-radius:16px;background:var(--in);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)">
       ${tag ? `<span class="sticker" style="${i % 2 ? 'left:14px;right:auto;transform:rotate(-5deg)' : 'right:14px;transform:rotate(6deg)'}">${T(tag)}</span>` : ''}
       ${top ? `<div class="sa" style="font-size:18.5px">${T(top)}</div>` : ''}
       <div style="font-weight:400;font-size:19.5px;line-height:1.2;letter-spacing:-.5px">${nl(capTr(t))}</div>
       ${prev ? `<div class="num mt4" style="font-size:13px">${T(prev)}</div>` : `<div class="mt4" style="font-size:10px;opacity:.8">${T(sub)}</div>`}</a>`).join('')}</div>
-    <div class="h2">${CT('verses by topic')}</div>
-    ${Topics().map((t, i) => `<a href="#/topic/${i}" class="rowcard"><div class="tile"><div><div style="font-size:8px;opacity:.75">${T('i feel')}</div>
-      <div style="font-weight:400;font-size:${t.feeling.length >= 9 ? 11 : 13}px">${esc(capTr(t.feeling.toLowerCase()))}</div></div></div>
-      <div class="f1"><div style="font-weight:400;font-size:22px;line-height:1.2;letter-spacing:-.5px">${esc(cap(tr(t.title)))}</div><div style="font-size:11px">${esc(cap(tr(t.subtitle)))}</div>
-      <div style="font-weight:400;font-size:10px">${T(`${t.refs.length} verses →`)}</div></div></a>`).join('')}` };
+    ${secHead(['Verses by topic', 'विषय से श्लोक', 'विषयानुसार श्लोक'], ['I feel…', 'मुझे लगता है…', 'मला वाटतं…'])}
+    <div class="row wrap gap8">${Topics().map((t, i) => `<a href="#/topic/${i}" class="pill" style="background:var(--cd)">${esc(cap(tr(t.title)))}</a>`).join('')}</div>` };
 };
 
 Screens.topic = i => {
