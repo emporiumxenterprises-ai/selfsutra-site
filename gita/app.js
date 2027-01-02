@@ -97,7 +97,8 @@ const chapter = n => G.ch[n - 1];
 const meaning = v => LI() === 1 ? (v.hi || v.en) : LI() === 2 ? (v.mr || v.en) : v.en;
 const takeaway = v => (v.take && v.take[LI()]) || null;
 const floorMod = (a, n) => ((a % n) + n) % n;
-function verseOfDay(a = todayA()) { const pool = G.fav.length ? G.fav : G.quotable; return pool[floorMod(epochDay(a) * 7 + 3, pool.length)]; }
+// All the quotable verses in one fixed mixed order, the same as the app's: everyone sees the same verse on a given day.
+function verseOfDay(a = todayA()) { G.year = G.year || JRandom.shuffled(G.quotable, 108); return G.year[floorMod(epochDay(a), G.year.length)]; }
 function randomQuote() { return Math.random() < 0.55 && G.fav.length ? G.fav[Math.floor(Math.random() * G.fav.length)] : G.quotable[Math.floor(Math.random() * G.quotable.length)]; }
 function search(q) {
   q = q.trim(); if (!q) return [];

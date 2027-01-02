@@ -35,3 +35,13 @@ const KRandom = (() => {
   }
   return { ofInt, ofLong, shuffled };
 })();
+
+// java.util.Random and Collections.shuffle, exactly as on Android: the verse of the day is the same in the app and here.
+const JRandom = {
+  shuffled(list, seed) {
+    const M = (1n << 48n) - 1n, K = 0x5DEECE66Dn; let s = (BigInt(seed) ^ K) & M;
+    const next31 = () => { s = (s * K + 11n) & M; return Number(s >> 17n); };
+    const nextInt = n => { let r = next31(); if ((n & -n) === n) return Math.floor(n * r / 2147483648); for (let u = r; u - (r = u % n) + (n - 1) > 2147483647; u = next31()); return r; };
+    const a = list.slice(); for (let i = a.length; i > 1; i--) { const j = nextInt(i); const t = a[i - 1]; a[i - 1] = a[j]; a[j] = t; } return a;
+  },
+};
