@@ -49,6 +49,7 @@ Screens.today = () => {
     </div>
   </div>`}
   ${other ? '' : liveToday(hero.key, a)}
+  ${discussCard()}
   ${stepLine(a)}
   ${Journey.s.done < 7 || Journey.today() ? journeyCard() : ''}
 
